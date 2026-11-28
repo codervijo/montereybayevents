@@ -24,6 +24,7 @@ export function SiteHeader({
   const links: NavLink[] = [
     { to: "/", label: "Events" },
     seasonal ?? CAR_WEEK,
+    { to: "/things-to-do/", label: "Things to do" },
     { to: "/traffic/", label: "Traffic" },
   ];
 

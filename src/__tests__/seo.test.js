@@ -340,11 +340,12 @@ describe('site header', () => {
     expect(header).not.toContain('Monterey Car Week 2026<');
   });
 
-  it('has exactly the Events / Car Week / Traffic nav, Car Week swappable for the season', () => {
+  it('has exactly the Events / Car Week / Things to do / Traffic nav, Car Week swappable for the season', () => {
     const labels = [...header.matchAll(/label:\s*"([^"]+)"/g)].map((m) => m[1]);
-    expect(labels).toEqual(['Car Week', 'Events', 'Traffic']);
+    expect(labels).toEqual(['Car Week', 'Events', 'Things to do', 'Traffic']);
     const hrefs = [...header.matchAll(/to:\s*"([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(['/monterey-car-week/', '/', '/traffic/']);
+    // /things-to-do/ added in v7.D (2026-11-28) so the town hubs are linked from every page.
+    expect(hrefs).toEqual(['/monterey-car-week/', '/', '/things-to-do/', '/traffic/']);
     // The middle slot is the seasonal item when one is passed in (v2.S).
     expect(header).toMatch(/seasonal \?\? CAR_WEEK/);
     expect(read('src', 'layouts', 'BaseLayout.astro')).toContain('seasonal={seasonal}');

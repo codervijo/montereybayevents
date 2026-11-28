@@ -29,6 +29,7 @@ import VenuePhotoFigure from "./VenuePhotoFigure.astro";
 import { venuePhoto } from "../data/venuePhotos";
 import { regionalGlance } from "../data/glance";
 import { cityHubHref } from "../data/cityHubs";
+import { townHubFor } from "../data/thingsToDo";
 import { inCarWeekSeason } from "../data/season";
 
 const { event } = Astro.props as { event: RegionalEvent };
@@ -87,6 +88,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 
 // Link up to the town's hub, for the towns that have one (src/data/cityHubs.ts).
 const cityHub = cityHubHref(event.city);
+// v7.D: up-link to the town's things-to-do hub, where one exists.
+const townHub = townHubFor(event.city);
 
 const others = eventsInMonth(month.key)
   .filter((e) => e.slug !== event.slug)
@@ -259,6 +262,11 @@ const others = eventsInMonth(month.key)
               class="mt-4 block text-sm text-brass hover:underline"
             >
               More events in {event.city} →
+            </a>
+          )}
+          {townHub && (
+            <a href={townHub.href} class="mt-2 block text-sm text-brass hover:underline">
+              Things to do in {townHub.town} →
             </a>
           )}
           {(event.venue ?? "").includes("Laguna Seca") && (

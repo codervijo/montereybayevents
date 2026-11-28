@@ -76,6 +76,13 @@ export const HUBS: Record<string, TownHub> = {
 };
 
 export const hubHref = (slug: string) => `/things-to-do/${slug}/`;
+
+/** The town hub for an event's city (aliases included), or undefined if the town has none yet. */
+export function townHubFor(city: string | undefined): { href: string; town: string } | undefined {
+  if (!city) return undefined;
+  const h = Object.values(HUBS).find((h) => names(h.town).has(city));
+  return h ? { href: hubHref(h.slug), town: h.town } : undefined;
+}
 export const itemAnchor = (i: TtdItem) => `#${i.id}`;
 export const directionsHref = (i: TtdItem) => `https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lng}`;
 
