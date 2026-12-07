@@ -12,6 +12,14 @@ import monterey from "../../data/things-to-do/monterey.json";
 import santaCruz from "../../data/things-to-do/santa-cruz.json";
 import carmel from "../../data/things-to-do/carmel.json";
 import pacificGrove from "../../data/things-to-do/pacific-grove.json";
+import capitola from "../../data/things-to-do/capitola.json";
+import bigSur from "../../data/things-to-do/big-sur.json";
+import carmelValley from "../../data/things-to-do/carmel-valley.json";
+import seasideMarina from "../../data/things-to-do/seaside-marina.json";
+import mossLanding from "../../data/things-to-do/moss-landing.json";
+import aptos from "../../data/things-to-do/aptos.json";
+import salinas from "../../data/things-to-do/salinas.json";
+import watsonville from "../../data/things-to-do/watsonville.json";
 import { pacificToday } from "../lib/isPast";
 import { regionalEvents, eventHref } from "./events-2026";
 import { lights, isOn, lightsHref } from "./holidayLights";
@@ -68,11 +76,21 @@ const load = (slug: string, town: string, raw: unknown): TownHub => {
   return { slug, town, items: r.items, skipped: r.skipped ?? [] };
 };
 
+// Ordered around the bay, Monterey Peninsula → Big Sur → inland → north
+// shore → Santa Cruz: the nav dropdown and /things-to-do/ list them this way.
 export const HUBS: Record<string, TownHub> = {
   monterey: load("monterey", "Monterey", monterey),
-  "santa-cruz": load("santa-cruz", "Santa Cruz", santaCruz),
-  carmel: load("carmel", "Carmel-by-the-Sea", carmel),
   "pacific-grove": load("pacific-grove", "Pacific Grove", pacificGrove),
+  carmel: load("carmel", "Carmel-by-the-Sea", carmel),
+  "carmel-valley": load("carmel-valley", "Carmel Valley", carmelValley),
+  "big-sur": load("big-sur", "Big Sur", bigSur),
+  "seaside-marina": load("seaside-marina", "Seaside & Marina", seasideMarina),
+  salinas: load("salinas", "Salinas", salinas),
+  "moss-landing": load("moss-landing", "Moss Landing", mossLanding),
+  watsonville: load("watsonville", "Watsonville", watsonville),
+  aptos: load("aptos", "Aptos", aptos),
+  capitola: load("capitola", "Capitola", capitola),
+  "santa-cruz": load("santa-cruz", "Santa Cruz", santaCruz),
 };
 
 export const hubHref = (slug: string) => `/things-to-do/${slug}/`;
@@ -107,7 +125,11 @@ export type WeekItem = { name: string; href: string; when: string; sortKey: stri
 
 /** What's on in `town` over the next seven days, from the events, lights and NYE data. */
 // The events data says "Carmel-by-the-Sea"; the lights and NYE data say "Carmel".
-const ALIASES: Record<string, string[]> = { "Carmel-by-the-Sea": ["Carmel"] };
+// One hub covers Seaside, Marina and Sand City.
+const ALIASES: Record<string, string[]> = {
+  "Carmel-by-the-Sea": ["Carmel"],
+  "Seaside & Marina": ["Seaside", "Marina", "Sand City"],
+};
 const names = (town: string) => new Set([town, ...(ALIASES[town] ?? [])]);
 
 export function happeningThisWeek(town: string, today = pacificToday()): WeekItem[] {

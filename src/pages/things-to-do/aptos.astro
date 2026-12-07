@@ -1,0 +1,30 @@
+---
+// /things-to-do/aptos/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/aptos.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["aptos"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Aptos, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Seacliff State Beach, the Nisene Marks redwoods, Rio del Mar, Manresa and Sunset beaches and the Saturday farmers market, plus what's on this week.",
+  h1: `Things to do in <span class="text-brass">Aptos</span>`,
+  intro: [
+    "Aptos sits on the bay between Capitola and Watsonville, and its two big draws are side by side: a run of state beaches from Seacliff through Rio del Mar to Manresa and Sunset, and the Forest of Nisene Marks, a redwood state park whose trails start from Aptos Village. Cabrillo College hosts the Saturday farmers market and a gallery, and small county parks through the neighborhoods are where local families go.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. The county parks don't publish entry fees, and we mark them rather than guess. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "First time", "id": "seacliff-state-beach", "why": "A long beach below the bluffs, with the old concrete ship offshore (closed to visitors)."}, {"label": "Hike", "id": "forest-of-nisene-marks", "why": "Redwood trails from Aptos Village; some are closed after storm damage."}, {"label": "Saturday", "id": "aptos-farmers-market", "why": "8 to noon year-round, rain or shine, at Cabrillo College."}, {"label": "With kids", "id": "polo-grounds-county-park", "why": "Sports fields, a bike jump track and two fenced dog parks."}, {"label": "Rainy day", "id": "aptos-history-museum", "why": "Local history in the village, weekdays 9 to 4."}, {"label": "Beach walk", "id": "manresa-state-beach", "why": "Wide sand south of Rio del Mar; leashed dogs allowed."}],
+  seasons: [{"season": "Winter (December–February)", "text": "The Aptos Holiday Market and tree lighting is in early December, and Seascape Golf Club holds a New Year's Eve party. New Brighton's visitor center is closed for the season, and the Cabrillo Gallery closes over the college's winter break.", "links": [{"href": "/holiday-lights/#aptos-holiday-market-tree-lighting", "label": "Aptos tree lighting"}, {"href": "/new-years-eve/santa-cruz/", "label": "New Year's Eve around Santa Cruz"}]}, {"season": "Spring (March–May)", "text": "The Saturday farmers market runs all year. Manresa's walk-in tent camping opens in mid-May.", "links": [{"href": "/santa-cruz-farmers-market/", "label": "Santa Cruz County farmers markets"}]}, {"season": "Summer (June–August)", "text": "The Santa Cruz Beach Boardwalk's rides run daily from Memorial Day to Labor Day, and New Brighton is at its best for swimming in the warmer months.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Fall (September–November)", "text": "Manresa's tent camping runs through October, and the Boardwalk's rides drop to weekends and holidays.", "links": [{"href": "/events/october/", "label": "October events"}]}],
+  faq: [{"q": "What are the best free things to do in Aptos?", "a": "The county parks (Aptos Village, Polo Grounds, Seascape and Hidden Beach) publish no entry fee, and the Saturday farmers market and the Aptos library are free. The state beaches charge $10 per vehicle and Nisene Marks $8."}, {"q": "What is there to do in Aptos with kids?", "a": "Polo Grounds and Aptos Village county parks, Hidden Beach, the Aptos library, Seacliff State Beach, and the Santa Cruz Beach Boardwalk up the coast."}, {"q": "What can you do in Aptos on a rainy day?", "a": "The Aptos History Museum (weekdays 9 to 4), the Cabrillo Gallery during the college semester, and the Aptos library. Nisene Marks' redwoods are a good walk in light rain, but check which trails are closed."}, {"q": "How many days do you need in Aptos?", "a": "One day: a morning in Nisene Marks and an afternoon on Seacliff or Rio del Mar beach. Add a day for Capitola and Santa Cruz."}, {"q": "When is the best time to visit Aptos?", "a": "Saturday mornings for the farmers market, summer for swimming and the Boardwalk's daily rides, and any season for the redwoods in Nisene Marks."}],
+  nearby: [{"href": "/things-to-do/capitola/", "label": "Up the coast: things to do in Capitola"}, {"href": "/things-to-do/watsonville/", "label": "South: things to do in Watsonville"}, {"href": "/things-to-do/santa-cruz/", "label": "Things to do in Santa Cruz"}],
+  related: [{"href": "/santa-cruz-farmers-market/", "label": "Santa Cruz County farmers markets"}, {"href": "/holiday-lights/", "label": "Holiday lights map"}, {"href": "/new-years-eve/santa-cruz/", "label": "New Year's Eve around Santa Cruz"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}],
+};
+---
+
+<TownHubPage {...props} />

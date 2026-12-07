@@ -169,6 +169,15 @@ targets.push(
   { name: "ttd-santa-cruz", svg: card({ kicker: "Things to do", title: "Santa Cruz, CA", meta: "Boardwalk, beaches, redwoods, music and events this week" }) },
   { name: "ttd-carmel", svg: card({ kicker: "Things to do", title: "Carmel-by-the-Sea", meta: "Beach, Point Lobos, galleries, trails and events this week" }) },
   { name: "ttd-pacific-grove", svg: card({ kicker: "Things to do", title: "Pacific Grove, CA", meta: "Monarchs, tidepools, Lovers Point and events this week" }) },
+  // v7.B Capitola + v7.C.
+  { name: "ttd-capitola", svg: card({ kicker: "Things to do", title: "Capitola, CA", meta: "The Village, the wharf, Pleasure Point and events this week" }) },
+  { name: "ttd-big-sur", svg: card({ kicker: "Things to do", title: "Big Sur, CA", meta: "State parks, beaches, Point Sur and what's open now" }) },
+  { name: "ttd-carmel-valley", svg: card({ kicker: "Things to do", title: "Carmel Valley, CA", meta: "Garland Ranch, tasting rooms, farm stands and events" }) },
+  { name: "ttd-seaside-marina", svg: card({ kicker: "Things to do", title: "Seaside & Marina", meta: "Fort Ord Dunes, the dunes, trails and events this week" }) },
+  { name: "ttd-moss-landing", svg: card({ kicker: "Things to do", title: "Moss Landing, CA", meta: "Elkhorn Slough, whale watching, beaches and events" }) },
+  { name: "ttd-aptos", svg: card({ kicker: "Things to do", title: "Aptos, CA", meta: "Seacliff, Nisene Marks, beaches and events this week" }) },
+  { name: "ttd-salinas", svg: card({ kicker: "Things to do", title: "Salinas, CA", meta: "Steinbeck, the zoo, Fort Ord trails and day trips" }) },
+  { name: "ttd-watsonville", svg: card({ kicker: "Things to do", title: "Watsonville, CA", meta: "Wetland trails, farms, Pinto Lake and events this week" }) },
 );
 
 // Rows carrying existingSlug / hubHref have no /event/ page of their own —

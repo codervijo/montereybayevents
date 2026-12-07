@@ -21,11 +21,11 @@ describe('data/things-to-do/*.json', () => {
         expect(i.last_verified, i.id).toMatch(/^20\d\d-\d\d-\d\d$/);
         expect(i.description.length, i.id).toBeGreaterThan(20);
         expect(i.address, i.id).toBeTruthy();
-        // Inside the Monterey Bay / Big Sur box.
-        expect(i.lat, i.id).toBeGreaterThan(35.8);
+        // Inside the Monterey Bay / Big Sur box (south to San Simeon, east to Pinnacles).
+        expect(i.lat, i.id).toBeGreaterThan(35.6);
         expect(i.lat, i.id).toBeLessThan(37.3);
         expect(i.lng, i.id).toBeGreaterThan(-122.4);
-        expect(i.lng, i.id).toBeLessThan(-121.3);
+        expect(i.lng, i.id).toBeLessThan(-121.0);
         if (i.free === true) expect(i.cost ?? 'Free', i.id).toMatch(/free/i);
       }
     });

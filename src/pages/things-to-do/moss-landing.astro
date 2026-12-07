@@ -1,0 +1,30 @@
+---
+// /things-to-do/moss-landing/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/moss-landing.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["moss-landing"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Moss Landing, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Elkhorn Slough by kayak or boat, whale watching from the harbor, three free state beaches and the antique shops, plus what's on this week.",
+  h1: `Things to do in <span class="text-brass">Moss Landing</span>`,
+  intro: [
+    "Moss Landing is a small fishing harbor at the mouth of Elkhorn Slough, on the bay between Monterey and Santa Cruz. The Monterey Submarine Canyon begins just offshore, which is why whale-watching boats leave from here, and the sheltered slough behind the harbor is one of the easiest places on the coast to see sea otters from a kayak or a tour boat. On land there are three free state beaches, the reserve's trails and a cluster of antique shops.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. Several whale-watch operators don't publish prices or departure times; those are marked check before you go. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "First time", "id": "elkhorn-slough-safari", "why": "A 90-minute narrated boat trip up the slough for otters, seals and birds."}, {"label": "Free", "id": "elkhorn-slough-docent-walks", "why": "Naturalist walks Saturdays and Sundays at 10 and 11, with loaner binoculars."}, {"label": "Paddle", "id": "kayak-connection-elkhorn-slough", "why": "Kayak rentals and guided paddles from the harbor into sheltered water."}, {"label": "Whales", "id": "blue-ocean-whale-watch", "why": "Year-round trips; gray whales and humpbacks from December to March."}, {"label": "Rainy day", "id": "moss-landing-antique-shops", "why": "Antique and collectibles shops in old cottages in the village."}, {"label": "Quiet beach", "id": "zmudowski-state-beach", "why": "Free, and usually empty, reached through farm fields north of the harbor."}],
+  seasons: [{"season": "Winter (December–February)", "text": "Gray whales and humpbacks are offshore from December to March. Kayak outfitters run King Tide tours in winter, and birdwatching tours in the fall and winter migration.", "links": [{"href": "/events/december/", "label": "December events"}]}, {"season": "Spring (March–May)", "text": "Orcas are most likely in spring and fall. Paddle early in spring, before the afternoon wind, and expect snowy plover nesting closures on the beaches from spring into summer.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Summer (June–August)", "text": "Bioluminescence kayak tours run from May to November. Summer paddling is calmest early or late in the day.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Fall (September–November)", "text": "September and October are often the warmest, calmest months on the slough. The Castroville Artichoke Festival is a few minutes inland in early September.", "links": [{"href": "/event/castroville-artichoke-festival/", "label": "Castroville Artichoke Festival"}, {"href": "/events/october/", "label": "October events"}]}],
+  faq: [{"q": "What are the best free things to do in Moss Landing?", "a": "The docent walks at Elkhorn Slough Reserve (Saturdays and Sundays at 10 and 11), the reserve's trails (CDFW lists no admission fee; open Wednesday to Sunday), Moss Landing, Salinas River and Zmudowski state beaches (no fee), and walking the harbor to watch the fishing boats."}, {"q": "What is there to do in Moss Landing with kids?", "a": "The Elkhorn Slough Safari boat tour (ages 3 and up; children 3 to 12 are $36), family kayak tours and rentals (children 5 and up to rent at Kayak Connection), the docent walks and the beaches. The Monterey Bay Aquarium is about half an hour south."}, {"q": "What can you do in Moss Landing on a rainy day?", "a": "Browse the antique shops, eat at the harbor's fish markets and seafood restaurants, or drive to the Monterey Bay Aquarium."}, {"q": "How many days do you need in Moss Landing?", "a": "Half a day for one slough trip or whale watch plus lunch at the harbor. A full day lets you do both, or add the reserve trails (Wednesday to Sunday)."}, {"q": "When is the best time to visit Moss Landing?", "a": "December to March for gray whales and humpbacks, spring and fall for orcas, and September and October for the calmest paddling. Go out in the morning, before the wind picks up."}],
+  nearby: [{"href": "/things-to-do/seaside-marina/", "label": "South: things to do in Seaside & Marina"}, {"href": "/things-to-do/watsonville/", "label": "North: things to do in Watsonville"}, {"href": "/things-to-do/monterey/", "label": "Things to do in Monterey"}],
+  related: [{"href": "/event/castroville-artichoke-festival/", "label": "Castroville Artichoke Festival"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}, {"href": "/monterey-farmers-market/", "label": "Monterey County farmers markets"}, {"href": "/monterey-events-calendar/", "label": "The events calendar, month by month"}],
+};
+---
+
+<TownHubPage {...props} />

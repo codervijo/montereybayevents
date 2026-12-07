@@ -1,0 +1,30 @@
+---
+// /things-to-do/big-sur/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/big-sur.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["big-sur"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Big Sur, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Point Sur lightstation tours, Pfeiffer Beach, Andrew Molera, Garrapata and the elephant seals, with the trails closed after the Timber Fire.",
+  h1: `Things to do in <span class="text-brass">Big Sur</span>`,
+  intro: [
+    "Big Sur isn't a town with a center; it's the stretch of Highway 1 coast south of Carmel, with state parks, national forest beaches and a few clusters of lodges along the way. Almost everything to do here is outdoors: redwood canyons, river-mouth beaches, headlands and overlooks. This winter several of the best-known trails are closed after the Timber Fire, and the McWay Falls overlook closes from December 14 for bridge work, so each place below says what is open and what isn't.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. Big Sur closures change with the weather. Stop at Big Sur Station for current trail status before you head out. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "First time", "id": "pfeiffer-big-sur-state-park", "why": "Redwoods along the Big Sur River with short riverside walks; the canyon trails are closed for now."}, {"label": "Guided tour", "id": "point-sur-state-historic-park", "why": "Volunteer-led tours of the old lightstation on its rock; first come, first served."}, {"label": "Beach", "id": "pfeiffer-beach", "why": "Keyhole Rock and sea stacks at the end of a narrow canyon road; drive in only."}, {"label": "Free", "id": "piedras-blancas-elephant-seals", "why": "Free boardwalk viewing; December to March is pupping season."}, {"label": "Rainy day", "id": "henry-miller-memorial-library", "why": "A bookshop and arts space under the redwoods, open daily 11 to 5."}, {"label": "With kids", "id": "ewoldsen-nature-center", "why": "The state park's small nature center, Friday to Sunday."}],
+  seasons: [{"season": "Winter (December–February)", "text": "Elephant seals crowd Piedras Blancas from December to March, with births peaking by late January, and gray whales pass Garrapata. Andrew Molera's Trail Camp is closed until a projected May 1, 2027 reopening, and Sycamore Canyon Road to Pfeiffer Beach often closes after rain.", "links": [{"href": "/events/december/", "label": "December events"}]}, {"season": "Spring (March–May)", "text": "The Forest Service closure order for the Timber and Plaskett fires runs to May 31, 2027; check which trails have reopened before planning a hike.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Summer (June–August)", "text": "The Creamery Meadow footbridge at Andrew Molera is allowed from June 15 to October 31. June to August can be foggy and cold at Pfeiffer Beach, and fog is common at Point Lobos from July to September.", "links": [{"href": "/monterey-car-week/", "label": "Monterey Car Week, to the north in August"}]}, {"season": "Fall (September–November)", "text": "The Big Sur Food & Wine Festival is in early November, and the elephant seals have another peak around late October.", "links": [{"href": "/event/big-sur-food-wine-festival/", "label": "Big Sur Food & Wine Festival"}, {"href": "/events/november/", "label": "November events"}]}],
+  faq: [{"q": "What are the best free things to do in Big Sur?", "a": "The elephant seal viewing at Piedras Blancas (free, no reservations), the Vicente Flat Trail (free roadside parking on Highway 1) and Big Sur Station's visitor center. Most state parks and Forest Service beaches charge a day-use fee, usually $10 per vehicle."}, {"q": "What is there to do in Big Sur with kids?", "a": "The River Path and nature center at Pfeiffer Big Sur, the Point Sur lightstation tour (ages 6 to 17 $10, 5 and under free; it climbs 360 feet with stairs), the beach walk at Andrew Molera, the elephant seals, and the easy trails at Point Lobos."}, {"q": "What can you do in Big Sur on a rainy day?", "a": "The Henry Miller Memorial Library (daily 11 to 5), Big Sur Station (daily 9 to 4, closed federal holidays), the Ewoldsen nature center at Pfeiffer Big Sur (Friday to Sunday), or Hearst Castle's guided tours at the south end of the coast. Heavy rain can close Sycamore Canyon Road and some south-coast beach access."}, {"q": "How many days do you need in Big Sur?", "a": "One long day covers the coast from Carmel to Pfeiffer Big Sur, with stops at Garrapata, Point Sur and Pfeiffer Beach. A second day adds the south coast — Limekiln, Sand Dollar Beach and the elephant seals — or Hearst Castle."}, {"q": "When is the best time to visit Big Sur?", "a": "December to March for the elephant seals and migrating gray whales, though winter rain can close roads and beach access. Summer is often foggy on the coast. This winter, check the Timber Fire trail closures first; the Forest Service order runs through May 31, 2027."}],
+  nearby: [{"href": "/things-to-do/carmel/", "label": "North: things to do in Carmel-by-the-Sea"}, {"href": "/things-to-do/carmel-valley/", "label": "Inland: things to do in Carmel Valley"}],
+  related: [{"href": "/event/big-sur-food-wine-festival/", "label": "Big Sur Food & Wine Festival"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}, {"href": "/monterey-events-calendar/", "label": "The events calendar, month by month"}],
+};
+---
+
+<TownHubPage {...props} />

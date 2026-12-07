@@ -15,10 +15,13 @@ const CAR_WEEK: NavLink = { to: "/monterey-car-week/", label: "Car Week" };
 export function SiteHeader({
   pathname = "/",
   seasonal,
+  towns = [],
 }: {
   pathname?: string;
   /** Holiday-season item that replaces "Car Week" (src/data/season.ts). */
   seasonal?: NavLink;
+  /** Town hubs for the "Things to do" dropdown (v7.D), from HUBS at build time. */
+  towns?: NavLink[];
 }) {
   const [open, setOpen] = useState(false);
   const links: NavLink[] = [
@@ -51,18 +54,45 @@ export function SiteHeader({
         </a>
 
         <nav className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.to}
-              href={l.to}
-              aria-current={isActive(l.to) ? "page" : undefined}
-              className={`text-xs font-semibold uppercase tracking-[0.18em] transition-colors hover:text-foreground ${
-                isActive(l.to) ? "text-brass" : "text-muted-foreground"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l) => {
+            const a = (
+              <a
+                key={l.to}
+                href={l.to}
+                aria-current={isActive(l.to) ? "page" : undefined}
+                className={`text-xs font-semibold uppercase tracking-[0.18em] transition-colors hover:text-foreground ${
+                  isActive(l.to) ? "text-brass" : "text-muted-foreground"
+                }`}
+              >
+                {l.label}
+              </a>
+            );
+            if (l.to !== "/things-to-do/" || towns.length === 0) return a;
+            // v7.D: the town hubs, shown on hover or keyboard focus. Plain links,
+            // so every hub is in the prerendered HTML of every page.
+            return (
+              <div key={l.to} className="group relative">
+                {a}
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="w-56 border border-border/70 bg-background py-2 shadow-lg">
+                    {towns.map((t) => (
+                      <li key={t.to}>
+                        <a
+                          href={t.to}
+                          aria-current={pathname === t.to ? "page" : undefined}
+                          className={`block px-4 py-1.5 text-sm transition-colors hover:text-brass ${
+                            pathname === t.to ? "text-brass" : "text-muted-foreground"
+                          }`}
+                        >
+                          {t.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         <button
@@ -78,7 +108,7 @@ export function SiteHeader({
 
       {open && (
         <nav className="flex flex-col border-t border-border/70 px-5 py-2 md:hidden">
-          {links.map((l) => (
+          {links.map((l) => [
             <a
               key={l.to}
               href={l.to}
@@ -89,8 +119,17 @@ export function SiteHeader({
               }`}
             >
               {l.label}
-            </a>
-          ))}
+            </a>,
+            l.to === "/things-to-do/" && towns.length > 0 && (
+              <div key="towns" className="-mt-1 mb-1 flex flex-wrap gap-x-4 gap-y-1 pl-3">
+                {towns.map((t) => (
+                  <a key={t.to} href={t.to} onClick={() => setOpen(false)} className="py-1 text-sm text-muted-foreground hover:text-brass">
+                    {t.label}
+                  </a>
+                ))}
+              </div>
+            ),
+          ])}
         </nav>
       )}
     </header>

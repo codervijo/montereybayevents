@@ -1,0 +1,30 @@
+---
+// /things-to-do/salinas/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/salinas.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["salinas"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Salinas, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "The National Steinbeck Center, lunch at the Steinbeck House, the Monterey Zoo, Fort Ord trails and day trips to Pinnacles and San Juan Bautista.",
+  h1: `Things to do in <span class="text-brass">Salinas</span>`,
+  intro: [
+    "Salinas is Monterey County's inland farm city, and the town John Steinbeck was born in and wrote about. Oldtown has the National Steinbeck Center and the Victorian house where he was born, which now serves lunch. The rest of the list is mostly outdoors: the Fort Ord trails west of town, the Monterey Zoo and city parks, plus the day trips Salinas is a natural base for: Pinnacles National Park, the mission and state historic park at San Juan Bautista, and Fremont Peak.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. Some venues, like the rodeo museum, open only by appointment outside their season, and we say so. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "First time", "id": "national-steinbeck-center", "why": "Steinbeck's life and the valley he wrote about; daily 10 to 5."}, {"label": "Lunch", "id": "steinbeck-house", "why": "Lunch in the house where Steinbeck was born, Tuesday to Saturday 11 to 2."}, {"label": "With kids", "id": "monterey-zoo", "why": "Open daily 10 to 3."}, {"label": "Free hike", "id": "fort-ord-national-monument", "why": "No fee, dawn to dusk, on the old Army land west of town."}, {"label": "Day trip", "id": "pinnacles-national-park", "why": "Spring is best; the west entrance is reached from Soledad."}, {"label": "Rainy day", "id": "hartnell-planetarium", "why": "Shows at Hartnell College's planetarium."}],
+  seasons: [{"season": "Winter (December–February)", "text": "The Tree for Peace lighting and the Holiday Parade of Lights are on Thanksgiving weekend, and the Boronda Adobe is lit for the holidays. The Alisal farmers market keeps winter hours, 11 to 2, from November.", "links": [{"href": "/event/salinas-holiday-parade-of-lights/", "label": "Salinas Holiday Parade of Lights"}, {"href": "/holiday-lights/#boronda-adobe-illumination", "label": "Illumination at the Boronda Adobe"}]}, {"season": "Spring (March–May)", "text": "Spring is the best season at Pinnacles; arrive before 8 a.m. on busy weekends, and the east-side shuttle runs on late-winter and spring weekends.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Summer (June–August)", "text": "The California Rodeo is in July, when the Rodeo Heritage Museum opens all four days. In mid-August, Car Week brings the Pre-Reunion and the Motorsports Reunion to Laguna Seca.", "links": [{"href": "/event/rolex-monterey-motorsports-reunion/", "label": "Rolex Monterey Motorsports Reunion"}, {"href": "/laguna-seca-map/", "label": "Laguna Seca map"}]}, {"season": "Fall (September–November)", "text": "Laguna Seca hosts the IndyCar finale in early September, and the California International Airshow flies at the Salinas airport in late September.", "links": [{"href": "/event/indycar-grand-prix-of-monterey/", "label": "IndyCar Grand Prix of Monterey"}, {"href": "/event/california-international-airshow-salinas/", "label": "California International Airshow"}, {"href": "/events/september/", "label": "September events"}]}],
+  faq: [{"q": "What are the best free things to do in Salinas?", "a": "Hike the Fort Ord National Monument (no fee), walk Oldtown, use the city parks such as Natividad Creek, and visit Mission Soledad to the south (no fee listed; donations welcome)."}, {"q": "What is there to do in Salinas with kids?", "a": "The Monterey Zoo (ages 2 to 14 $27.50, under 2 free), the National Steinbeck Center, the Hartnell planetarium, Natividad Creek Park, and San Juan Bautista State Historic Park."}, {"q": "What can you do in Salinas on a rainy day?", "a": "The National Steinbeck Center, lunch at the Steinbeck House, a planetarium show at Hartnell, or a play at The Western Stage."}, {"q": "How many days do you need in Salinas?", "a": "One day covers the Steinbeck Center, lunch at the Steinbeck House and Oldtown. Pinnacles and San Juan Bautista each make a separate day trip."}, {"q": "When is the best time to visit Salinas?", "a": "Spring for Pinnacles and Fort Ord, July for the California Rodeo, and August and September for the races at Laguna Seca and the airshow."}],
+  nearby: [{"href": "/things-to-do/seaside-marina/", "label": "West: things to do in Seaside & Marina"}, {"href": "/things-to-do/monterey/", "label": "Things to do in Monterey"}, {"href": "/things-to-do/carmel-valley/", "label": "Things to do in Carmel Valley"}],
+  related: [{"href": "/laguna-seca-map/", "label": "Laguna Seca map"}, {"href": "/event/salinas-holiday-parade-of-lights/", "label": "Salinas Holiday Parade of Lights"}, {"href": "/monterey-farmers-market/", "label": "Monterey County farmers markets"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}],
+};
+---
+
+<TownHubPage {...props} />

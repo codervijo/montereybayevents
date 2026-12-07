@@ -1,0 +1,30 @@
+---
+// /things-to-do/seaside-marina/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/seaside-marina.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["seaside-marina"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Seaside & Marina, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Fort Ord Dunes, Marina State Beach, the Fort Ord National Monument trails, Laguna Grande and Sand City's art district, plus this week's events.",
+  h1: `Things to do in <span class="text-brass">Seaside & Marina</span>`,
+  intro: [
+    "Seaside, Sand City and Marina line the bay north of Monterey, on land that was largely the Fort Ord Army base. The old base is now two public landscapes: Fort Ord Dunes State Park along the shore and the Fort Ord National Monument's trails inland. Between them are the tall dunes of Marina State Beach, where hang gliders launch, the Recreation Trail running south to Monterey, Seaside's lakes and parks, and the studios of Sand City's West End.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. The state beach pages here don't publish a day-use fee, and we say so rather than guess. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "First time", "id": "fort-ord-dunes-state-park", "why": "Miles of open shore, old Army bunkers and a trail above the beach."}, {"label": "Watch the fliers", "id": "marina-state-beach", "why": "Tall dunes where hang gliders and kite flyers ride the wind."}, {"label": "Free hike", "id": "fort-ord-national-monument", "why": "No fee, dawn to dusk; wildflowers in late winter and spring."}, {"label": "With kids", "id": "laguna-grande-regional-park", "why": "A lake park between Seaside and Monterey, open dawn till dusk."}, {"label": "Market", "id": "marina-certified-farmers-market", "why": "Sundays 10 to 2 year-round, with a short winter break."}, {"label": "Art", "id": "sand-city-west-end-arts-district", "why": "Studios and murals in Sand City's West End."}],
+  seasons: [{"season": "Winter (December–February)", "text": "Seaside's Winter Wonderland and Marina's tree lighting are in early December. Both farmers markets take a winter break: Marina's last 2026 market is December 13 (back January 3, 2027) and Seaside's is December 17 (back January 7, 2027). Salamanders move to the Fort Ord vernal pools in winter.", "links": [{"href": "/holiday-lights/#seaside-winter-wonderland", "label": "Seaside Winter Wonderland"}, {"href": "/holiday-lights/#marina-tree-lighting", "label": "Marina tree lighting"}, {"href": "/events/december/", "label": "December events"}]}, {"season": "Spring (March–May)", "text": "Wildflowers bloom on the Fort Ord National Monument in late winter and early spring. Snowy plover nesting areas close parts of the beaches from spring.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Summer (June–August)", "text": "Laguna Grande hosts Sunday Blues in the Park in July and August. Car Week brings the Automobilia Collectors Expo to Seaside in mid-August, and Sand City holds its West End Celebration in late August.", "links": [{"href": "/event/automobilia-collectors-expo/", "label": "Automobilia Collectors Expo"}, {"href": "/event/sand-city-west-end-celebration/", "label": "Sand City West End Celebration"}, {"href": "/monterey-car-week/", "label": "Monterey Car Week"}]}],
+  faq: [{"q": "What are the best free things to do in Seaside and Marina?", "a": "Hike the Fort Ord National Monument (no fee), walk or bike the Monterey Bay Coastal Recreation Trail, visit Locke-Paddon wetland park in Marina and Laguna Grande in Seaside, and see the Sand City art park and West End murals. The state beach pages publish no day-use fee."}, {"q": "What is there to do in Seaside and Marina with kids?", "a": "Laguna Grande, Roberts Lake and Highland Otis Park in Seaside, Locke-Paddon Park in Marina, the beach trail at Fort Ord Dunes, and the Sunday farmers market in Marina. The Monterey Bay Aquarium is a short drive south."}, {"q": "What can you do in Seaside and Marina on a rainy day?", "a": "Not much here is indoors. The Monterey Bay Aquarium is the closest all-weather option, a short drive south on Cannery Row."}, {"q": "How many days do you need in Seaside and Marina?", "a": "A day: a morning at Fort Ord Dunes or Marina State Beach, a ride along the Recreation Trail, and an afternoon hike at the National Monument. Most visitors combine it with Monterey."}, {"q": "When is the best time to visit Seaside and Marina?", "a": "Late winter and spring for the Fort Ord wildflowers, summer Sundays for Blues in the Park at Laguna Grande, and windy afternoons at Marina State Beach to watch the hang gliders."}],
+  nearby: [{"href": "/things-to-do/monterey/", "label": "Next door: things to do in Monterey"}, {"href": "/things-to-do/moss-landing/", "label": "North: things to do in Moss Landing"}, {"href": "/things-to-do/salinas/", "label": "Inland: things to do in Salinas"}],
+  related: [{"href": "/event/sand-city-west-end-celebration/", "label": "Sand City West End Celebration"}, {"href": "/holiday-lights/", "label": "Holiday lights map"}, {"href": "/monterey-farmers-market/", "label": "Monterey County farmers markets"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}],
+};
+---
+
+<TownHubPage {...props} />

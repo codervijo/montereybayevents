@@ -1,0 +1,30 @@
+---
+// /things-to-do/watsonville/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/watsonville.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["watsonville"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Watsonville, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Free wetland trails, Pinto Lake, Gizdich Ranch pies, Martinelli's store, the Ag History Project and nearby state beaches, plus this week's events.",
+  h1: `Things to do in <span class="text-brass">Watsonville</span>`,
+  intro: [
+    "Watsonville is the farm town of the Pajaro Valley, at the south end of Santa Cruz County, and most of what there is to do reflects that: Martinelli's cider store, the Gizdich Ranch pie shop, an agricultural history museum and a Friday farmers market near City Plaza. Its other surprise is a network of free trails through the sloughs and wetlands inside the city, and the state beaches at Sunset and Manresa are a short drive west.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. A few venues publish conflicting hours on their own pages; those are marked check before you go. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "Free", "id": "watsonville-wetland-trails", "why": "Miles of free trails through the wetlands inside the city, open daily."}, {"label": "Farm history", "id": "agricultural-history-project", "why": "Free (suggested $5 donation), open the second Saturday of each month."}, {"label": "Treat", "id": "gizdich-ranch", "why": "The pie shop is open daily 9 to 5; u-pick is closed for 2026."}, {"label": "With kids", "id": "pinto-lake-county-park", "why": "A lakeside county park, sunrise to sunset."}, {"label": "Beach", "id": "manresa-state-beach", "why": "Wide sand west of town; leashed dogs allowed."}, {"label": "Rainy day", "id": "martinellis-company-store", "why": "Free tastings at the cider maker's store, Monday to Saturday."}],
+  seasons: [{"season": "Winter (December–February)", "text": "Sparky's Holiday Lights runs at the fairgrounds, and the Plaza has its holiday lights and Noche de Brillo. The Nature Center keeps weekend winter hours, 11 to 4.", "links": [{"href": "/event/sparkys-holiday-lights/", "label": "Sparky's Holiday Lights"}, {"href": "/holiday-lights/#watsonville-tree-lighting", "label": "Holiday Lights in the Plaza"}, {"href": "/holiday-lights/#noche-de-brillo", "label": "Noche de Brillo"}]}, {"season": "Spring (March–May)", "text": "Boat inspections at Pinto Lake run longer hours from March to September, and Manresa's tent camping opens in mid-May.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Summer (June–August)", "text": "The Strawberry Festival is in early August.", "links": [{"href": "/event/annual-watsonville-strawberry-festival/", "label": "Watsonville Strawberry Festival"}]}, {"season": "Fall (September–November)", "text": "The Santa Cruz County Fair is at the fairgrounds in September, and the Día de Muertos festival fills City Plaza on November 1.", "links": [{"href": "/event/santa-cruz-county-fair/", "label": "Santa Cruz County Fair"}, {"href": "/event/watsonville-dia-de-muertos-festival/", "label": "Watsonville Día de Muertos"}, {"href": "/events/november/", "label": "November events"}]}],
+  faq: [{"q": "What are the best free things to do in Watsonville?", "a": "Walk the city's wetland trails and the Upper Struve Slough Trail, visit the Agricultural History Project on its second Saturday (free; $5 suggested donation), taste at Martinelli's store, and see City Plaza. The library is free too."}, {"q": "What is there to do in Watsonville with kids?", "a": "Pinto Lake County Park, Ramsay Park and its pump track, the Nature Center (with free Sunday walks), the Agricultural History Project, and the Watsonville library."}, {"q": "What can you do in Watsonville on a rainy day?", "a": "Martinelli's company store, Pajaro Valley Arts (Tuesday to Saturday 11 to 4), the Pajaro Valley Historical Association (Tuesday to Thursday 11 to 3), and the library."}, {"q": "How many days do you need in Watsonville?", "a": "One day: a morning on the wetland trails, lunch and pie at Gizdich Ranch, an afternoon at Martinelli's and an evening on Manresa or Sunset beach."}, {"q": "When is the best time to visit Watsonville?", "a": "The second Saturday of the month for the Agricultural History Project, Fridays for the farmers market, early August for the Strawberry Festival and November 1 for Día de Muertos."}],
+  nearby: [{"href": "/things-to-do/aptos/", "label": "Up the coast: things to do in Aptos"}, {"href": "/things-to-do/moss-landing/", "label": "South: things to do in Moss Landing"}, {"href": "/things-to-do/santa-cruz/", "label": "Things to do in Santa Cruz"}],
+  related: [{"href": "/event/watsonville-dia-de-muertos-festival/", "label": "Watsonville Día de Muertos"}, {"href": "/event/annual-watsonville-strawberry-festival/", "label": "Watsonville Strawberry Festival"}, {"href": "/holiday-lights/", "label": "Holiday lights map"}, {"href": "/santa-cruz-farmers-market/", "label": "Santa Cruz County farmers markets"}],
+};
+---
+
+<TownHubPage {...props} />

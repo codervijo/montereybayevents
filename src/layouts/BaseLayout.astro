@@ -8,12 +8,15 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.tsx";
 import SiteFooter from "../components/SiteFooter.astro";
 import { holidayNavItem } from "../data/season";
+import { HUBS, hubHref } from "../data/thingsToDo";
 
 const pathname = Astro.url.pathname;
 // Computed at build and passed in, so the island hydrates with the same nav it
 // was rendered with — evaluating the date in the browser would disagree with
 // the prerendered HTML whenever the page is older than today.
 const seasonal = holidayNavItem();
+// v7.D: town hubs for the "Things to do" dropdown, in HUBS order.
+const towns = Object.values(HUBS).map((h) => ({ to: hubHref(h.slug), label: h.town }));
 ---
 
 <!doctype html>
@@ -32,7 +35,7 @@ const seasonal = holidayNavItem();
   </head>
   <body>
     <div class="min-h-screen">
-      <SiteHeader client:load pathname={pathname} seasonal={seasonal} />
+      <SiteHeader client:load pathname={pathname} seasonal={seasonal} towns={towns} />
       <slot />
       <SiteFooter />
     </div>

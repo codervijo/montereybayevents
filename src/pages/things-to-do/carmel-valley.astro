@@ -1,0 +1,30 @@
+---
+// /things-to-do/carmel-valley/ (v7.C, 2026-12-07).
+// Items: data/things-to-do/carmel-valley.json (each from its official site, checked
+// 2026-12-07). The hand-written parts below only restate those items' facts or
+// point at pages already on this site.
+import TownHubPage from "../../components/TownHubPage.astro";
+import { HUBS } from "../../data/thingsToDo";
+
+const hub = HUBS["carmel-valley"]!;
+const n = hub.items.length;
+const count = n >= 50 ? "50+" : n >= 40 ? "40+" : n >= 30 ? "30+" : n >= 20 ? "20+" : undefined;
+
+const props = {
+  hub,
+  title: `Things to Do in Carmel Valley, CA (2026):${count ? ` ${count}` : ""} Ideas + Events This Week`,
+  description: "Garland Ranch and Palo Corona trails, the village tasting rooms, Earthbound Farm and Tatum's Treehouse, plus what's on in Carmel Valley this week.",
+  h1: `Things to do in <span class="text-brass">Carmel Valley</span>`,
+  intro: [
+    "Carmel Valley follows the Carmel River inland from Highway 1: the Earthbound farm stand and Palo Corona's Discovery Center near the mouth of the valley, Garland Ranch's trails along the river, and the village further up with its tasting rooms, a history center and an artists' gallery. It's a day of hiking, tasting and eating rather than sightseeing, and the Carmel Mission and Point Lobos are a short drive back to the coast.",
+    `Each of the ${n} places below has its address, cost, hours where published, and a link to its own official site, which is where we checked it. The regional parks don't publish entry fees or opening hours for every trail, and we mark those rather than guess. The week's events at the top come from our calendar and change every day.`,
+  ],
+  picks: [{"label": "Hike", "id": "garland-ranch-regional-park", "why": "From the river up through oak woodland to ridgeline views."}, {"label": "Farm stop", "id": "earthbound-farm-stand", "why": "Organic produce, a café and a kids' garden, open seven days."}, {"label": "With kids", "id": "carmel-valley-community-park", "why": "The village park, next to the inclusive Tatum's Treehouse playground."}, {"label": "Wine", "id": "carmel-valley-tasting-rooms", "why": "Tasting rooms clustered in and around the village."}, {"label": "Rainy day", "id": "carmel-valley-history-center", "why": "The valley's ranching and resort past, weekend afternoons 1 to 4."}, {"label": "Open space", "id": "palo-corona-regional-park", "why": "The Discovery Center at the valley mouth, Friday to Sunday 10 to 4."}],
+  seasons: [{"season": "Winter (December–February)", "text": "The Carmel Valley Christmas tree lighting is in early December. The Garland Ranch and Palo Corona visitor centers close on Christmas Day, and Earthbound Farm closes on Christmas and New Year's Day.", "links": [{"href": "/holiday-lights/#carmel-valley-tree-lighting", "label": "Carmel Valley tree lighting"}, {"href": "/events/december/", "label": "December events"}]}, {"season": "Spring (March–May)", "text": "Red azolla covers Animas Pond at Palo Corona in spring.", "links": [{"href": "/events/", "label": "Upcoming events"}]}, {"season": "Fall (September–November)", "text": "The CVAC Turkey Trot runs on Thanksgiving morning.", "links": [{"href": "/event/cvac-turkey-trot-2026/", "label": "CVAC Turkey Trot"}, {"href": "/events/november/", "label": "November events"}]}],
+  faq: [{"q": "What are the best free things to do in Carmel Valley?", "a": "Hike Garland Ranch or Palo Corona (neither park page lists an entry fee), play at Tatum's Treehouse in the Community Park, and browse the Art Association gallery in the village. The tasting rooms and the Carmel Mission charge."}, {"q": "What is there to do in Carmel Valley with kids?", "a": "Tatum's Treehouse in Carmel Valley Community Park, the kids' garden at the Earthbound farm stand, the lower river trails at Garland Ranch, and the Discovery Center at Palo Corona. The Monterey Bay Aquarium is the all-weather fallback."}, {"q": "What can you do in Carmel Valley on a rainy day?", "a": "The village tasting rooms, the Carmel Valley History Center (Saturday and Sunday, 1 to 4), the Art Association gallery, the Carmel Mission's basilica and museum (Wednesday to Sunday), or the Monterey Bay Aquarium."}, {"q": "How many days do you need in Carmel Valley?", "a": "One day: a morning hike at Garland Ranch or Palo Corona, lunch at the farm stand, and an afternoon in the village tasting rooms. Add a day for Carmel and Point Lobos."}, {"q": "When is the best time to visit Carmel Valley?", "a": "Spring for the trails and Palo Corona's red pond; weekends if you want the history center open; early December for the village tree lighting."}],
+  nearby: [{"href": "/things-to-do/carmel/", "label": "Down the valley: things to do in Carmel-by-the-Sea"}, {"href": "/things-to-do/big-sur/", "label": "South: things to do in Big Sur"}, {"href": "/things-to-do/monterey/", "label": "Things to do in Monterey"}],
+  related: [{"href": "/event/cvac-turkey-trot-2026/", "label": "CVAC Turkey Trot"}, {"href": "/holiday-lights/", "label": "Holiday lights map"}, {"href": "/events/", "label": "Every upcoming event around Monterey Bay"}, {"href": "/monterey-farmers-market/", "label": "Monterey County farmers markets"}],
+};
+---
+
+<TownHubPage {...props} />
