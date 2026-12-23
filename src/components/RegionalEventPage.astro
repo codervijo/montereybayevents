@@ -19,6 +19,14 @@ import {
   primaryMonth,
   type RegionalEvent,
 } from "../data/events-2026";
+import {
+  EVENTS_2027_HREF,
+  eventsInMonth2027,
+  is2027,
+  monthHref2027,
+  monthMeta2027,
+  type RegionalEvent2027,
+} from "../data/events-2027";
 import { buildFaqJsonLd, buildRegionalEventJsonLd } from "../lib/regionalEventSchema";
 import { isPastDate } from "../lib/isPast";
 import GlanceFigure from "./GlanceFigure.astro";
@@ -32,16 +40,21 @@ import { cityHubHref } from "../data/cityHubs";
 import { townHubFor } from "../data/thingsToDo";
 import { inCarWeekSeason } from "../data/season";
 
-const { event } = Astro.props as { event: RegionalEvent };
+const { event } = Astro.props as { event: RegionalEvent | RegionalEvent2027 };
+// v8.B: 2027 rows share this template. Every 2026 page renders exactly as before.
+const y2027 = is2027(event);
+const year = y2027 ? 2027 : 2026;
 
 const site = "https://montereybayevents.com";
-const month = monthMeta(primaryMonth(event));
+const month = y2027 ? monthMeta2027(event.months[0]!) : monthMeta(primaryMonth(event as RegionalEvent));
+// v8.B: the printable calendar link below renders for 2026 rows only until v8.D.
+const monthUrl = y2027 ? monthHref2027(event.months[0]!) : monthHref(primaryMonth(event as RegionalEvent));
 const dateLabel = event.dateText || DATE_TBA;
 // Build-time, not view-time — see src/lib/isPast.ts.
 const isPast = isPastDate(event.start, event.end);
 const venueMap = regionalVenueMap(event.slug);
 const photo = venuePhoto(event.slug);
-const done = event.recurrence ? "The 2026 edition has finished." : "This event has finished.";
+const done = event.recurrence ? `The ${year} edition has finished.` : "This event has finished.";
 const fmtDay = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const fmtRange = (a: string, b?: string) => (b && b !== a ? `${fmtDay(a)} to ${fmtDay(b)}` : fmtDay(a));
@@ -62,7 +75,7 @@ const desc = (event.metaDescription ?? event.description ?? fallbackDescription)
 const keywords = [
   event.name,
   `${event.city ?? event.county} events`,
-  `${event.county} County events 2026`,
+  `${event.county} County events ${year}`,
   event.category,
   "Central Coast events",
 ]
@@ -91,7 +104,7 @@ const cityHub = cityHubHref(event.city);
 // v7.D: up-link to the town's things-to-do hub, where one exists.
 const townHub = townHubFor(event.city);
 
-const others = eventsInMonth(month.key)
+const others = (y2027 ? eventsInMonth2027(event.months[0]!) : eventsInMonth(primaryMonth(event as RegionalEvent)))
   .filter((e) => e.slug !== event.slug)
   .slice(0, 6);
 ---
@@ -133,7 +146,7 @@ const others = eventsInMonth(month.key)
     {event.county === "Monterey" && <FireAlert />}
 
     <a
-      href={monthHref(month.key)}
+      href={monthUrl}
       class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:text-brass"
     >
       ← Central Coast events in {month.label}
@@ -195,12 +208,18 @@ const others = eventsInMonth(month.key)
         }
 
         {
-          isPast && event.recurrence && (
+          isPast && event.hiatus ? (
+            <div class="mt-4 border-l-2 border-brass pl-4" id="next-edition">
+              <p class="text-sm text-foreground">
+                {event.hiatus.note} <a href={event.hiatus.source} class="text-brass hover:underline" rel="noopener">Source</a>.
+              </p>
+            </div>
+          ) : isPast && event.recurrence && (
             <div class="mt-4 border-l-2 border-brass pl-4" id="next-edition">
               <p class="text-sm text-foreground">{event.recurrence}</p>
               <p class="mt-2 text-sm text-foreground">
                 {event.nextEdition
-                  ? <>Next: <a href={event.nextEdition.source} class="text-brass hover:underline" rel="noopener">{fmtRange(event.nextEdition.start, event.nextEdition.end)}</a>, as announced by the organiser.</>
+                  ? <>Next: <a href={event.nextEdition.source} class="text-brass hover:underline" rel="noopener">{fmtRange(event.nextEdition.start, event.nextEdition.end)}</a>, as {event.nextEdition.by ? <>listed by {event.nextEdition.by}</> : "announced by the organiser"}.</>
                   : <>The next dates have not been announced yet. We add them when the organiser publishes them.</>}
               </p>
             </div>
@@ -219,21 +238,23 @@ const others = eventsInMonth(month.key)
                   ? "Hours as published by the organiser."
                   : event.start
                     ? "We don't have a confirmed start time for this one — the date is the organizer's published date. Check the official page before you travel."
-                    : "The organizer has not published a 2026 date yet. This page will carry the date once one is announced — we don't estimate them."
+                    : `The organizer has not published a ${year} date yet. This page will carry the date once one is announced — we don't estimate them.`
           }
         </p>
         <a
-          href={monthHref(month.key)}
+          href={monthUrl}
           class="mt-4 inline-block text-sm text-brass hover:underline"
         >
           Everything else in {month.label} →
         </a>
+        {!y2027 && (
         <a
           href={`/monterey-events-calendar/#${month.key}`}
           class="mt-2 block text-sm text-muted-foreground hover:text-brass"
         >
           See {month.label} on the calendar
         </a>
+        )}
       </section>
 
       <section>
@@ -417,10 +438,10 @@ const others = eventsInMonth(month.key)
             ))}
           </div>
           <a
-            href="/events/"
+            href={y2027 ? EVENTS_2027_HREF : "/events/"}
             class="mt-6 inline-block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:text-brass"
           >
-            All 2026 Central Coast events →
+            All {year} Central Coast events →
           </a>
         </section>
       )

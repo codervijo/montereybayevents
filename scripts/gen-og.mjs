@@ -182,7 +182,23 @@ targets.push(
 
 // Rows carrying existingSlug / hubHref have no /event/ page of their own —
 // they link to a Car Week page or a hub — so they get no card.
-for (const e of regionalEvents.filter((e) => !e.existingSlug && !e.hubHref)) {
+const { regionalEvents2027, listings2027, MONTHS_2027, eventsInMonth2027 } = await import("../src/data/events-2027.ts");
+// v8.B: the 2027 calendar index and one card per 2027 month that has listings.
+if (regionalEvents2027.length > 0) {
+  targets.push({
+    name: "events-2027",
+    svg: card({ kicker: "The 2027 calendar", title: "Central Coast Events", meta: `${listings2027.length} recurring events in Monterey & Santa Cruz counties` }),
+  });
+}
+for (const m of MONTHS_2027) {
+  const n = eventsInMonth2027(m.key).length;
+  if (n === 0) continue;
+  targets.push({
+    name: `month-2027-${m.key}`,
+    svg: card({ kicker: "What's on", title: m.label, meta: `${n} ${n === 1 ? "event" : "events"} across Monterey & Santa Cruz counties` }),
+  });
+}
+for (const e of [...regionalEvents, ...regionalEvents2027].filter((e) => !e.existingSlug && !e.hubHref)) {
   targets.push({
     name: `event-${e.slug}`,
     svg: card({

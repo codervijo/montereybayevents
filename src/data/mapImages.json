@@ -81,6 +81,102 @@
       1600
     ]
   },
+  "monterey-events-calendar-january-2027": {
+    "width": 1600,
+    "height": 1518,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-february-2027": {
+    "width": 1600,
+    "height": 1270,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-march-2027": {
+    "width": 1600,
+    "height": 1350,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-april-2027": {
+    "width": 1600,
+    "height": 1350,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-may-2027": {
+    "width": 1600,
+    "height": 1548,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-june-2027": {
+    "width": 1600,
+    "height": 1350,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-july-2027": {
+    "width": 1600,
+    "height": 1590,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-august-2027": {
+    "width": 1600,
+    "height": 1380,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-september-2027": {
+    "width": 1600,
+    "height": 1380,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-october-2027": {
+    "width": 1600,
+    "height": 1608,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-november-2027": {
+    "width": 1600,
+    "height": 1350,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "monterey-events-calendar-december-2027": {
+    "width": 1600,
+    "height": 1470,
+    "widths": [
+      800,
+      1600
+    ]
+  },
   "og-monterey-events-calendar": {
     "width": 1200,
     "height": 630,
@@ -116,6 +212,22 @@
     ]
   },
   "venue-bayonet-black-horse": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-beth-israel-carmel": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-big-sur-lodge": {
     "width": 1200,
     "height": 1134,
     "widths": [
@@ -172,6 +284,14 @@
     ]
   },
   "venue-chaminade": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-chautauqua-hall": {
     "width": 1200,
     "height": 1134,
     "widths": [
@@ -419,7 +539,39 @@
       1200
     ]
   },
+  "venue-roaring-camp": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
   "venue-salinas-airport": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-salinas-buddhist-temple": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-salinas-sports-complex": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-salinas-valley-fairgrounds": {
     "width": 1200,
     "height": 1134,
     "widths": [
@@ -508,6 +660,30 @@
     ]
   },
   "venue-steinbeck-plaza": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-sunset-center": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-toro-park": {
+    "width": 1200,
+    "height": 1134,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "venue-watsonville-buddhist-temple": {
     "width": 1200,
     "height": 1134,
     "widths": [

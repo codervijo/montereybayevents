@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { regionalEvents } from './src/data/events-2026';
+import { regionalEvents2027 } from './src/data/events-2027';
 import { pageImageUrls } from './src/data/visuals';
 import { regionalVenueMap, carWeekVenueMap } from './src/data/venueMaps';
 import { venuePhoto } from './src/data/venuePhotos';
@@ -11,12 +12,31 @@ import { allEventDetails } from './src/data/eventIndex';
 // row: only pages whose content we know changed, dated by hand in the commit
 // that changed them. Everything absent from here ships with no lastmod.
 const GUIDE_LASTMOD = {
+  // v8.D: 2027 hubs (Aug–Dec added, all reworded) and the 'See <month> 2027' link on the 2026 month pages.
+  '/events/2027/': '2026-12-23',
+  '/events/2027/january/': '2026-12-23',
+  '/events/2027/february/': '2026-12-23',
+  '/events/2027/march/': '2026-12-23',
+  '/events/2027/april/': '2026-12-23',
+  '/events/2027/may/': '2026-12-23',
+  '/events/2027/june/': '2026-12-23',
+  '/events/2027/july/': '2026-12-23',
+  '/events/2027/august/': '2026-12-23',
+  '/events/2027/september/': '2026-12-23',
+  '/events/2027/october/': '2026-12-23',
+  '/events/2027/november/': '2026-12-23',
+  '/events/2027/december/': '2026-12-23',
+  '/events/august/': '2026-12-23',
+  '/events/september/': '2026-12-23',
+  '/events/october/': '2026-12-23',
+  '/events/november/': '2026-12-23',
+  '/events/december/': '2026-12-23',
   '/laguna-seca/camping/': '2026-08-21',
   '/monterey-farmers-market/': '2026-10-03',
   '/santa-cruz-farmers-market/': '2026-10-03',
   '/laguna-seca-map/': '2026-10-05',
   '/monterey-car-week-map/': '2026-10-05',
-  '/monterey-events-calendar/': '2026-10-05',
+  '/monterey-events-calendar/': '2026-12-23',
   '/monterey-bay-card-show/': '2026-10-11',
   '/events/pacific-grove/': '2026-12-07',
   '/thanksgiving/': '2026-11-24',
@@ -36,6 +56,7 @@ const GUIDE_LASTMOD = {
   '/things-to-do/aptos/': '2026-12-07',
   '/things-to-do/salinas/': '2026-12-07',
   '/things-to-do/watsonville/': '2026-12-07',
+  // v8.B: the 2027 calendar (new pages).
 };
 
 // <image:image> entries for the pages whose point is an image — the maps and
@@ -90,7 +111,7 @@ export default defineConfig({
         if (vm) item = { ...item, img: [...item.img, { url: `https://montereybayevents.com/maps/${vm.key}.png` }] };
         const ph = venuePhoto(m[1]);
         if (ph) item = { ...item, img: [...item.img, { url: `https://montereybayevents.com/photos/venues/${ph.key}.jpg` }] };
-        const updated = regionalEvents.find((e) => e.slug === m[1])?.updated;
+        const updated = [...regionalEvents, ...regionalEvents2027].find((e) => e.slug === m[1])?.updated;
         return updated ? { ...item, lastmod: `${updated}T00:00:00-07:00` } : item;
       },
     }),

@@ -18,6 +18,7 @@ import {
   type RegionalEvent,
 } from "../../data/events-2026";
 import { buildItemListJsonLd } from "../../lib/regionalEventSchema";
+import { monthHref2027, monthMeta2027 } from "../../data/events-2027";
 
 export function getStaticPaths() {
   return MONTHS.map((m) => ({
@@ -106,6 +107,12 @@ const dateLabel = (e: RegionalEvent) => e.dateText || DATE_TBA;
       class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground hover:text-brass"
     >
       ← All 2026 events
+    </a>
+    <a
+      href={monthHref2027(monthKey)}
+      class="ml-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brass hover:underline"
+    >
+      See {monthMeta2027(monthKey).label} →
     </a>
 
     <p class="eyebrow mt-6">Monterey &amp; Santa Cruz counties</p>

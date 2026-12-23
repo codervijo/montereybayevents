@@ -22,6 +22,7 @@ import { allEventDetails, mapUrl, type EventDetail } from "../../data/eventIndex
 import { mapVenues } from "../../data/carWeekVenues";
 import { ROAD_CLOSURES_URL } from "../../data/events";
 import { regionalEventPages, type RegionalEvent } from "../../data/events-2026";
+import { regionalEventPages2027, type RegionalEvent2027 } from "../../data/events-2027";
 import { buildEventJsonLd, formatTime } from "../../lib/eventSchema";
 import { isPastDate } from "../../lib/isPast";
 
@@ -35,12 +36,17 @@ export function getStaticPaths() {
       params: { slug: regional.slug },
       props: { event: undefined, regional },
     })),
+    // v8.B: the 2027 calendar, same template; slugs disjoint (events2027.test.js).
+    ...regionalEventPages2027.map((regional) => ({
+      params: { slug: regional.slug },
+      props: { event: undefined, regional },
+    })),
   ];
 }
 
 const { event, regional } = Astro.props as {
   event?: EventDetail;
-  regional?: RegionalEvent;
+  regional?: RegionalEvent | RegionalEvent2027;
 };
 
 const site = "https://montereybayevents.com";

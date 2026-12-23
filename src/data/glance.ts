@@ -10,6 +10,7 @@
  * build time, so a card that knew today's date would go stale overnight.
  */
 import { regionalEventPages, DATE_TBA, type RegionalEvent } from "./events-2026.ts";
+import { regionalEventPages2027 } from "./events-2027.ts";
 import { allEventDetails, type EventDetail } from "./eventIndex.ts";
 
 export type GlanceRow = { label: string; value: string };
@@ -83,5 +84,5 @@ export const glanceAlt = (g: Glance) =>
   `At a glance: ${g.name}. ${g.rows.map((r) => `${r.label}: ${r.value}`).join(". ")}.`;
 
 export function allGlances(): Glance[] {
-  return [...allEventDetails.map(carWeekGlance), ...regionalEventPages.map(regionalGlance)];
+  return [...allEventDetails.map(carWeekGlance), ...regionalEventPages.map(regionalGlance), ...regionalEventPages2027.map((e) => regionalGlance(e as unknown as RegionalEvent))];
 }

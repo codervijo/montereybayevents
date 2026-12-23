@@ -8,7 +8,9 @@
         "california-turkish-arts-culture-festival",
         "festa-italia-monterey",
         "monterey-bay-greek-festival",
-        "ice-skating-by-the-bay"
+        "ice-skating-by-the-bay",
+        "whalefest-monterey",
+        "monterey-bay-jade-festival"
       ],
       "lat": 36.60269,
       "lon": -121.89343,
@@ -20,7 +22,8 @@
       "events": [
         "monterey-county-fair",
         "monterey-jazz-festival",
-        "winter-wonderfest-monterey"
+        "winter-wonderfest-monterey",
+        "california-roots-music-arts-festival"
       ],
       "lat": 36.59446,
       "lon": -121.86238,
@@ -32,7 +35,10 @@
       "events": [
         "indycar-grand-prix-of-monterey",
         "gridlife-laguna-festival",
-        "laguna-seca-speedtour"
+        "laguna-seca-speedtour",
+        "monterey-sportscar-championship",
+        "motoamerica-superbike-speedfest-at-monterey",
+        "sea-otter-classic"
       ],
       "lat": 36.58441,
       "lon": -121.75339,
@@ -93,7 +99,8 @@
       "radius": 400,
       "events": [
         "meet-the-makers-art-wine-walk",
-        "carmel-holidays-in-the-park-tree-menorah-lighting"
+        "carmel-holidays-in-the-park-tree-menorah-lighting",
+        "carmel-art-festival"
       ],
       "lat": 36.55541,
       "lon": -121.92052,
@@ -126,7 +133,8 @@
       "name": "Skypark",
       "radius": 500,
       "events": [
-        "scotts-valley-60th-anniversary-celebration-at-skypark"
+        "scotts-valley-60th-anniversary-celebration-at-skypark",
+        "hop-n-barley-beer-festival"
       ],
       "lat": 37.04826,
       "lon": -122.02975,
@@ -136,7 +144,8 @@
       "name": "Abbott Square Market",
       "radius": 400,
       "events": [
-        "santa-cruz-jug-band-festival"
+        "santa-cruz-jug-band-festival",
+        "earth-day-santa-cruz"
       ],
       "lat": 36.97473,
       "lon": -122.0257,
@@ -167,7 +176,8 @@
       "name": "Santa Cruz Wharf",
       "radius": 650,
       "events": [
-        "aloha-outrigger-races"
+        "aloha-outrigger-races",
+        "woodies-on-the-wharf"
       ],
       "lat": 36.96015,
       "lon": -122.01998,
@@ -197,7 +207,8 @@
       "name": "London Nelson Community Center",
       "radius": 400,
       "events": [
-        "downtown-santa-cruz-halloween-mask-making-festival"
+        "downtown-santa-cruz-halloween-mask-making-festival",
+        "santa-cruz-fungus-fair"
       ],
       "lat": 36.96939,
       "lon": -122.02771,
@@ -209,7 +220,8 @@
       "events": [
         "santa-cruz-beach-boardwalk-halloween",
         "santa-cruz-sea-glass-and-ocean-art-festival",
-        "santa-cruz-beach-boardwalk-winter-wonderland"
+        "santa-cruz-beach-boardwalk-winter-wonderland",
+        "santa-cruz-clam-chowder-cook-off"
       ],
       "lat": 36.96456,
       "lon": -122.01538,
@@ -293,7 +305,8 @@
       "osm": "corner of Central and Grand Avenues, the park's published address (OSM street geometry); the park itself is not named in OSM",
       "radius": 400,
       "events": [
-        "pacific-grove-holiday-tree-lighting"
+        "pacific-grove-holiday-tree-lighting",
+        "pacific-grove-4th-of-july-celebration"
       ]
     },
     "carmel-plaza": {
@@ -335,6 +348,118 @@
       "lat": 36.67718,
       "lon": -121.65557,
       "osm": "OSM way/275847596 (National Steinbeck Center, 1, Main Street, Oldtown Salinas, Maple Park, Salinas,)"
+    },
+    "sunset-center": {
+      "name": "Sunset Center",
+      "query": "Sunset Center, Carmel-by-the-Sea",
+      "radius": 350,
+      "events": [
+        "carmel-bach-festival"
+      ],
+      "lat": 36.55123,
+      "lon": -121.92125,
+      "osm": "OSM way/275295723 (Sunset Cultural Center, San Carlos Street, Carmel-by-the-Sea, Monterey County, C)"
+    },
+    "roaring-camp": {
+      "name": "Roaring Camp Railroads",
+      "query": "Roaring Camp",
+      "radius": 450,
+      "events": [
+        "redwood-mountain-faire",
+        "roaring-camp-eggstraordinary-easter-egg-hunt",
+        "roaring-camp-winter-warmer-festival"
+      ],
+      "lat": 37.04227,
+      "lon": -122.0582,
+      "osm": "OSM way/280113881 (Roaring Camp, Mount Hermon, Felton, Santa Cruz County, California, United States)"
+    },
+    "salinas-sports-complex": {
+      "name": "Salinas Sports Complex",
+      "query": "Salinas Sports Complex, Salinas",
+      "radius": 500,
+      "events": [
+        "california-rodeo-salinas"
+      ],
+      "lat": 36.69396,
+      "lon": -121.6494,
+      "osm": "OSM way/1112495329 (Salinas Sports Complex, North Main Street, North Salinas, Salinas, Monterey Coun)"
+    },
+    "salinas-valley-fairgrounds": {
+      "name": "Salinas Valley Fairgrounds",
+      "query": "Salinas Valley Fair, King City",
+      "radius": 450,
+      "events": [
+        "salinas-valley-fair"
+      ],
+      "lat": 36.20462,
+      "lon": -121.12757,
+      "osm": "OSM way/587602474 (Salinas Valley Fair Grounds, 625, King City, Monterey County, California, 93930,)"
+    },
+    "toro-park": {
+      "name": "Toro Park",
+      "query": "Toro County Park",
+      "radius": 700,
+      "events": [
+        "spartan-race-monterey"
+      ],
+      "lat": 36.58454,
+      "lon": -121.66916,
+      "osm": "OSM way/1249942483 (Toro County Park, Monterey County, California, United States)"
+    },
+    "big-sur-lodge": {
+      "name": "Big Sur Lodge",
+      "query": "Big Sur Lodge",
+      "radius": 400,
+      "events": [
+        "big-sur-foragers-festival"
+      ],
+      "lat": 36.25287,
+      "lon": -121.78568,
+      "osm": "OSM way/186995231 (Big Sur Lodge, 47225, Cabrillo Highway, Big Sur Village, Monterey County, Califo)"
+    },
+    "beth-israel-carmel": {
+      "name": "Congregation Beth Israel",
+      "query": "5716 Carmel Valley Road, Carmel",
+      "radius": 350,
+      "events": [
+        "carmel-jewish-food-festival"
+      ],
+      "lat": 36.54024,
+      "lon": -121.87423,
+      "osm": "OSM way/1089786804 (5716, Carmel Valley Road, Hacienda Carmel, Monterey County, California, 93923, U)"
+    },
+    "chautauqua-hall": {
+      "name": "Chautauqua Hall",
+      "query": "Chautauqua Hall, Pacific Grove",
+      "radius": 300,
+      "events": [
+        "pacific-grove-quilt-show"
+      ],
+      "lat": 36.62214,
+      "lon": -121.91828,
+      "osm": "OSM way/399489411 (Chautauqua Hall, Central Avenue, Pacific Grove Acres, Pacific Grove, Monterey Co)"
+    },
+    "salinas-buddhist-temple": {
+      "name": "Buddhist Temple of Salinas",
+      "query": "14 California Street, Salinas",
+      "radius": 300,
+      "events": [
+        "salinas-obon-festival"
+      ],
+      "lat": 36.67965,
+      "lon": -121.65154,
+      "osm": "OSM way/512203956 (14, California Street, Chinatown, Maple Park, Salinas, Monterey County, Californ)"
+    },
+    "watsonville-buddhist-temple": {
+      "name": "Watsonville Buddhist Temple",
+      "query": "423 Bridge Street, Watsonville",
+      "radius": 300,
+      "events": [
+        "watsonville-obon-festival"
+      ],
+      "lat": 36.91323,
+      "lon": -121.74585,
+      "osm": "OSM way/225050605 (Watsonville Buddhist Temple, 423, Bridge Street, Watsonville, Santa Cruz County,)"
     }
   }
 }

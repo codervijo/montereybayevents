@@ -16,13 +16,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import MapFigure from "../components/MapFigure.astro";
 import { monthPoster, VISUALS, SITE, pngPath, webpPath, dimsOf } from "../data/visuals";
 import { buildImageObject, buildBreadcrumbs, buildFaq, graph } from "../lib/imageSchema";
-import { monthGrids, onDay, isLongRun, shortName } from "../lib/calendar";
+import { allMonthGrids, onDay, isLongRun, shortName } from "../lib/calendar";
+import { listings2027 } from "../data/events-2027";
 import {
-  MONTHS,
   regionalEvents,
   eventHref,
-  monthHref,
-  currentAndNextMonth,
   DATE_TBA,
   type RegionalEvent,
 } from "../data/events-2026";
@@ -33,7 +31,12 @@ import { montereyCountyMarkets, santaCruzCountyMarkets, sessionsOn, addDays, wee
 const site = "https://montereybayevents.com";
 const canonical = `${site}/monterey-events-calendar/`;
 const today = pacificToday();
-const { current } = currentAndNextMonth(new Date());
+// v8.D: the grids run August 2026 through the last 2027 month with listings.
+// "Current" is today's month, or the first month ahead of it once 2026 ends.
+const stamp = today.slice(0, 7);
+const ci = Math.max(0, allMonthGrids.findIndex((g) => g.iso >= stamp));
+const currentGrid = allMonthGrids[ci]!;
+const current = { key: currentGrid.id, label: currentGrid.label, href: currentGrid.href };
 
 const title = "Monterey Events Calendar 2026 — Month by Month";
 const description =
@@ -41,7 +44,8 @@ const description =
 const ogImage = `${site}/maps/og-monterey-events-calendar.png`;
 
 // ---- what is on now ---------------------------------------------------------
-const dated = regionalEvents.filter((e) => e.start);
+const all = [...regionalEvents, ...(listings2027 as unknown as RegionalEvent[])];
+const dated = all.filter((e) => e.start);
 const within = (e: RegionalEvent, from: string, to: string) => e.start! <= to && (e.end ?? e.start!) >= from;
 const horizon = addDays(today, 13);
 const nextTwoWeeks = dated
@@ -66,15 +70,22 @@ const week = Array.from({ length: 7 }, (_, i) => addDays(today, i)).map((iso) =>
 }));
 
 const totalDated = dated.length;
-const undated = regionalEvents.filter((e) => !e.start);
+// Undated listings in months not yet over, one per name (a carried 2026 row
+// and its 2027 listing share one).
+const undated = [
+  ...new Map(
+    allMonthGrids
+      .filter((g) => g.iso >= stamp)
+      .flatMap((g) => g.undated)
+      .map((e) => [e.name, e] as const),
+  ).values(),
+];
 const montereyCount = regionalEvents.filter((e) => e.county === "Monterey").length;
-const decemberLong = monthGrids.find((g) => g.key === "december")?.longRuns ?? [];
-const currentGrid = monthGrids.find((g) => g.key === current.key)!;
-const heroPoster = monthPoster(current.key, current.label);
+const decemberLong = allMonthGrids.find((g) => g.year === 2026 && g.key === "december")?.longRuns ?? [];
+const heroPoster = monthPoster(currentGrid.key, currentGrid.label, currentGrid.year);
 // Current month first, then the months ahead, then the finished ones — a
 // reader scrolling down should meet what is coming before what has happened.
-const ci = monthGrids.findIndex((g) => g.key === current.key);
-const orderedGrids = [...monthGrids.slice(ci), ...monthGrids.slice(0, ci)];
+const orderedGrids = [...allMonthGrids.slice(ci), ...allMonthGrids.slice(0, ci)];
 
 const faq = [
   {
@@ -93,7 +104,7 @@ const faq = [
   },
   {
     q: "Why do some events have no date?",
-    a: `Because the organiser has not announced the 2026 date. ${undated.length} listings are in that state; we list them under their month as "${DATE_TBA}" rather than guess from last year.`,
+    a: `Because the organiser has not announced the date. ${undated.length} listings in the months ahead are in that state; we list them under their month as "${DATE_TBA}" rather than guess from last year.`,
   },
   {
     q: "Where are Monterey Car Week dates?",
@@ -111,7 +122,7 @@ const crumbs = [
   { name: "Monterey events calendar", url: canonical },
 ];
 
-const posters = MONTHS.map((m) => monthPoster(m.key, m.label));
+const posters = allMonthGrids.map((g) => monthPoster(g.key, g.label, g.year));
 const jsonLd = graph(
   {
     "@type": "CollectionPage",
@@ -122,7 +133,7 @@ const jsonLd = graph(
     primaryImageOfPage: { "@id": `${SITE}${pngPath(heroPoster.key)}#image` },
     breadcrumb: buildBreadcrumbs(crumbs),
     mainEntity: (({ "@context": _c, ...rest }) => rest)(
-      buildItemListJsonLd(dated, site, eventHref, "Monterey and Santa Cruz county events, August–December 2026") as Record<string, unknown>,
+      buildItemListJsonLd(dated, site, eventHref, `Monterey and Santa Cruz county events, August 2026 – ${allMonthGrids.at(-1)!.label}`) as Record<string, unknown>,
     ),
   },
   ...posters.map((v) => buildImageObject(v, { pageUrl: canonical, representative: v.key === heroPoster.key })),
@@ -182,7 +193,7 @@ const place = (e: RegionalEvent) => e.city ?? e.cityText;
     <div class="max-w-3xl">
       <p class="mt-7 text-lg leading-relaxed text-muted-foreground">
         {totalDated} dated public events across Monterey and Santa Cruz counties
-        from August to December 2026, laid out by day — county fairs, festivals,
+        from August 2026 to {allMonthGrids.at(-1)!.label}, laid out by day — county fairs, festivals,
         races at Laguna Seca, parades and holiday markets, each with the date
         its organiser published and a link to them.{" "}
         {nextTwoWeeks.length > 0
@@ -194,8 +205,8 @@ const place = (e: RegionalEvent) => e.city ?? e.cityText;
     </div>
 
     <nav class="mt-8 flex flex-wrap gap-2" aria-label="Jump to a month">
-      {MONTHS.map((m) => (
-        <a href={`#${m.key}`} class={`border px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-colors hover:border-brass hover:text-brass ${m.key === current.key ? "border-brass text-brass" : "border-border text-muted-foreground"}`}>
+      {allMonthGrids.map((m) => (
+        <a href={`#${m.id}`} class={`border px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-colors hover:border-brass hover:text-brass ${m.id === current.key ? "border-brass text-brass" : "border-border text-muted-foreground"}`}>
           {m.label}
         </a>
       ))}
@@ -252,15 +263,14 @@ const place = (e: RegionalEvent) => e.city ?? e.cityText;
     </section>
 
     {orderedGrids.map((g) => {
-      const m = MONTHS.find((x) => x.key === g.key)!;
       const monthPast = g.dated.length > 0 && g.dated.every((e) => isPastDate(e.start, e.end, today));
       return (
-        <section class="mt-16 scroll-mt-20" id={g.key}>
+        <section class="mt-16 scroll-mt-20" id={g.id}>
           <div class="flex flex-wrap items-end justify-between gap-3 border-b border-border/70 pb-2">
             <h2 class="text-4xl text-brass">{g.label}</h2>
             <p class="text-sm text-muted-foreground">
               {g.dated.length} dated{g.undated.length ? ` · ${g.undated.length} undated` : ""}{monthPast ? " · finished" : ""} ·{" "}
-              <a href={monthHref(g.key)} class={a}>{m.label} listings</a>
+              <a href={g.href} class={a}>{g.label} listings</a>
             </p>
           </div>
 
@@ -330,7 +340,7 @@ const place = (e: RegionalEvent) => e.city ?? e.cityText;
               </li>
             ))}
           </ol>
-          {g.key === "august" && (
+          {g.year === 2026 && g.key === "august" && (
             <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
               August is Car Week: the{" "}
               <a href="/monterey-car-week/schedule/" class={a}>ten-day schedule</a>{" "}
@@ -440,7 +450,7 @@ const place = (e: RegionalEvent) => e.city ?? e.cityText;
       <h2 class="text-2xl text-brass">More ways in</h2>
       <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <a href="/events/" class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">All events as a list, filter by county</a>
-        <a href={monthHref(current.key)} class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">{current.label} — every listing in detail</a>
+        <a href={current.href} class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">{current.label} — every listing in detail</a>
         <a href="/monterey-car-week/" class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">Monterey Car Week 2027 and the 2026 record</a>
         <a href="/monterey-car-week-map/" class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">Monterey Car Week map — every venue</a>
         <a href="/laguna-seca-map/" class="border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass">Laguna Seca map — turns, gates, parking</a>

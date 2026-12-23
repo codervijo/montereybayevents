@@ -548,9 +548,8 @@ function carWeekMap({ mobile = false } = {}) {
 
 const cal = await import("../src/lib/calendar.ts");
 
-function monthPoster(m) {
+function monthPoster(m, grid = cal.monthGrid(m.key)) {
   const W = 1600, TOP = 170, FOOT = 64;
-  const grid = cal.monthGrid(m.key);
   const cols = 7, cw = (W - 80) / cols, hh = 44;
   const weeks = grid.weeks.length;
   const ch = 168;
@@ -753,6 +752,12 @@ const targets = [
   ...cal.MONTHS.map((m, i) => ({
     name: `monterey-events-calendar-${m.key}-2026`,
     make: () => monthPoster(m),
+    widths: [800, 1600],
+  })),
+  // v8.D: 2027 months that have listings.
+  ...cal.monthGrids2027.map((g) => ({
+    name: cal.posterKeyOf(g),
+    make: () => monthPoster(g, g),
     widths: [800, 1600],
   })),
   { name: "og-monterey-events-calendar", make: calendarOg, widths: [] },

@@ -14,15 +14,16 @@
 // announced date says so, and Free/Paid appears only where `admission` is set
 // from the organiser's own words.
 //
-// The dataset ends 2026-12-31. From January the weekend and 30-day lists fall
-// through to their empty states rather than showing a stale set.
+// v8.D: the 2027 listings (src/data/events-2027.ts — new 2027 rows plus the
+// 2026 rows carried forward with a published 2027 date) feed the same lists,
+// so the weekend and 30-day lists keep running past 2026-12-31. Undated 2027
+// rows never enter them; they are on the month hubs.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FireAlert from "../components/FireAlert.astro";
 import { totalFreeListings } from "../data/eventIndex";
 import {
   DATE_TBA,
   MONTHS,
-  currentAndNextMonth,
   eventHref,
   eventsInMonth,
   monthHref,
@@ -40,6 +41,7 @@ import {
   WEEKDAYS,
 } from "../data/farmersMarkets";
 import { isPastDate, pacificToday } from "../lib/isPast";
+import { EVENTS_2027_HREF, MONTHS_2027, dateText2027, eventsInMonth2027, listings2027, monthHref2027 } from "../data/events-2027";
 import { cityHubHref } from "../data/cityHubs";
 import { NYE_2026, THANKSGIVING_2026, thanksgivingIsCurrent, HOLIDAY_LIGHTS_HREF, HOLIDAY_LIGHTS_UNTIL, inHolidaySeason } from "../data/season";
 
@@ -82,7 +84,7 @@ const horizon = addDays(today, 30);
 const overlaps = (e: RegionalEvent, from: string, to: string) =>
   !!e.start && e.start <= to && (e.end ?? e.start) >= from;
 
-const upcoming = regionalEvents
+const upcoming = [...regionalEvents, ...(listings2027 as unknown as RegionalEvent[])]
   .filter((e) => e.start && !isPastDate(e.start, e.end, today))
   .sort((a, b) => (a.start! < b.start! ? -1 : a.start! > b.start! ? 1 : a.name.localeCompare(b.name)));
 
@@ -117,17 +119,23 @@ const listedUpcoming = [...weekendList, ...nextThirty, ...furtherAhead];
 const withOrganiser = upcoming.filter((e) => e.officialWebsite).length;
 
 // ── Months ────────────────────────────────────────────────────────────────
-// The current month and the next five that have a hub page. The dataset only
-// has hubs through December 2026, so this is often fewer than six.
-const { current } = currentAndNextMonth(new Date());
-const fromMonth = MONTHS.findIndex((m) => m.key === current.key);
-const monthLinks = MONTHS.slice(fromMonth, fromMonth + 6).map((m) => ({
-  ...m,
-  href: monthHref(m.key),
-  // Dated and not yet over. Undated rows are never past, so they would
-  // otherwise count as "upcoming" when nothing says they are.
-  count: eventsInMonth(m.key).filter((e) => e.start && !isPastDate(e.start, e.end, today)).length,
-}));
+// The current month and the next five that have a hub page: the 2026 months,
+// then the 2027 months that have listings (v8.D).
+// Dated and not yet over. Undated rows are never past, so they would
+// otherwise count as "upcoming" when nothing says they are.
+const upcomingIn = (list: { start?: string; end?: string }[]) =>
+  list.filter((e) => e.start && !isPastDate(e.start, e.end, today)).length;
+const allMonths = [
+  ...MONTHS.map((m) => ({ ...m, href: monthHref(m.key), count: upcomingIn(eventsInMonth(m.key)) })),
+  ...MONTHS_2027.filter((m) => eventsInMonth2027(m.key).length > 0).map((m) => ({
+    ...m,
+    href: monthHref2027(m.key),
+    count: upcomingIn(eventsInMonth2027(m.key)),
+  })),
+];
+const stamp = today.slice(0, 7);
+const fromMonth = Math.max(0, allMonths.findIndex((m) => m.iso >= stamp));
+const monthLinks = allMonths.slice(fromMonth, fromMonth + 6);
 
 // ── Towns ─────────────────────────────────────────────────────────────────
 // Every town in the data, with its 2026 listing count. A town links to its
@@ -219,7 +227,16 @@ const annual = [
     e: annualRow("monterey-bay-greek-festival"),
     line: "Labor Day weekend, Saturday to Monday, at Custom House Plaza, by the organisers' recurring rule.",
   },
-].map((a) => ({ ...a, href: eventHref(a.e), next: a.next ?? "2027 dates TBA" }));
+].map((a) => ({
+  ...a,
+  href: eventHref(a.e),
+  // v8.D: a published 2027 date (organiser or official body) replaces "TBA".
+  next:
+    a.next ??
+    (a.e.nextEdition?.start.startsWith("2027")
+      ? `2027: ${dateText2027(a.e.nextEdition.start, a.e.nextEdition.end)}`
+      : "2027 dates TBA"),
+}));
 
 // ── FAQ ───────────────────────────────────────────────────────────────────
 // Rendered visibly AND emitted as FAQPage JSON-LD from this one array.
@@ -524,7 +541,8 @@ const admissionLabel = (e: RegionalEvent) =>
           </ul>
           <p class="mt-3 text-sm text-muted-foreground">
             Or every month at once on the{" "}
-            <a href="/events/" class="text-brass hover:underline">full event list</a>.
+            <a href="/events/" class="text-brass hover:underline">full event list</a>, or the{" "}
+            <a href={EVENTS_2027_HREF} class="text-brass hover:underline">2027 calendar</a>.
           </p>
         </div>
 

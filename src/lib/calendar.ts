@@ -14,7 +14,8 @@
  * the one-day events that are the reason anyone opens a calendar. They are
  * listed once, under the grid, with their own date range.
  */
-import { MONTHS, regionalEvents, type MonthKey, type RegionalEvent } from "../data/events-2026.ts";
+import { MONTHS, monthHref, regionalEvents, type MonthKey, type RegionalEvent } from "../data/events-2026.ts";
+import { MONTHS_2027, eventsInMonth2027, listings2027, monthHref2027, type MonthKey2027 } from "../data/events-2027.ts";
 
 export { MONTHS };
 
@@ -29,7 +30,14 @@ export type CalendarCell = {
 };
 
 export type MonthGrid = {
-  key: MonthKey;
+  key: MonthKey | MonthKey2027;
+  year: 2026 | 2027;
+  /** Page anchor: the bare month for 2026 (unchanged), `<month>-2027` for 2027. */
+  id: string;
+  /** The month's hub page. */
+  href: string;
+  /** "YYYY-MM". */
+  iso: string;
   label: string;
   /** Sunday-first weeks, padded with neighbouring-month cells. */
   weeks: CalendarCell[][];
@@ -59,9 +67,12 @@ export function onDay(e: RegionalEvent, iso: string): boolean {
   return e.start <= iso && iso <= (e.end ?? e.start);
 }
 
-export function monthGrid(key: MonthKey): MonthGrid {
-  const m = MONTHS.find((x) => x.key === key);
-  if (!m) throw new Error(`Unknown month "${key}"`);
+function buildGrid(
+  m: { key: MonthKey | MonthKey2027; label: string; iso: string },
+  year: 2026 | 2027,
+  source: RegionalEvent[],
+): MonthGrid {
+  const key = m.key;
   const first = toUtc(`${m.iso}-01`);
   const y = +m.iso.slice(0, 4), mo = +m.iso.slice(5, 7);
   const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
@@ -69,7 +80,7 @@ export function monthGrid(key: MonthKey): MonthGrid {
   const lastIso = toIso(last);
   const firstIso = toIso(first);
 
-  const inMonth = regionalEvents.filter((e) => e.months.includes(key));
+  const inMonth = source.filter((e) => (e.months as string[]).includes(key));
   const dated = inMonth
     .filter((e) => e.start && e.start <= lastIso && (e.end ?? e.start) >= firstIso)
     .sort((a, b) => a.start!.localeCompare(b.start!) || a.name.localeCompare(b.name));
@@ -95,6 +106,10 @@ export function monthGrid(key: MonthKey): MonthGrid {
 
   return {
     key,
+    year,
+    id: year === 2026 ? key : `${key}-2027`,
+    href: year === 2026 ? monthHref(key as MonthKey) : monthHref2027(key as MonthKey2027),
+    iso: m.iso,
     label: m.label,
     weeks,
     longRuns: dated.filter(isLongRun),
@@ -103,7 +118,27 @@ export function monthGrid(key: MonthKey): MonthGrid {
   };
 }
 
+export function monthGrid(key: MonthKey): MonthGrid {
+  const m = MONTHS.find((x) => x.key === key);
+  if (!m) throw new Error(`Unknown month "${key}"`);
+  return buildGrid(m, 2026, regionalEvents);
+}
+
 export const monthGrids = MONTHS.map((m) => monthGrid(m.key));
+
+/**
+ * v8.D: one grid per 2027 month that has listings — the 2027 rows plus the
+ * 2026 rows carried forward (src/data/events-2027.ts `listings2027`).
+ */
+export const monthGrids2027: MonthGrid[] = MONTHS_2027.filter((m) => eventsInMonth2027(m.key).length > 0).map((m) =>
+  buildGrid(m, 2027, listings2027 as unknown as RegionalEvent[]),
+);
+
+/** Every grid, 2026 then 2027, in calendar order. */
+export const allMonthGrids: MonthGrid[] = [...monthGrids, ...monthGrids2027];
+
+/** Printable poster image key for a grid. */
+export const posterKeyOf = (g: { key: string; year: number }) => `monterey-events-calendar-${g.key}-${g.year}`;
 
 /**
  * Display name for a cramped calendar cell: drops a trailing parenthetical

@@ -1,0 +1,113 @@
+---
+// src/pages/events/2027/ — v8.B/v8.D, the 2027 calendar's index: every 2027
+// listing grouped by month, linking down to each month hub and event page.
+// /events/ stays the 2026 calendar, unchanged (operator decision 2026-12-18).
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { DATE_TBA, type RegionalEvent } from "../../../data/events-2026";
+import {
+  EVENTS_2027_HREF,
+  MONTHS_2027,
+  eventsInMonth2027,
+  monthHref2027,
+  listings2027,
+  type Listing2027,
+} from "../../../data/events-2027";
+import { buildItemListJsonLd } from "../../../lib/regionalEventSchema";
+
+const site = "https://montereybayevents.com";
+const months = MONTHS_2027.map((m) => ({ ...m, events: eventsInMonth2027(m.key) })).filter((m) => m.events.length > 0);
+const total = listings2027.length;
+const dated = listings2027.filter((e) => e.start).length;
+const span = months.length ? `${months[0]!.label.split(" ")[0]} to ${months.at(-1)!.label}` : "2027";
+
+const title = "Monterey & Santa Cruz Events 2027: Festivals, Races and Fairs by Month";
+const description = `${total} recurring 2027 events in Monterey and Santa Cruz counties, ${span}: ${dated} with published dates, the rest marked until announced.`;
+const canonical = `${site}${EVENTS_2027_HREF}`;
+const image = `${site}/og/events-2027.png`;
+
+const jsonLd = buildItemListJsonLd(
+  months.flatMap((m) => m.events) as unknown as RegionalEvent[],
+  site,
+  (e) => (e as unknown as Listing2027).href,
+  "Central Coast events in 2027",
+);
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <title>{title}</title>
+    <meta name="description" content={description.slice(0, 155)} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description.slice(0, 200)} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Monterey Bay Events" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Central Coast events in 2027" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description.slice(0, 200)} />
+    <meta name="twitter:image" content={image} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  </Fragment>
+
+  <main class="mx-auto max-w-4xl px-5 py-14">
+    <p class="eyebrow">Monterey &amp; Santa Cruz counties</p>
+    <h1 class="mt-2 text-5xl leading-[0.88] sm:text-7xl">
+      Central Coast events in
+      <br />
+      <span class="text-brass">2027</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+      The recurring festivals, races, fairs and parades of {span} in Monterey and
+      Santa Cruz counties: {total} so far, {dated} with a published 2027 date. The rest sit in the month the organiser usually holds them,
+      marked "{DATE_TBA}" until the date is out. Each listing links to its
+      organiser.
+    </p>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      Looking for 2026? The{" "}
+      <a href="/events/" class="text-brass hover:underline">2026 calendar</a> covers
+      August to December 2026.
+    </p>
+
+    {
+      months.map((m) => (
+        <section class="mt-12">
+          <h2 class="border-b border-border/70 pb-2 text-2xl">
+            <a href={monthHref2027(m.key)} class="text-brass hover:underline">
+              {m.label}
+            </a>
+            <span class="ml-2 text-sm text-muted-foreground">
+              {m.events.length} {m.events.length === 1 ? "event" : "events"}
+            </span>
+          </h2>
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {m.events.map((e) => (
+              <li>
+                <a
+                  href={e.href}
+                  class="block border-l-2 border-border/80 bg-surface/60 px-4 py-3 text-sm text-foreground transition-colors hover:border-brass hover:text-brass"
+                >
+                  {e.name}
+                  <span class={`mt-1 block text-[0.65rem] uppercase tracking-[0.16em] ${e.start ? "text-brass" : "text-muted-foreground"}`}>
+                    {e.dateText || DATE_TBA} · {e.city ?? `${e.county} County`}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>

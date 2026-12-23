@@ -155,7 +155,14 @@ export type RegionalEvent = {
    */
   recurrence?: string;
   /** v2.Z. The next edition's dates, only as the organiser announces them. */
-  nextEdition?: { start: string; end?: string; source: string };
+  /** `by` names a non-organiser official source (e.g. CDFA for fair dates); omitted means the organiser. */
+  nextEdition?: { start: string; end?: string; source: string; by?: string };
+  /**
+   * Set when the organiser says the event is paused with no return date.
+   * Shown on the page once the 2026 edition is past; a row with it is never
+   * carried into the 2027 calendar.
+   */
+  hiatus?: { note: string; source: string };
   /**
    * Admission, and the first field in this dataset that unblocks v1.C.
    *
@@ -444,7 +451,13 @@ export const regionalEvents: RegionalEvent[] = [
   },
   {
     slug: "sand-city-west-end-celebration",
-    updated: "2026-08-18",
+    recurrence: "The organiser calls it Sand City's annual West End Celebration.",
+    nextEdition: {
+      start: "2027-08-21",
+      end: "2027-08-22",
+      source: "https://westendcelebration.com/",
+    },
+    updated: "2026-12-18",
     name: "Sand City West End Celebration",
     county: "Monterey",
     cityText: "Sand City",
@@ -652,7 +665,14 @@ export const regionalEvents: RegionalEvent[] = [
     category: "County Fair",
     streetAddress: "2004 Fairground Road",
     postalCode: "93940",
-    updated: "2026-08-21",
+    recurrence: "The fair returns every September at the Monterey County Fair & Event Center.",
+    nextEdition: {
+      start: "2027-09-02",
+      end: "2027-09-06",
+      source: "https://www.cdfa.ca.gov/Fairs_&_Expositions/Fair_Information/Fair_Dates_and_Information.asp",
+      by: "the state fairs agency, CDFA",
+    },
+    updated: "2026-12-23",
     times: [
       { day: "Thursday 3 – Sunday 6 September", hours: "11:00 a.m. – 11:00 p.m." },
       { day: "Monday 7 September", hours: "10:00 a.m. – 11:00 p.m." },
@@ -850,7 +870,13 @@ export const regionalEvents: RegionalEvent[] = [
     start: "2026-09-04",
     end: "2026-09-06",
     category: "Motorsports",
-    updated: "2026-08-21",
+    recurrence: "The INDYCAR race returns to WeatherTech Raceway Laguna Seca in 2027, on dates the track has published.",
+    nextEdition: {
+      start: "2027-09-03",
+      end: "2027-09-05",
+      source: "https://www.weathertechraceway.com/pages/indycar-grand-prix-of-monterey",
+    },
+    updated: "2026-12-18",
     times: [
       { day: "Friday 4 September", hours: "On track 9:00 a.m. – 5:30 p.m." },
       { day: "Saturday 5 September", hours: "On track 9:00 a.m. – 4:33 p.m." },
@@ -961,7 +987,13 @@ export const regionalEvents: RegionalEvent[] = [
     ],
     description:
       "The Castroville Artichoke Festival returns to Castroville on 5 September 2026, revived by the Castroville Coalition after the original festival closed in 2025.",
-    updated: "2026-08-21",
+    recurrence: "The North County Recreation and Park District has announced the festival's homecoming for 2027.",
+    nextEdition: {
+      start: "2027-05-22",
+      source: "https://ncrpd.specialdistrict.org/2026-08-04-board-castroville-artichoke-festival-committee-5-30-pm",
+      by: "the North County Recreation and Park District",
+    },
+    updated: "2026-12-23",
     metaDescription:
       "Yes, it is happening — 5 September 2026, back in Castroville. But the 65-year festival closed in 2025; this is a smaller revival by a different organisation.",
     intro:
@@ -1290,7 +1322,13 @@ export const regionalEvents: RegionalEvent[] = [
   },
   {
     slug: "monterey-jazz-festival",
-    updated: "2026-09-11",
+    recurrence: "The organiser calls 2027 its 70th festival.",
+    nextEdition: {
+      start: "2027-09-24",
+      end: "2027-09-26",
+      source: "https://montereyjazz.org/",
+    },
+    updated: "2026-12-18",
     name: "Monterey Jazz Festival (MJF69)",
     county: "Monterey",
     cityText: "Monterey (Monterey County Fairgrounds)",
@@ -1445,7 +1483,13 @@ export const regionalEvents: RegionalEvent[] = [
   },
   {
     slug: "california-international-airshow-salinas",
-    updated: "2026-08-21",
+    recurrence: "The organiser says the airshow has served the Central Coast since 1981.",
+    nextEdition: {
+      start: "2027-09-25",
+      end: "2027-09-26",
+      source: "https://www.salinasairshow.com/",
+    },
+    updated: "2026-12-18",
     name: "California International Airshow Salinas (45th Annual)",
     county: "Monterey",
     cityText: "Salinas (Salinas Municipal Airport)",
@@ -1616,7 +1660,13 @@ export const regionalEvents: RegionalEvent[] = [
       name: "Carmel International Film Festival",
       url: "https://ciffest.com/",
     },
-    updated: "2026-11-26",
+    recurrence: "The festival returns in 2027, on dates the organiser has published.",
+    nextEdition: {
+      start: "2027-09-30",
+      end: "2027-10-03",
+      source: "https://ciffest.com/",
+    },
+    updated: "2026-12-18",
     hideSources: true,
   },
   {
@@ -2617,6 +2667,11 @@ export const regionalEvents: RegionalEvent[] = [
     ],
     description:
       "A two-day arts street fair on Church Street, in front of the Santa Cruz Civic Auditorium.",
+    hiatus: {
+      note: "The fair's own site now says it is on hiatus until further notice, with no return date.",
+      source: "https://cabrillomusic.org/church-street-fair/",
+    },
+    updated: "2026-12-23",
   },
   {
     slug: "cabrillo-festival-free-family-orchestral-concert",
@@ -3001,7 +3056,13 @@ export const regionalEvents: RegionalEvent[] = [
       url: "https://www.santacruzcountyfair.com/",
     },
     recurrence: "A yearly five-day county fair at the Santa Cruz County Fairgrounds outside Watsonville, which the organiser traces back to the 1880s and which has been on its East Lake Avenue site since 1941.",
-    updated: "2026-11-26",
+    nextEdition: {
+      start: "2027-09-15",
+      end: "2027-09-19",
+      source: "https://www.cdfa.ca.gov/Fairs_&_Expositions/Fair_Information/Fair_Details.asp?id=17",
+      by: "the state fairs agency, CDFA",
+    },
+    updated: "2026-12-23",
     hideSources: true,
   },
   {
@@ -3319,7 +3380,12 @@ export const regionalEvents: RegionalEvent[] = [
     startTime: "11:00",
     endTime: "17:00",
     recurrence: "Held over the first three weekends of October each year, according to Arts Council Santa Cruz County.",
-    updated: "2026-11-26",
+    nextEdition: {
+      start: "2027-10-02",
+      end: "2027-10-17",
+      source: "https://santacruzopenstudios.com",
+    },
+    updated: "2026-12-18",
     hideSources: true,
     start: "2026-10-03",
     end: "2026-10-18",
@@ -3521,7 +3587,12 @@ export const regionalEvents: RegionalEvent[] = [
       url: "https://www.santacruzfilmfestivals.org/",
     },
     recurrence: "An annual five-day festival in October, according to the organiser.",
-    updated: "2026-11-26",
+    nextEdition: {
+      start: "2027-11-10",
+      end: "2027-11-14",
+      source: "https://www.santacruzfilmfestivals.org/",
+    },
+    updated: "2026-12-18",
     hideSources: true,
   },
   {

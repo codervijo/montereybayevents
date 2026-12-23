@@ -59,11 +59,11 @@ export const VISUALS: Record<string, Visual> = {
 };
 
 /** One printable poster per month in the dataset. */
-export const monthPosterKey = (month: string) => `monterey-events-calendar-${month}-2026` as VisualKey;
+export const monthPosterKey = (month: string, year: number = 2026) => `monterey-events-calendar-${month}-${year}` as VisualKey;
 
-export function monthPoster(month: string, label: string): Visual {
+export function monthPoster(month: string, label: string, year: number = 2026): Visual {
   return {
-    key: monthPosterKey(month),
+    key: monthPosterKey(month, year),
     title: `Monterey events calendar — ${label}`,
     alt: `Printable month calendar for ${label}: Monterey County and Santa Cruz County events written on the days they happen, with longer runs and undated events listed underneath.`,
     caption: `${label} as a printable calendar. Monterey County events in white, Santa Cruz County in blue.`,
@@ -87,6 +87,10 @@ export function pageImageUrls(): Record<string, string[]> {
   return {
     "/laguna-seca-map/": [VISUALS.lagunaFacility!.key, VISUALS.lagunaTrack!.key].map((k) => `${SITE}${pngPath(k)}`),
     "/monterey-car-week-map/": [`${SITE}${pngPath(VISUALS.carWeek!.key)}`],
-    "/monterey-events-calendar/": months.map((m) => `${SITE}${pngPath(monthPosterKey(m))}`),
+    "/monterey-events-calendar/": [
+      ...months.map((m) => monthPosterKey(m)),
+      // v8.D: the 2027 posters gen-maps wrote (only months with listings).
+      ...(Object.keys(dims) as VisualKey[]).filter((k) => /^monterey-events-calendar-[a-z]+-2027$/.test(k)),
+    ].map((k) => `${SITE}${pngPath(k)}`),
   };
 }

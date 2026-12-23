@@ -266,7 +266,9 @@ describe('/events/ index and the month hubs', () => {
 describe('internal linking into the 2026 calendar', () => {
   it('links the homepage to /events/ and to the current and next month hub', () => {
     expect(indexHtml).toContain('href="/events/"');
-    expect(index).toContain('currentAndNextMonth(new Date())');
+    // v8.D: month links start at today's month across the 2026 and 2027 hubs.
+    expect(index).toContain('allMonths.findIndex((m) => m.iso >= stamp)');
+    expect(index).toContain('monthHref2027(m.key)');
     expect(indexHtml).toContain('href={m.href}');
   });
 
@@ -276,7 +278,10 @@ describe('internal linking into the 2026 calendar', () => {
   });
 
   it('links every regional event page back to its month hub', () => {
-    expect(regionalPage).toContain('href={monthHref(month.key)}');
+    // v8.B: the link goes through monthUrl, which is monthHref(...) for every
+    // 2026 row (byte-identical output verified) and monthHref2027 for 2027 rows.
+    expect(regionalPage).toContain('href={monthUrl}');
+    expect(regionalPage).toContain('monthHref(primaryMonth(event as RegionalEvent))');
     expect(body(regionalPage)).toContain('Central Coast events in {month.label}');
   });
 
