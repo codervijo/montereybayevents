@@ -56,12 +56,12 @@ https://search.google.com/search-console directly.
 
 ---
 
-## 2026-12-30 — GOAL: 335,000 impressions per 28 days by 30 April 2027 (10x the 33,480 baseline)
+## 2026-12-30 — GOAL: 300,000 impressions per 28 days by 31 March 2027 (deadline 30 April: 335,000 = 10x the 33,480 baseline; stretch 3,000,000 by Car Week, August 2027)
 - **Status:** active
-- **Hypothesis:** v8 (2027 calendar) fills the January gap and adds ~1.3–1.5x; v9 landmark and attraction guides (17 Mile Drive, Bixby Bridge, Pfeiffer Beach, McWay Falls, Boardwalk, Aquarium …) open a pool of ~1.0M searches/month in March–April, and long-tail rankings there make up the rest.
-- **KPI:** GSC 28-day impressions, whole site. Absolute checkpoints: 50,000 by 31 Jan, 90,000 by 28 Feb, 180,000 by 31 Mar, **335,000** for 3–30 Apr 2027.
+- **Hypothesis:** v8 (2027 calendar) fills the January gap; v9 landmark, park and beach guides (~1.3M searches/mo, KD 32–47), v10 Highway 1 conditions (~140K) and v11 attraction guides add page-1 presence on ~450K searches/mo, which is what 300K impressions needs. The 3M stretch needs v12 town hubs on town-name searches (~1.5M/mo, KD 50–66) and is not supported by the data as a plan.
+- **KPI:** GSC 28-day impressions, web search, whole site. Absolute checkpoints: 50,000 by 31 Jan, 150,000 by 28 Feb, **300,000 by 31 Mar**, 335,000 by 30 Apr, 3,000,000 stretch by Aug 2027.
 - **Baseline:** 33,480 impressions / 388 clicks, 10 Nov – 7 Dec 2026 (goal set 2026-12-08). Latest: 32,567 / 433, 2 – 29 Dec 2026; daily impressions rose from ~740 (16–18 Dec) to ~1,760 (26–28 Dec) after v8 went live 23 Dec.
-- **Action:** v8.B–D live 2026-12-23 (03a9d86); v9 test-first plan in the PRD (a9d09ba): 3 guides live by ~10 Jan, go/no-go ~7 Feb, rollout Feb–Mar.
+- **Action:** v8.B–D live 2026-12-23 (03a9d86). Plan v9–v12 in the PRD (2026-12-30): v9.B 3 guides live 6 Jan, v9.C read 20 Jan, v9.D 15 guides 27 Jan, v10.B 7 Feb, v9.E ~30 more 14 Feb, v11.B 28 Feb, v12 March. Demand data: Treg/Serpstat, the keywords the four regional tourism sites rank for.
 - **Result:** TBD — review at each checkpoint; final 2027-05-01.
 - **Learning:** TBD.
 
