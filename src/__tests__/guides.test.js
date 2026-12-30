@@ -14,13 +14,12 @@ const ROOT = process.cwd();
 const guides = JSON.parse(readFileSync(join(ROOT, 'data', 'guides.json'), 'utf8')).guides;
 const dims = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'mapImages.json'), 'utf8'));
 const page = (slug) => readFileSync(join(ROOT, 'src', 'pages', `${slug}.astro`), 'utf8');
-// 17-mile-drive's page is held back until browser-verified; it joins SLUGS when committed.
-const SLUGS = ['point-lobos', 'carmel-beach', '17-mile-drive'].filter((s) => existsSync(join(ROOT, 'src', 'pages', `${s}.astro`)));
-const NOINDEX = new Set(['17-mile-drive']);
+const SLUGS = ['point-lobos', 'carmel-beach', '17-mile-drive'];
+const NOINDEX = new Set();
 
 describe('v9.B guides', () => {
-  it('both indexable guides are present', () => {
-    expect(SLUGS).toEqual(expect.arrayContaining(['point-lobos', 'carmel-beach']));
+  it('every guide page exists', () => {
+    for (const s of SLUGS) expect(existsSync(join(ROOT, 'src', 'pages', `${s}.astro`)), s).toBe(true);
   });
 
   it('every v9.B guide has a page, a map and an OG card', () => {
@@ -55,17 +54,17 @@ describe('v9.B guides', () => {
     expect(carmel[4]).toMatch(/^Carmel River State Beach lot/);
   });
 
-  it('only the unverified guide is noindex', () => {
+  it('no guide is noindex', () => {
     for (const s of SLUGS) {
       expect(/\bnoindex\b/.test(page(s)), s).toBe(NOINDEX.has(s));
     }
-    const cfg = readFileSync(join(ROOT, 'astro.config.mjs'), 'utf8');
-    if (SLUGS.includes('17-mile-drive')) expect(cfg).toContain("!page.endsWith('/17-mile-drive/')");
   });
 
   it('indexed guides are linked from the Carmel hub and /events/', () => {
     const hub = readFileSync(join(ROOT, 'src', 'pages', 'things-to-do', 'carmel.astro'), 'utf8');
     const events = readFileSync(join(ROOT, 'src', 'pages', 'events', 'index.astro'), 'utf8');
+    const pg = readFileSync(join(ROOT, 'src', 'pages', 'things-to-do', 'pacific-grove.astro'), 'utf8');
+    expect(pg).toContain('href: "/17-mile-drive/"');
     for (const s of SLUGS.filter((x) => !NOINDEX.has(x))) {
       expect(hub, s).toContain(`href: "/${s}/"`);
       expect(events, s).toContain(`href="/${s}/"`);

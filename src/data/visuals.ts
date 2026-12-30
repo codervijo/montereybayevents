@@ -108,6 +108,7 @@ export function pageImageUrls(): Record<string, string[]> {
     "/monterey-car-week-map/": [`${SITE}${pngPath(VISUALS.carWeek!.key)}`],
     "/point-lobos/": [`${SITE}${pngPath(VISUALS.pointLobos!.key)}`],
     "/carmel-beach/": [`${SITE}${pngPath(VISUALS.carmelBeach!.key)}`],
+    "/17-mile-drive/": [`${SITE}${pngPath(VISUALS.seventeenMile!.key)}`],
     "/monterey-events-calendar/": [
       ...months.map((m) => monthPosterKey(m)),
       // v8.D: the 2027 posters gen-maps wrote (only months with listings).

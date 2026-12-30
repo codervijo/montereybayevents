@@ -1,0 +1,141 @@
+---
+// /17-mile-drive/ (v9.B) — 17-Mile Drive for the query "17 mile drive":
+// the gate fee and how to get it back, hours, which gate to use, what is
+// banned, and what each stop is.
+//
+// SOURCING: Pebble Beach Company's own pages (pebblebeach.com: 17-Mile
+// Drive, FAQ, directions, visitor center, its Inside Pebble Beach stop
+// articles and its maps). pebblebeach.com refuses automated reads, so on
+// 2026-12-30 these facts came from search-engine extracts of those pages,
+// not direct reads — notes in data/research/v9b/17-mile-drive.json (not
+// committed). Re-checked the same day with searches limited to
+// pebblebeach.com: the 17-Mile Drive page and the FAQ both give $12.50 per
+// vehicle, the $35 refund excluding Pebble Beach Market, sunrise to sunset,
+// and "motorcycles are prohibited"; the home page carries the Pacific Grove
+// Gate closure notice. One third-party 2026 guide says $12.25; not used.
+import LandmarkGuide from "../components/LandmarkGuide.astro";
+import { VISUALS } from "../data/visuals";
+
+const PB = "https://www.pebblebeach.com/17-mile-drive/";
+const FAQ = "https://www.pebblebeach.com/plan-my-trip/frequently-asked-questions/";
+const DIRECTIONS = "https://www.pebblebeach.com/plan-my-trip/directions/";
+
+const faq = [
+  {
+    q: "How much does 17-Mile Drive cost?",
+    a: "$12.50 per car, paid at the gate. Overnight guests at The Lodge at Pebble Beach, The Inn at Spanish Bay and Casa Palmero get in free. Some older guides quote $10.25 or $12; $12.50 is Pebble Beach Company's own figure.",
+  },
+  {
+    q: "Can I get the 17-Mile Drive fee refunded?",
+    a: "Yes. Spend $35 or more at one of the Pebble Beach Resorts restaurants and the fee comes off the bill. Pebble Beach Market doesn't count. Keep the receipt the gate gives you and hand it to your server.",
+  },
+  {
+    q: "What are the hours for 17-Mile Drive?",
+    a: "The gates are open to visitors from sunrise to sunset. Pebble Beach Company says hours can change during big events such as the AT&T Pebble Beach Pro-Am.",
+  },
+  {
+    q: "Can you ride a motorcycle on 17-Mile Drive?",
+    a: "No. Motorcycles aren't allowed. Bicycles are, and you can rent one at Spanish Bay.",
+  },
+  {
+    q: "Which gate should I use?",
+    a: "From Highway 1, the Highway 1 Gate is quickest: take the Highway 68 West (Pebble Beach / Pacific Grove) exit and follow 17-Mile Drive. From Carmel, drive down Ocean Avenue, turn right on San Antonio and enter at the Carmel Gate. The Pacific Grove Gate is closed at the moment, so coming from Monterey use one of the others.",
+  },
+  {
+    q: "How long does 17-Mile Drive take?",
+    a: "Pebble Beach Company doesn't publish a time, and it depends almost entirely on how many stops you make.",
+  },
+];
+---
+
+<LandmarkGuide
+  slug="17-mile-drive"
+  title="17-Mile Drive: $12.50 Fee, Which Gate, Stops & Map"
+  description="17-Mile Drive costs $12.50 a car, refunded if you spend $35 at a resort restaurant. Gates open sunrise to sunset; no motorcycles. Every stop and gate on one map."
+  crumb="17-Mile Drive"
+  h1={`17-Mile Drive: <span class="text-brass">fee, gates and stops</span>`}
+  visual={VISUALS.seventeenMile!}
+  ogAlt="Detail of an original 17-Mile Drive map: the drive along the Pebble Beach coast with numbered stops."
+  faq={faq}
+  place={{
+    "@type": "TouristAttraction",
+    name: "17-Mile Drive",
+    url: PB,
+    address: { "@type": "PostalAddress", addressLocality: "Pebble Beach", addressRegion: "CA", addressCountry: "US" },
+    geo: { "@type": "GeoCoordinates", latitude: 36.5695, longitude: -121.9655 },
+    isAccessibleForFree: false,
+    publicAccess: true,
+  }}
+  eventCities={["Pebble Beach"]}
+  eventsHeading="Events at Pebble Beach"
+  related={[
+    { href: "/point-lobos/", label: "Point Lobos: hours, parking and trails" },
+    { href: "/carmel-beach/", label: "Carmel Beach and the beaches south of it" },
+    { href: "/things-to-do/pacific-grove/", label: "Things to do in Pacific Grove" },
+    { href: "/things-to-do/carmel/", label: "Things to do in Carmel-by-the-Sea" },
+  ]}
+  checked="2026-12-30"
+>
+  <p class="mt-7 text-lg leading-relaxed text-muted-foreground">
+    17-Mile Drive is the private toll road through Pebble Beach, between Pacific
+    Grove and Carmel. Pebble Beach Company runs it. Entry costs
+    <strong class="text-foreground">$12.50 per car</strong>, which comes back off the bill if you
+    spend $35 at a resort restaurant. The gates are open <strong class="text-foreground">sunrise to
+    sunset</strong>, motorcycles aren't allowed, and bikes are. The Pacific Grove Gate is
+    currently closed, so enter from Highway 1 or Carmel.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">The fee, and getting it back</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    You pay at the gate, per vehicle. Tour buses pay per passenger instead.
+    Overnight guests at The Lodge at Pebble Beach, The Inn at Spanish Bay and Casa
+    Palmero don't pay at all. Keep the receipt: spend $35 or more at any Pebble
+    Beach Resorts restaurant and hand it to your server, and the fee comes off the
+    bill. Purchases at Pebble Beach Market don't count. Pebble Beach Company lists
+    the figures on its <a class="text-brass hover:underline" href={FAQ}>visitor FAQ</a>. Other
+    guides quote $10.25 or $12; we use the operator's figure.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Which gate</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Pebble Beach Company's maps name four gates: Pacific Grove, S.F.B. Morse,
+    Highway 1 and Carmel. All four are diamonds on the map below.
+  </p>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
+    <li><strong class="text-foreground">Highway 1 Gate</strong>: from Highway 1, take the Highway 68 West (Pebble Beach / Pacific Grove) exit, bear right at the roundabout onto 17-Mile Drive, and you're at the gate (<a class="text-brass hover:underline" href={DIRECTIONS}>directions</a>).</li>
+    <li><strong class="text-foreground">Carmel Gate</strong>: from Highway 1, take Ocean Avenue into Carmel, turn right on San Antonio Avenue and enter at the gate. It's the closest gate to the Lodge, Stillwater Cove and the Ghost Trees.</li>
+    <li><strong class="text-foreground">Pacific Grove Gate</strong>: currently closed to cars, bikes and people on foot, according to a notice on Pebble Beach Company's home page, which gives no reopening date. If you're coming from Monterey, use the Highway 1 Gate instead.</li>
+  </ul>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">The stops, in order</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Pebble Beach Company's own lists number the stops differently from one article
+    to the next, so the numbers here are ours, following the drive from the forest
+    out to the coast and south. They match the map.
+  </p>
+  <ol class="mt-5 space-y-3 text-base leading-relaxed text-muted-foreground">
+    <li><strong class="text-foreground">1–2. Shepherd's Knoll and Huckleberry Hill.</strong> High points in the Del Monte Forest. Huckleberry Hill looks out over the treetops from about 800 feet, and on a clear day you can see Santa Cruz across the bay.</li>
+    <li><strong class="text-foreground">3. Spanish Bay.</strong> Named for the Spanish expedition of 1769, which camped here. Bikes can be rented here.</li>
+    <li><strong class="text-foreground">4–5. The Restless Sea and Point Joe.</strong> The churning water off Point Joe, where currents meet and cross.</li>
+    <li><strong class="text-foreground">6–7. China Rock and Seal Rock.</strong> Rocks just offshore that draw harbor seals, sea lions and seabirds. Bird Rock, a nearby stop that was once mined for guano, isn't marked on our map's source data.</li>
+    <li><strong class="text-foreground">8. Fanshell Beach.</strong> Parts of the shore here close from April to June for harbor seal pupping.</li>
+    <li><strong class="text-foreground">9–10. Cypress Point Lookout and Crocker Grove.</strong> The original drive looped round Cypress Point, which is now the 16th hole of the private Cypress Point Club. Crocker Grove, named for the railroad baron Charles Crocker, holds the largest and oldest Monterey cypresses.</li>
+    <li><strong class="text-foreground">11. The Lone Cypress.</strong> The tree has stood on its rock for more than 250 years, marked the halfway point of the original drive, and has been Pebble Beach's logo since 1919.</li>
+    <li><strong class="text-foreground">12–13. Ghost Trees at Pescadero Point, and Stillwater Cove.</strong> The cypresses Pebble Beach Company calls the Ghost Trees, then the cove beside the Lodge and the Pebble Beach Golf Links.</li>
+  </ol>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    The <strong class="text-foreground">Pebble Beach Visitor Center</strong>, across from the Lodge,
+    has history exhibits, a shop and refreshments. Pebble Beach Company lists its
+    hours as 8 a.m. to 6 p.m. on weekdays and 8 a.m. to 7 p.m. on weekends.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">When the drive is busy or closed</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Pebble Beach Company says the hours can
+    change during events such as the AT&T Pebble Beach Pro-Am in February. During
+    the 2019 U.S. Open, the drive closed to visitors and bikes for the event week.
+    The 2027 U.S. Open is at Pebble Beach on 14–20 June 2027. No visitor closure has
+    been announced for it yet, but plan around that week. The dated events below
+    are the ones to check before you go.
+  </p>
+</LandmarkGuide>
