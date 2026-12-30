@@ -56,6 +56,15 @@ https://search.google.com/search-console directly.
 
 ---
 
+## 2026-12-30 — GOAL: 335,000 impressions per 28 days by 30 April 2027 (10x the 33,480 baseline)
+- **Status:** active
+- **Hypothesis:** v8 (2027 calendar) fills the January gap and adds ~1.3–1.5x; v9 landmark and attraction guides (17 Mile Drive, Bixby Bridge, Pfeiffer Beach, McWay Falls, Boardwalk, Aquarium …) open a pool of ~1.0M searches/month in March–April, and long-tail rankings there make up the rest.
+- **KPI:** GSC 28-day impressions, whole site. Absolute checkpoints: 50,000 by 31 Jan, 90,000 by 28 Feb, 180,000 by 31 Mar, **335,000** for 3–30 Apr 2027.
+- **Baseline:** 33,480 impressions / 388 clicks, 10 Nov – 7 Dec 2026 (goal set 2026-12-08). Latest: 32,567 / 433, 2 – 29 Dec 2026; daily impressions rose from ~740 (16–18 Dec) to ~1,760 (26–28 Dec) after v8 went live 23 Dec.
+- **Action:** v8.B–D live 2026-12-23 (03a9d86); v9 test-first plan in the PRD (a9d09ba): 3 guides live by ~10 Jan, go/no-go ~7 Feb, rollout Feb–Mar.
+- **Result:** TBD — review at each checkpoint; final 2027-05-01.
+- **Learning:** TBD.
+
 ## 2026-08-03 — Regional event search is dominated by destination marketing…
 - **Status:** active
 - **Hypothesis:** Regional event search is dominated by destination marketing organizations optimizing for inspiration, not logistics — and by government calendars published as client-rendered map apps with no indexable HTML. That leaves a wide gap on long-tail, low-competition, high-intent queries: free event lists, exact dates, start times, parking, and road closures. Keyword data confirms it: the head term "monterey car week" is defended at KD 44, but "monterey car week free events," "monterey car week 2026 dates," and "when does monterey car week start" return no difficulty score at all, meaning thin backlink profiles in the top ten. The plan is to win those queries first with genuinely better structured pages, use Car Week as the annual traffic spike that seeds an Instagram audience and newsletter list, and convert that attention into year-round coverage of the 60+ other public events across both counties. Distribution is social-first in year one — Instagram and a Spanish-language WhatsApp channel, since search authority takes months — with the newsletter as the owned asset that survives both algorithm changes and the eleven months a year when nobody is searching for Car Week.
