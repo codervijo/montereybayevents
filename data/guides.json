@@ -1,0 +1,250 @@
+{
+  "_doc": "v9 landmark guides. bbox [south, west, north, east] is what scripts/fetch-guide-geo.py fetches from OpenStreetMap; `stops` (added per guide once researched) are the numbered points on its map, each with the name the managing agency uses and the OSM element it is drawn at.",
+  "guides": {
+    "17-mile-drive": {
+      "bbox": [
+        36.552,
+        -121.99,
+        36.622,
+        -121.905
+      ],
+      "title": "17-Mile Drive",
+      "kicker": "17-Mile Drive · stops and gates",
+      "route": "17 Mile Drive",
+      "credit": "Map data © OpenStreetMap contributors (ODbL). Brass line: roads named 17 Mile Drive.",
+      "stops": [
+        {
+          "n": "Shepherd's Knoll",
+          "osm": "node/14411158675",
+          "side": "w"
+        },
+        {
+          "n": "Huckleberry Hill",
+          "osm": "node/14411207988",
+          "side": "w"
+        },
+        {
+          "n": "Spanish Bay",
+          "osm": "node/14411198022",
+          "side": "n"
+        },
+        {
+          "n": "The Restless Sea",
+          "osm": "node/4416923392",
+          "side": "s"
+        },
+        {
+          "n": "Point Joe",
+          "osm": "node/4416923394",
+          "side": "w"
+        },
+        {
+          "n": "China Rock",
+          "osm": "node/4416957690",
+          "side": "w"
+        },
+        {
+          "n": "Seal Rock",
+          "osm": "node/4773733658",
+          "side": "w"
+        },
+        {
+          "n": "Fanshell Beach Overlook",
+          "osm": "way/346749881",
+          "side": "w"
+        },
+        {
+          "n": "Cypress Point Lookout",
+          "osm": "node/14411206821",
+          "side": "w"
+        },
+        {
+          "n": "Crocker Grove",
+          "osm": "node/14411170474",
+          "side": "e"
+        },
+        {
+          "n": "The Lone Cypress",
+          "osm": "node/14411245302",
+          "side": "w"
+        },
+        {
+          "n": "Ghost Trees at Pescadero Point",
+          "osm": "node/14411180511",
+          "side": "s"
+        },
+        {
+          "n": "Stillwater Cove",
+          "osm": "node/369163725",
+          "side": "s"
+        }
+      ],
+      "gates": [
+        {
+          "n": "Pacific Grove Gate",
+          "osm": "node/1349413915",
+          "side": "e"
+        },
+        {
+          "n": "S.F.B. Morse Gate",
+          "osm": "node/89985692",
+          "side": "e"
+        },
+        {
+          "n": "Highway 1 Gate",
+          "osm": "node/2805500918",
+          "side": "w"
+        },
+        {
+          "n": "Carmel Gate",
+          "osm": "node/6850839982",
+          "side": "e"
+        }
+      ]
+    },
+    "point-lobos": {
+      "bbox": [
+        36.503,
+        -121.96,
+        36.527,
+        -121.93
+      ],
+      "title": "Point Lobos",
+      "kicker": "Point Lobos State Natural Reserve · lots, trails, coves",
+      "credit": "Map data © OpenStreetMap contributors (ODbL).",
+      "stops": [
+        {
+          "n": "Whalers Cove lot",
+          "osm": "way/153025403",
+          "side": "e"
+        },
+        {
+          "n": "Whalers Cabin",
+          "osm": "way/214418282",
+          "side": "e"
+        },
+        {
+          "n": "Granite Point",
+          "osm": "node/1701897287",
+          "side": "e"
+        },
+        {
+          "n": "Piney Woods",
+          "osm": "node/1676365145",
+          "side": "s"
+        },
+        {
+          "n": "Sea Lion Point lot",
+          "osm": "way/246639304",
+          "side": "e"
+        },
+        {
+          "n": "Sea Lion Point",
+          "osm": "node/6404076890",
+          "side": "w"
+        },
+        {
+          "n": "Headland Cove",
+          "osm": "node/369162476",
+          "side": "n"
+        },
+        {
+          "n": "Weston Beach",
+          "osm": "way/346400874",
+          "side": "w"
+        },
+        {
+          "n": "China Cove",
+          "osm": "node/369162189",
+          "side": "w"
+        },
+        {
+          "n": "Gibson Beach",
+          "osm": "way/214418278",
+          "side": "e"
+        },
+        {
+          "n": "Bird Island",
+          "osm": "node/12036919094",
+          "side": "w"
+        }
+      ],
+      "gates": [
+        {
+          "n": "Entrance station",
+          "osm": "node/1361253243",
+          "side": "e"
+        }
+      ]
+    },
+    "carmel-beach": {
+      "bbox": [
+        36.5215,
+        -121.942,
+        36.5575,
+        -121.905
+      ],
+      "title": "Carmel beaches",
+      "kicker": "Carmel Beach, Carmel River State Beach, Monastery Beach",
+      "credit": "Map data © OpenStreetMap contributors (ODbL).",
+      "stops": [
+        {
+          "n": "Ocean Avenue lot and sand ramp",
+          "ll": [
+            36.5551,
+            -121.9293
+          ],
+          "side": "e"
+        },
+        {
+          "n": "10th Avenue (north end of propane zone)",
+          "ll": [
+            36.55,
+            -121.9279
+          ],
+          "side": "e"
+        },
+        {
+          "n": "Restroom, Scenic Rd at Santa Lucia",
+          "ll": [
+            36.5455,
+            -121.9293
+          ],
+          "side": "e"
+        },
+        {
+          "n": "Martin Way (south end of propane zone)",
+          "ll": [
+            36.5447,
+            -121.9305
+          ],
+          "side": "e"
+        },
+        {
+          "n": "Carmel River State Beach lot (Carmelo St)",
+          "ll": [
+            36.5392,
+            -121.9278
+          ],
+          "side": "e"
+        },
+        {
+          "n": "Carmel River Lagoon",
+          "osm": "relation/7635330",
+          "side": "e"
+        },
+        {
+          "n": "Monastery Beach",
+          "osm": "way/36981154",
+          "side": "e"
+        },
+        {
+          "n": "Mission (Rio Road)",
+          "osm": "way/1251791840",
+          "side": "e"
+        }
+      ],
+      "gates": []
+    }
+  }
+}

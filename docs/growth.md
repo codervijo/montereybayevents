@@ -56,6 +56,15 @@ https://search.google.com/search-console directly.
 
 ---
 
+## 2026-12-30 — v9.B: three landmark guides test whether the site can rank beyond events
+- **Status:** testing
+- **Hypothesis:** Landmark searches are ~1.3M/mo at KD 32–47, far larger than anything the site ranks for. Guides that answer the visit questions top results get wrong or skip — Carmel Beach's wood-fire ban (top results still describe fire pits), Point Lobos parking and last entry, 17-Mile Drive's current fee and refund — with an original map and agency-sourced facts should reach the top 20 on their head searches within 14 days.
+- **KPI:** v9.C bar (20 Jan 2027): at least 2 of 3 guides at position ≤20 on their head search ("point lobos", "carmel beach", "17 mile drive"); also indexed state, impressions, clicks, and image-search impressions for `/maps/*-map.png`.
+- **Baseline:** 0 — new URLs. Demand (Serpstat top search per competitor page): 17 Mile Drive 90.5K, Point Lobos 74K, Carmel beaches 60.5K.
+- **Action:** Built `/point-lobos/`, `/carmel-beach/`, `/17-mile-drive/` (the last noindex until browser-verified); linked from `/things-to-do/carmel/` and `/events/`.
+- **Result:** TBD — v9.C read 2027-01-20.
+- **Learning:** TBD.
+
 ## 2026-12-30 — GOAL: 300,000 impressions per 28 days by 31 March 2027 (deadline 30 April: 335,000 = 10x the 33,480 baseline; stretch 3,000,000 by Car Week, August 2027)
 - **Status:** active
 - **Hypothesis:** v8 (2027 calendar) fills the January gap; v9 landmark, park and beach guides (~1.3M searches/mo, KD 32–47), v10 Highway 1 conditions (~140K) and v11 attraction guides add page-1 presence on ~450K searches/mo, which is what 300K impressions needs. The 3M stretch needs v12 town hubs on town-name searches (~1.5M/mo, KD 50–66) and is not supported by the data as a plan.

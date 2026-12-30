@@ -90,7 +90,7 @@ describe('canonicals — apex host, trailing slash (CHECK_161)', () => {
       if (p[p.length - 1] === '404.astro') continue;
       const src = read(...p);
       // v2.U / v7.B: pages that render a page component get their canonical from it.
-      const shell = src.match(/<(NyeTownPage|TownHubPage)\b/);
+      const shell = src.match(/<(NyeTownPage|TownHubPage|LandmarkGuide)\b/); // v9.B: LandmarkGuide
       if (shell) {
         expect(read('src', 'components', `${shell[1]}.astro`)).toMatch(/rel="canonical"/);
         continue;

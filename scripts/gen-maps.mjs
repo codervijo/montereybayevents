@@ -738,6 +738,121 @@ function venueMap(key) {
   return { svg, W, H };
 }
 
+
+// ---------------------------------------------------------------------------
+// v9 landmark guide maps: data/guides.json (stops, gates, bbox) drawn over
+// data/geo/guides/<slug>.json (scripts/fetch-guide-geo.py, OSM, ODbL).
+// ---------------------------------------------------------------------------
+
+const GUIDE_DIR = join(ROOT, "data", "geo", "guides");
+const guideTable = JSON.parse(readFileSync(join(ROOT, "data", "guides.json"), "utf8")).guides;
+const guideKeys = Object.keys(guideTable).filter((k) => existsSync(join(GUIDE_DIR, `${k}.json`)) && guideTable[k].stops);
+
+/** Chain OSM coastline ways end-to-start; land lies on the left of travel. */
+function coastChains(segs) {
+  const key = (pt) => `${pt[0]},${pt[1]}`;
+  const byStart = new Map(segs.map((g, i) => [key(g[0]), i]));
+  const used = new Set();
+  const chains = [];
+  for (let i = 0; i < segs.length; i++) {
+    if (used.has(i)) continue;
+    // walk back to the head of this chain
+    let head = i;
+    for (let guard = 0; guard < segs.length; guard++) {
+      const prev = segs.findIndex((g, j) => !used.has(j) && j !== head && key(g.at(-1)) === key(segs[head][0]));
+      if (prev < 0 || prev === i) break;
+      head = prev;
+    }
+    let chain = [], cur = head;
+    while (cur !== undefined && !used.has(cur)) {
+      used.add(cur);
+      chain = chain.concat(chain.length ? segs[cur].slice(1) : segs[cur]);
+      cur = byStart.get(key(segs[cur].at(-1)));
+    }
+    chains.push(chain);
+  }
+  return chains;
+}
+
+function guideMap(slug) {
+  const meta = guideTable[slug];
+  const geo = JSON.parse(readFileSync(join(GUIDE_DIR, `${slug}.json`), "utf8"));
+  const MW = 1200, SIDE = 0, W = MW + SIDE, TOP = 170;
+  const [s, w, n, e] = meta.bbox;
+  const { p, height, mpp } = projection({ minLon: w, maxLon: e, minLat: s, maxLat: n, width: MW, top: TOP });
+  const pts = (geo.points ?? []);
+  const at = (x) => x.ll ?? pts.find((q) => q.osm === x.osm)?.ll;
+  const stops = meta.stops.map((x, i) => ({ ...x, num: i + 1, ll: at(x) })).filter((x) => x.ll);
+  const gates = (meta.gates ?? []).map((x) => ({ ...x, ll: at(x) })).filter((x) => x.ll);
+  // Legend below the map, two columns.
+  const rows = Math.ceil((stops.length + gates.length) / 2);
+  const LEG = 60 + rows * 40 + 20, FOOT = 64;
+  const H = TOP + height + LEG + FOOT;
+  const f = frame(W, H, { kicker: meta.kicker, title: meta.title, credit: meta.credit });
+  const by = (k) => geo.features.filter((x) => x.k === k);
+  const closed = (g) => g.length > 3 && g[0][0] === g.at(-1)[0] && g[0][1] === g.at(-1)[1];
+  const fill = (k, col, edge) => by(k).filter((x) => closed(x.g)).map((x) => `<path d="${path(x.g.map(p), true)}" fill="${col}"${edge ? ` stroke="${edge}" stroke-width="1"` : ""}/>`).join("");
+  const line = (feats, col, wdt, dash = "") => feats.map((x) => `<path d="${path(x.g.map(p))}" fill="none" stroke="${col}" stroke-width="${wdt}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`).join("");
+  // Sea + land. Open coast chains are closed round the east of the frame (the
+  // land side on this coast); closed rings are islands and sea stacks.
+  const chains = coastChains(by("coast").map((x) => x.g));
+  const rings = chains.filter(closed), open = chains.filter((c) => !closed(c));
+  const BIG = 6000;
+  const land = open.sort((a, b) => b.length - a.length).slice(0, 1).map((c) => {
+    const q = c.map(p), a = q[0], z = q.at(-1);
+    return `<path d="${path([...q, [z[0], z[1] + BIG], [W + BIG, z[1] + BIG], [W + BIG, a[1] - BIG], [a[0], a[1] - BIG]], true)}" fill="${C.surface}"/>`;
+  }).join("");
+  const islands = rings.map((c) => `<path d="${path(c.map(p), true)}" fill="${C.surface}"/>`).join("");
+  const route = meta.route ? geo.features.filter((x) => x.n === meta.route) : [];
+  const otherRoads = (k) => by(k).filter((x) => !meta.route || x.n !== meta.route);
+  // Pins + labels.
+  const off = { e: [26, 7, "start"], w: [-26, 7, "end"], n: [0, -24, "middle"], s: [0, 38, "middle"] };
+  const marks = [];
+  for (const g of gates) {
+    const [x, y] = p(g.ll); const [dx, dy, anc] = off[g.side ?? "e"];
+    marks.push(`<rect x="${(x - 11).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="22" height="22" fill="${g.note === "closed" ? C.muted : C.fg}" stroke="${C.bg}" stroke-width="3" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>`);
+    marks.push(label(x + dx, y + dy, g.note === "closed" ? `${g.n} (closed)` : g.n, { size: 19, weight: 600, fill: g.note === "closed" ? C.muted : C.fg, anchor: anc }));
+  }
+  for (const st of stops) {
+    const [x, y] = p(st.ll); const [dx, dy, anc] = off[st.side ?? "e"];
+    marks.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${C.brass}" stroke="${C.bg}" stroke-width="3"/>`);
+    marks.push(`<text x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" font-family="Barlow" font-weight="700" font-size="19" text-anchor="middle" fill="${C.bg}">${st.num}</text>`);
+    marks.push(label(x + dx, y + dy, st.n.replace(/\s*\(.*\)$/, ""), { size: 19, weight: 600, fill: C.fg, anchor: anc }));
+  }
+  // Legend.
+  const legY = TOP + height + 50;
+  const items = [...stops.map((st) => ({ t: `${st.num}  ${st.n}`, gate: false })), ...gates.map((g) => ({ t: g.note === "closed" ? `${g.n} — closed` : g.n, gate: true, closed: g.note === "closed" }))];
+  const legend = items.map((it, i) => {
+    const col = i < rows ? 0 : 1, row = i % rows;
+    const x = 60 + col * 560, y = legY + row * 40;
+    const icon = it.gate
+      ? `<rect x="${x}" y="${y - 16}" width="16" height="16" fill="${it.closed ? C.muted : C.fg}" transform="rotate(45 ${x + 8} ${y - 8})"/>`
+      : `<circle cx="${x + 8}" cy="${y - 8}" r="9" fill="${C.brass}"/>`;
+    return `${icon}<text x="${x + 30}" y="${y}" font-family="Barlow" font-weight="500" font-size="21" fill="${it.closed ? C.muted : C.fg}">${esc(it.gate ? it.t : it.t.replace(/^\d+\s+/, (m) => m))}</text>`;
+  }).join("");
+  const metres = [100, 200, 250, 500, 1000, 2000].reverse().find((m) => m / mpp <= 240) ?? 100;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  ${f.head}
+  <svg x="0" y="${TOP}" width="${MW}" height="${height}" viewBox="0 ${TOP} ${MW} ${height}" overflow="hidden">
+    <rect x="0" y="${TOP}" width="${MW}" height="${height}" fill="${C.sea}"/>
+    ${land}${islands}
+    ${fill("green", C.camp)}${fill("beach", "#6b5a37")}${fill("water", C.water, C.seaEdge)}${fill("parkingArea", C.parking, C.parkingEdge)}
+    ${line(by("coast"), C.seaEdge, 3)}${line(by("stream"), C.seaEdge, 2.5)}
+    ${fill("building", C.raised, C.border)}
+    ${line(by("path"), C.border, 1.5, "4 4")}${line(otherRoads("road3"), C.road, 3.5)}${line(otherRoads("road2"), C.roadMajor, 6)}${line(otherRoads("road1"), C.roadMajor, 8)}
+    ${line(route, C.brassSoft, 7)}
+    ${marks.join("")}
+  </svg>
+  ${northArrow(MW - 70, TOP + 70)}
+  ${scaleBar(60, TOP + height - 30, mpp, metres, metres >= 1000 ? `${metres / 1000} km` : `${metres} m`)}
+  <rect x="0" y="${TOP + height}" width="${W}" height="${LEG}" fill="${C.bg}"/>
+  <rect x="0" y="${TOP + height}" width="${W}" height="2" fill="${C.border}"/>
+  ${legend}
+  ${f.foot}
+</svg>`;
+  return { svg, W, H };
+}
+
 // ---------------------------------------------------------------------------
 // targets + write
 // ---------------------------------------------------------------------------
@@ -763,9 +878,23 @@ const targets = [
   { name: "og-monterey-events-calendar", make: calendarOg, widths: [] },
   { name: "og-holiday-lights", make: holidayLightsOg, widths: [] },
   ...venueKeys.map((k) => ({ name: `venue-${k}`, make: () => venueMap(k), widths: [800, 1200] })),
+  // v9: landmark guide maps.
+  ...guideKeys.map((k) => ({ name: `${k}-map`, make: () => guideMap(k), widths: [800, 1200], og: `og-${k}` })),
 ];
 
 const check = process.argv.includes("--check");
+// --preview=<substring>: render matching targets as PNGs into $PREVIEW_DIR
+// only (no WebP, no manifest), for iterating on one map.
+const preview = process.argv.find((a) => a.startsWith("--preview="))?.slice(10);
+if (preview) {
+  const dir = process.env.PREVIEW_DIR ?? "/tmp";
+  for (const t of targets.filter((t) => t.name.includes(preview))) {
+    const { svg, W, H } = t.make();
+    writeFileSync(join(dir, `${t.name}.png`), renderPng(svg, W));
+    console.log(`✓ preview ${t.name}.png ${W}×${H}`);
+  }
+  process.exit(0);
+}
 mkdirSync(OUT, { recursive: true });
 
 const stale = [];

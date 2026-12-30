@@ -1,0 +1,228 @@
+---
+// /point-lobos/ (v9.B) — a visitor guide to Point Lobos State Natural Reserve
+// for the query "point lobos": hours, the fee, where to park, which trail
+// fits the time you have, and the rules that turn people away at the kiosk.
+//
+// SOURCING: California State Parks' reserve page (parks.ca.gov/?page_id=571),
+// its diving page (?page_id=28353) and accessible-features page, and the
+// Point Lobos Foundation's visitor-information and trail pages
+// (pointlobos.org), the reserve's official nonprofit partner. Read
+// 2026-12-30; research notes in data/research/v9b/point-lobos.json (not
+// committed). Where the two disagree, State Parks wins on fees and rules.
+// Not stated anywhere official, so not stated here: summer closing time and
+// the dates it changes, a walk-in fee, and current bus service.
+import LandmarkGuide from "../components/LandmarkGuide.astro";
+import { VISUALS } from "../data/visuals";
+
+const SP = "https://www.parks.ca.gov/?page_id=571";
+const DIVE = "https://www.parks.ca.gov/?page_id=28353";
+const ACCESS = "https://www.parks.ca.gov/AccessibleFeatures/Details/571";
+const PLF = "https://www.pointlobos.org/info/";
+const TRAILS = "https://www.pointlobos.org/topics/trails";
+
+const faq = [
+  {
+    q: "Do I need a reservation for Point Lobos?",
+    a: "No. Ordinary visitors just drive or walk up. Reservations are only for scuba and snorkel teams, kayaks, paddleboards and boats, school groups, and tour buses, which need a special event permit.",
+  },
+  {
+    q: "How much does Point Lobos cost?",
+    a: "$10 per car for the day, $9 if a senior is in the car, and $5 with a disabled discount pass. State Parks warns that special rates may apply on busy days, holidays and weekends. California Explorer and Golden Poppy annual passes are accepted. The official pages list no separate fee for walking in.",
+  },
+  {
+    q: "Can I bring my dog to Point Lobos?",
+    a: "No. Dogs are not allowed anywhere in the reserve, and you may not leave one in a parked car. Only ADA service animals are allowed. Carmel Beach, three miles north, lets dogs run off leash.",
+  },
+  {
+    q: "What time does Point Lobos open and close?",
+    a: "It opens at 8 a.m. In winter it closes at 5 p.m. with last entry at 4:30, and everyone, walkers included, has to be out by closing. The closing time moves with the seasons and is posted at the entrance, so check State Parks' page for the current hours.",
+  },
+  {
+    q: "Where should I park if the lots are full?",
+    a: "Use the marked pullouts on Highway 1 and park parallel, completely off the road, then walk in before last entry. Don't stop in the traffic lane or park on the shoulder where it isn't allowed: it's dangerous and the Foundation says it gets ticketed.",
+  },
+  {
+    q: "Can I swim at Point Lobos?",
+    a: "No, except for scuba divers with a reservation, and they can only use Whalers Cove and Bluefish Cove. Snorkeling is not allowed at China Cove or Gibson Beach either.",
+  },
+];
+---
+
+<LandmarkGuide
+  slug="point-lobos"
+  title="Point Lobos: Hours, $10 Fee, Parking & Which Trail to Walk"
+  description="Point Lobos opens at 8 a.m., costs $10 a car and has about 150 spaces. When to arrive, where to park if it's full, and which trail fits an hour or a morning."
+  crumb="Point Lobos"
+  h1={`Point Lobos: <span class="text-brass">hours, parking and trails</span>`}
+  visual={VISUALS.pointLobos!}
+  ogAlt="Detail of an original Point Lobos map: the coves, parking lots and trailheads of the reserve."
+  faq={faq}
+  place={{
+    "@type": ["TouristAttraction", "Park"],
+    name: "Point Lobos State Natural Reserve",
+    url: SP,
+    telephone: "+1-831-624-4909",
+    address: { "@type": "PostalAddress", addressLocality: "Carmel-by-the-Sea", addressRegion: "CA", addressCountry: "US" },
+    geo: { "@type": "GeoCoordinates", latitude: 36.5159, longitude: -121.9382 },
+    isAccessibleForFree: false,
+    publicAccess: true,
+  }}
+  eventCities={["Carmel-by-the-Sea", "Carmel"]}
+  eventsHeading="On in Carmel, three miles north"
+  related={[
+    { href: "/carmel-beach/", label: "Carmel beaches: parking, dogs and fire rules" },
+    { href: "/things-to-do/carmel/", label: "Things to do in Carmel-by-the-Sea" },
+    { href: "/things-to-do/big-sur/", label: "Things to do in Big Sur, the next stop south" },
+    { href: "/events/", label: "Every upcoming event around Monterey Bay" },
+  ]}
+  checked="2026-12-30"
+>
+  <p class="mt-7 text-lg leading-relaxed text-muted-foreground">
+    Point Lobos State Natural Reserve is on Highway 1, about three miles south of
+    Carmel. It opens at <strong class="text-foreground">8 a.m.</strong>, and in winter it
+    closes at 5 p.m. with last entry at 4:30. Entry costs
+    <strong class="text-foreground">$10 per car</strong> and needs no reservation. The
+    lots inside hold only about 150 cars, so <strong class="text-foreground">arrive before
+    9:30 a.m. or after 3 p.m.</strong> No dogs are allowed, not even left in the car.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    The reserve can also close at short notice. State Parks' own page showed it
+    closed for weather on 29 December 2026, so check
+    <a class="text-brass hover:underline" href={SP}>its alert banner</a> before you drive down.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Getting a parking space</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Most of the planning for Point Lobos is about parking. Everyone drives in
+    through one entrance station, and the lots behind it fill fast, especially in
+    summer and on holiday weekends. The <a class="text-brass hover:underline" href={PLF}>Point Lobos Foundation</a>'s
+    advice is to come before 9:30 in the morning or after 3 in the afternoon, and
+    on a weekday if you can.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    If the lots are full, you can park outside and walk in. Use the designated
+    pullouts on Highway 1 and park parallel, completely off the road. Stopping in
+    the travel lane or parking on the shoulder where it isn't allowed is dangerous
+    and gets ticketed. Walkers have to be in by last entry like everyone else.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Vehicles over 21 feet, including motorhomes, commercial vehicles and live-in
+    vans, may not drive or park inside the reserve at all.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">What it costs</h2>
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full text-left text-base">
+      <tbody class="divide-y divide-border/70 text-muted-foreground">
+        <tr><td class="py-2 pr-4 text-foreground">Car, day use</td><td class="py-2">$10</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Car with a senior</td><td class="py-2">$9</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Disabled discount pass</td><td class="py-2">$5</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Small / large bus (permit)</td><td class="py-2">$50 / $100</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Dive or snorkel pair</td><td class="py-2">$20 weekdays, $30 weekends and holidays, plus a processing fee and the car fee</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+    From <a class="text-brass hover:underline" href={SP}>State Parks</a>, which notes that
+    special rates may apply on peak days, holidays and weekends without saying
+    what they are. California Explorer and Golden Poppy annual passes are accepted.
+    The official pages list no fee for walking in.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Which trail for the time you have</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    The trails are short, and the ones on the outer coast start from their own
+    lots, so the usual way to see the reserve is to drive from lot to lot.
+    Distances below are from the <a class="text-brass hover:underline" href={TRAILS}>Foundation's trail pages</a>.
+  </p>
+  <ul class="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
+    <li>
+      <strong class="text-foreground">About an hour: Cypress Grove and Sea Lion Point.</strong>
+      Both start at the Sea Lion Point lot (5 on the map). Cypress Grove is a 0.8-mile
+      loop through one of only two natural stands of Monterey cypress, with views
+      over Headland Cove. Sea Lion Point is 0.6 miles out and back to the best view
+      of the sea lion rocks. Its upper part is accessible; the lower part isn't.
+    </li>
+    <li>
+      <strong class="text-foreground">The south end: Bird Island.</strong>
+      0.8 miles out and back from the southernmost lot, past China Cove and
+      Gibson Beach (9 and 10) to the Bird Island overlook. It's accessible except
+      for the staircase down to Gibson Beach.
+    </li>
+    <li>
+      <strong class="text-foreground">The north shore and Whalers Cove.</strong>
+      Park at Whalers Cove (1) for the Whalers Cabin, a small museum on the cove's
+      whaling, abalone cannery and quarry history. From there, Granite Point is
+      1.3 miles. The North Shore trail runs 1.4 miles to the Sea Lion Point lot;
+      it's rocky with stairs and meant for strong walkers. Moss Cove, about
+      0.6 miles and easy, is good for sea otters.
+    </li>
+    <li>
+      <strong class="text-foreground">A morning or more:</strong> combine those, or add
+      Whalers Knoll (0.5 miles but steep, 180 feet up), South Shore (1 mile along
+      the road from Sand Hill to the Bird Island lot) and the inland Pine Ridge and
+      South Plateau trails (0.7 miles each).
+    </li>
+  </ul>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    <strong class="text-foreground">How a visit goes wrong:</strong> arriving around 11 on a
+    summer Saturday. The lots are full by then, the Highway 1 pullouts may be too,
+    and walking in from a distant pullout eats into the 4:30 last entry. A dog in
+    the car means you can't go in at all.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Rules at the reserve</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Point Lobos is a natural reserve, which makes it stricter than a state beach.
+    Per <a class="text-brass hover:underline" href={SP}>State Parks</a>:
+  </p>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
+    <li>No collecting: shells, rocks, wood, plants and animals all stay where they are.</li>
+    <li>No fires of any kind, including camp stoves and barbecues, and no smoking.</li>
+    <li>No alcohol, drones or skateboards, and no camping, since the reserve is day use only.</li>
+    <li>Bikes on the paved roads only, not the trails.</li>
+    <li>
+      Picnics only at Piney Woods (4), the Bird Island picnic area and the Whalers Cove
+      picnic area. Nothing is sold inside, so bring food and water. There are
+      drinking fountains at the picnic areas, the Sea Lion lot and by the entrance kiosk.
+    </li>
+  </ul>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Diving and paddling</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Scuba and free diving are allowed only in Whalers Cove and Bluefish Cove, for
+    certified divers with an advance reservation. Book through ReserveCalifornia
+    or the dive line, 831-624-8413, up to one month past the current month. There
+    are up to 10 teams a day, and a team is two divers, since solo diving isn't
+    allowed. Everyone has to be at registration with a certification card.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Kayaks, paddleboards and boats use the same ramp in the Whalers Cove lot. Kayaks
+    and paddleboards are capped at four a day, and trailers park at Rat Hill.
+    State Parks doesn't rent gear; Monterey's dive shops do. Details are on the
+    <a class="text-brass hover:underline" href={DIVE}>diving page</a>.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Accessibility</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    State Parks lists several accessible routes:
+  </p>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
+    <li>Carmelo Meadow, 0.25 miles each way from the entry station.</li>
+    <li>Granite Point.</li>
+    <li>Lace Lichen, 0.75 miles each way from the entry station to the Cypress Grove lot.</li>
+    <li>Bird Island, though its rock overlook may be hard for some.</li>
+    <li>The paved Sand Hill and Sea Lion Point loop.</li>
+    <li>The first quarter-mile of Cypress Grove.</li>
+  </ul>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Bird Island has accessible parking, a restroom and four accessible picnic tables.
+    Loaner wheelchairs are available at the entry kiosk, Information Station or
+    Whalers Cabin. Full details are on the <a class="text-brass hover:underline" href={ACCESS}>accessible-features page</a>.
+    The Foundation's older trail page describes Lace Lichen as rooty and not to ADA
+    standard, so ask at the kiosk if that route matters to you.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Main line 831-624-4909 (TTY 711).
+  </p>
+</LandmarkGuide>

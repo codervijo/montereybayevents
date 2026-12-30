@@ -1,0 +1,179 @@
+---
+// v9 landmark guide shell: head, breadcrumb, H1, the map, nearby events,
+// FAQ and related links. Everything a reader comes for — the prose — is the
+// page's own, passed in the default slot; this component holds no copy that
+// repeats across guides beyond the section labels.
+//
+// `noindex` keeps a guide out of the index (and, via astro.config.mjs, out of
+// the sitemap) until its facts are checked against the managing agency.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MapFigure from "./MapFigure.astro";
+import type { Visual } from "../data/visuals";
+import { pngPath } from "../data/visuals";
+import { buildImageObject, buildBreadcrumbs, buildFaq, graph } from "../lib/imageSchema";
+import { regionalEvents, eventHref, hasOwnPage } from "../data/events-2026";
+import { listings2027, dateText2027 } from "../data/events-2027";
+import { pacificToday } from "../lib/isPast";
+
+export type GuideLink = { href: string; label: string };
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  /** Breadcrumb label. */
+  crumb: string;
+  /** H1 inner HTML. */
+  h1: string;
+  visual: Visual;
+  ogAlt: string;
+  faq: { q: string; a: string }[];
+  /** The schema.org node for the place itself (TouristAttraction, Park, Beach…). */
+  place: Record<string, unknown>;
+  /** Event cities whose upcoming listings belong on this page. */
+  eventCities: string[];
+  /** Event venue substrings that also count (e.g. "Carmel Beach"). */
+  eventVenues?: string[];
+  eventsHeading: string;
+  related: GuideLink[];
+  /** ISO date the page's facts were checked. */
+  checked: string;
+  noindex?: boolean;
+}
+
+const p = Astro.props;
+const site = "https://montereybayevents.com";
+const canonical = `${site}/${p.slug}/`;
+const ogImage = `${site}/maps/og-${p.slug}.png`;
+const imgId = `${site}${pngPath(p.visual.key)}#image`;
+const placeId = `${canonical}#place`;
+
+const today = pacificToday();
+const matches = (city?: string, venue?: string) =>
+  p.eventCities.includes(city ?? "") || (p.eventVenues ?? []).some((v) => (venue ?? "").includes(v));
+const upcoming = [
+  ...regionalEvents
+    .filter((e) => hasOwnPage(e) && matches(e.city, e.venue) && (e.end ?? e.start ?? "") >= today)
+    .map((e) => ({ name: e.name, href: eventHref(e), when: e.dateText, start: e.start ?? "" })),
+  ...listings2027
+    .filter((e) => matches(e.city, e.venue) && (e.end ?? e.start ?? "") >= today)
+    .map((e) => ({ name: e.name, href: e.href, when: e.start ? dateText2027(e.start, e.end) : e.dateText, start: e.start ?? "9999" })),
+]
+  .filter((e, i, all) => all.findIndex((x) => x.href === e.href && x.when === e.when) === i)
+  .sort((a, b) => a.start.localeCompare(b.start))
+  .slice(0, 8);
+
+const checkedText = new Date(`${p.checked}T12:00:00-08:00`).toLocaleDateString("en-US", {
+  month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles",
+});
+
+const crumbs = [
+  { name: "Home", url: `${site}/` },
+  { name: p.crumb, url: canonical },
+];
+
+const jsonLd = graph(
+  {
+    "@type": "WebPage",
+    "@id": canonical,
+    url: canonical,
+    name: p.title,
+    description: p.description,
+    dateModified: p.checked,
+    primaryImageOfPage: { "@id": imgId },
+    breadcrumb: buildBreadcrumbs(crumbs),
+    about: { "@id": placeId },
+  },
+  { ...p.place, "@id": placeId, hasMap: { "@id": imgId } },
+  buildImageObject(p.visual, {
+    pageUrl: canonical,
+    representative: true,
+    credit: "Monterey Bay Events; map data © OpenStreetMap contributors",
+  }),
+  buildFaq(p.faq),
+);
+
+const h2 = "border-b border-border/70 pb-2 text-3xl text-brass";
+const a = "text-brass hover:underline";
+const tile = "block border border-border/70 bg-surface px-4 py-3 text-sm hover:border-brass hover:text-brass";
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <title>{p.title}</title>
+    <meta name="description" content={p.description.slice(0, 155)} />
+    <meta name="robots" content={p.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={p.title} />
+    <meta property="og:description" content={p.description.slice(0, 200)} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Monterey Bay Events" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={p.ogAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={p.title} />
+    <meta name="twitter:description" content={p.description.slice(0, 200)} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={p.ogAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  </Fragment>
+
+  <main class="mx-auto max-w-5xl px-5 py-14">
+    <nav aria-label="Breadcrumb" class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+      <ol class="flex flex-wrap gap-2">
+        <li><a href="/" class="hover:text-brass">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-foreground">{p.crumb}</li>
+      </ol>
+    </nav>
+
+    <h1 class="mt-6 text-5xl leading-[0.9] sm:text-7xl" set:html={p.h1} />
+    <p class="mt-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">Facts checked {checkedText}</p>
+
+    <div class="max-w-3xl">
+      <slot />
+    </div>
+
+    <section class="mt-14" id="map">
+      <h2 class={h2}>Map</h2>
+      <MapFigure visual={p.visual} sizes="(min-width: 1024px) 960px, 100vw" />
+    </section>
+
+    {upcoming.length > 0 && (
+      <section class="mt-14 max-w-3xl">
+        <h2 class={h2}>{p.eventsHeading}</h2>
+        <ul class="mt-5 space-y-2 text-base">
+          {upcoming.map((e) => (
+            <li><a href={e.href} class={a}>{e.name}</a> <span class="text-muted-foreground">— {e.when}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="mt-14 max-w-3xl" id="faq">
+      <h2 class={h2}>Questions</h2>
+      <dl class="mt-5 space-y-6">
+        {p.faq.map((f) => (
+          <div>
+            <dt class="text-lg text-foreground">{f.q}</dt>
+            <dd class="mt-2 text-base leading-relaxed text-muted-foreground">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-14">
+      <h2 class={h2}>Nearby</h2>
+      <div class="mt-4 grid gap-2 sm:grid-cols-2">{p.related.map((l) => <a href={l.href} class={tile}>{l.label}</a>)}</div>
+    </section>
+  </main>
+</BaseLayout>

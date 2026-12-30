@@ -698,5 +698,29 @@
       800,
       1200
     ]
+  },
+  "17-mile-drive-map": {
+    "width": 1200,
+    "height": 1905,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "point-lobos-map": {
+    "width": 1200,
+    "height": 1748,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "carmel-beach-map": {
+    "width": 1200,
+    "height": 1927,
+    "widths": [
+      800,
+      1200
+    ]
   }
 }

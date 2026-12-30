@@ -1,0 +1,187 @@
+---
+// /carmel-beach/ (v9.B) — Carmel Beach and the two state beaches south of
+// it, for "carmel beach" / "beaches in carmel": where to park, where dogs
+// can run, what fire is allowed now, and which beach not to swim at.
+//
+// SOURCING: City of Carmel-by-the-Sea's Carmel Beach, beach-safety and
+// beach-events pages (ci.carmel.ca.us) and California State Parks' Carmel
+// River State Beach page (parks.ca.gov/?page_id=567) plus its 2021 Carmel
+// Area State Parks virtual-tour transcript for Monastery Beach and the
+// restrooms. Read 2026-12-30; notes in data/research/v9b/carmel-beach.json
+// (not committed). Not stated on any official page, so not stated here:
+// Carmel Beach hours, propane-fire hours, any parking fee, and when the
+// Carmel River State Beach lot reopens.
+import LandmarkGuide from "../components/LandmarkGuide.astro";
+import { VISUALS } from "../data/visuals";
+
+const CITY = "https://ci.carmel.ca.us/post/carmel-beach";
+const SAFETY = "https://ci.carmel.ca.us/post/beach-safety";
+const EVENTS = "https://ci.carmel.ca.us/post/beach-events";
+const CRSB = "https://www.parks.ca.gov/?page_id=567";
+
+const faq = [
+  {
+    q: "Can you have a bonfire on Carmel Beach?",
+    a: "Not a wood one. The city has banned wood-burning fires and bonfires on Carmel Beach entirely. You can bring your own UL-listed propane fire device, year-round, but only on the stretch south of 10th Avenue to Martin Way, and nothing can be added to it: no driftwood, trash or compressed logs. Plenty of older guides still describe wood fire pits; they're out of date.",
+  },
+  {
+    q: "Are dogs allowed off leash on Carmel Beach?",
+    a: "Yes, on the sand, as long as the dog is under voice control. Leash it at the bottom of the stairs or sand ramp when you leave, because leashes are required everywhere else in town, including the Scenic Pathway along the bluff. Dogs must be on a leash at all times at Carmel River State Beach and Monastery Beach.",
+  },
+  {
+    q: "Where do you park for Carmel Beach?",
+    a: "The main lot is at the bottom of Ocean Avenue, next to the sand ramp and restrooms. There are marked spaces along Scenic Road from 8th Avenue to Martin Way with no time limit from 5 a.m. to midnight; overnight you need a resident pass. Overflow parking is on San Antonio Avenue, with walkways through to Scenic Road at 9th to 12th Avenues.",
+  },
+  {
+    q: "Is Carmel Beach free?",
+    a: "The city's beach page lists no entry or parking fee and no opening hours. Carmel River State Beach's page lists no day-use fee either. Neither page says outright that parking is free, so check the signs.",
+  },
+  {
+    q: "Can you swim at Monastery Beach?",
+    a: "State Parks calls swimming, wading or even walking near the water at Monastery Beach extremely dangerous. The beach drops steeply into the Carmel Submarine Canyon, with strong rip currents, cold water and sleeper waves, and people have died there. Stay on dry sand above the berm.",
+  },
+  {
+    q: "Can I drink alcohol on Carmel Beach?",
+    a: "On the sand, from 7 a.m. to 10 p.m., if you're 21 or over and carry ID. Drinking on the streets, the beach stairs or the bluffs is illegal, and smoking is banned on the beach and the Scenic Pathway.",
+  },
+];
+---
+
+<LandmarkGuide
+  slug="carmel-beach"
+  title="Carmel Beach: Parking, Off-Leash Dogs & the Fire Rules Now"
+  description="Carmel Beach allows off-leash dogs but no wood fires, only propane south of 10th Ave. Where to park, which stairways are closed, and the two beaches south of it."
+  crumb="Carmel Beach"
+  h1={`Carmel Beach <span class="text-brass">and the beaches south of it</span>`}
+  visual={VISUALS.carmelBeach!}
+  ogAlt="Detail of an original map of the Carmel coast: Carmel Beach, Carmel River State Beach and Monastery Beach."
+  faq={faq}
+  place={{
+    "@type": "Beach",
+    name: "Carmel Beach",
+    url: CITY,
+    address: { "@type": "PostalAddress", addressLocality: "Carmel-by-the-Sea", addressRegion: "CA", addressCountry: "US" },
+    geo: { "@type": "GeoCoordinates", latitude: 36.5491, longitude: -121.9292 },
+    publicAccess: true,
+  }}
+  eventCities={["Carmel-by-the-Sea", "Carmel"]}
+  eventVenues={["Carmel Beach"]}
+  eventsHeading="Coming up in Carmel"
+  related={[
+    { href: "/point-lobos/", label: "Point Lobos: hours, parking and trails" },
+    { href: "/things-to-do/carmel/", label: "Things to do in Carmel-by-the-Sea" },
+    { href: "/event/the-great-sandcastle-contest/", label: "The Great Sandcastle Contest on Carmel Beach" },
+    { href: "/events/", label: "Every upcoming event around Monterey Bay" },
+  ]}
+  checked="2026-12-30"
+>
+  <p class="mt-7 text-lg leading-relaxed text-muted-foreground">
+    Carmel Beach is the city's white-sand beach below Scenic Road, at the bottom of
+    Ocean Avenue. <strong class="text-foreground">Dogs can run off leash</strong> on the sand. Since
+    the city banned them, <strong class="text-foreground">wood fires and bonfires aren't allowed</strong>.
+    You can bring a propane fire device, but only south of 10th Avenue. Park at
+    the foot of Ocean Avenue or along Scenic Road, and there are no lifeguards.
+    South of town are Carmel River State Beach, where dogs stay leashed, and
+    Monastery Beach, which is not safe for swimming.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">The three beaches at a glance</h2>
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <thead class="text-foreground">
+        <tr class="border-b border-border/70"><th class="py-2 pr-4"></th><th class="py-2 pr-4">Carmel Beach</th><th class="py-2 pr-4">Carmel River State Beach</th><th class="py-2">Monastery Beach</th></tr>
+      </thead>
+      <tbody class="divide-y divide-border/70 text-muted-foreground">
+        <tr><td class="py-2 pr-4 text-foreground">Run by</td><td class="py-2 pr-4">City of Carmel</td><td class="py-2 pr-4">State Parks</td><td class="py-2">State Parks (south end of the state beach)</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Dogs</td><td class="py-2 pr-4">Off leash under voice control</td><td class="py-2 pr-4">On leash</td><td class="py-2">On leash</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Fires</td><td class="py-2 pr-4">No wood; own propane device, 10th Ave to Martin Way</td><td class="py-2 pr-4">None since 2014; raised gas stove for cooking</td><td class="py-2">Same as the state beach</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Hours</td><td class="py-2 pr-4">Not published</td><td class="py-2 pr-4">8 a.m. to sunset</td><td class="py-2">8 a.m. to sunset</td></tr>
+        <tr><td class="py-2 pr-4 text-foreground">Water</td><td class="py-2 pr-4">No lifeguards; undertow and rips</td><td class="py-2 pr-4">Lagoon behind the beach</td><td class="py-2">Extremely dangerous</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Getting down to Carmel Beach</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    The bluff is steep. There are nine stairways from the Scenic Pathway down to
+    the sand. The only way down without steps is the sand ramp at the bottom of
+    Ocean Avenue. The <a class="text-brass hover:underline" href={CITY}>city's beach page</a> said in May 2024
+    that the stairways at 10th and 12th Avenues were closed; that's the latest notice it
+    has posted. Don't cut down the bluff between stairways: it erodes the cliff
+    and damages the plantings.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Parking</h2>
+  <ul class="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
+    <li><strong class="text-foreground">Foot of Ocean Avenue</strong> (1 on the map): the main lot, beside the sand ramp and restrooms. It has four accessible spaces.</li>
+    <li><strong class="text-foreground">Scenic Road</strong>, 8th Avenue to Martin Way: marked spaces with no time limit from 5 a.m. to midnight. Midnight to 5 a.m. needs a resident pass. Two more accessible spaces are just south of 8th.</li>
+    <li><strong class="text-foreground">San Antonio Avenue</strong>, one block inland: overflow parking, with walkways through to Scenic Road at 9th, 10th, 11th and 12th Avenues.</li>
+    <li>Vehicles over 7.5 feet tall or 20 feet long may never park on Scenic Road, which rules out most RVs and camper vans.</li>
+  </ul>
+  <p class="mt-4 text-base leading-relaxed text-muted-foreground">
+    Restrooms are at the bottom of Ocean Avenue and on Scenic Road at Santa Lucia Avenue (3).
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Fires: what changed</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Carmel Beach used to be known for evening wood fires, and much of what you'll
+    find online still says so. It's out of date. The city now bans wood-burning fires
+    and bonfires completely. You may bring your own propane fire device, year-round,
+    if it's UL-listed and in working order. It's allowed only on the stretch from 10th
+    Avenue south to Martin Way (2 to 4 on the map). Nothing can be added to it: no
+    driftwood, trash or compressed logs. Charcoal and wood barbecues, fireworks, tiki
+    torches and sky lanterns are banned. Cooking is propane-only too.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    <strong class="text-foreground">Two evenings, two outcomes.</strong> A group bringing a propane
+    fire pit and setting up near Santa Lucia Avenue is fine. The same group with a
+    bundle of firewood at the foot of Ocean Avenue is wrong twice: wood isn't allowed
+    anywhere, and that end of the beach is north of the propane zone. The state
+    beaches to the south ban beach fires entirely, and have since September 2014.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Dogs, drinks and the rest</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Off-leash dogs are allowed on Carmel Beach's sand if they're under voice control.
+    Owners pick up after them, and the city supplies bags at the access points. Leash
+    up at the foot of the stairs on the way out, since the Scenic Pathway and the
+    rest of town require it. Alcohol is allowed on the sand from 7 a.m. to 10 p.m. for
+    anyone 21 or over carrying ID. Smoking is banned on the beach and the pathway.
+    The bins at the top of each stairway take small items only, so carry big bags of
+    trash out.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    There are no lifeguards. The city's <a class="text-brass hover:underline" href={SAFETY}>beach-safety notice</a>
+    warns of high surf, sneaker waves and rip currents. Stay back from the waterline,
+    keep children and pets out of the water, and call 911 rather than going in after
+    someone. A wedding or gathering of more than 75 people, or any with a hired
+    caterer, officiant or photographer, needs a <a class="text-brass hover:underline" href={EVENTS}>city permit</a>.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Carmel River State Beach</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    A mile south of Ocean Avenue, the Carmel River reaches the sea and forms a
+    lagoon behind the beach. The lagoon draws waterfowl and songbirds, so this is
+    the beach for birding. It's open 8 a.m. to sunset. The lot is at the end of
+    Carmelo Street: from Highway 1, take Rio Road, then Santa Lucia Avenue, then
+    Carmelo (5 on the map). Dogs stay on a leash and away from the seasonal snowy
+    plover resting areas in late winter and spring.
+  </p>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    <strong class="text-foreground">Check before you go:</strong> on 30 December 2026,
+    <a class="text-brass hover:underline" href={CRSB}>State Parks' page</a> said the lot was closed because
+    of road closures and debris, with the beach open with restrictions. No reopening
+    date was given.
+  </p>
+
+  <h2 class="mt-12 border-b border-border/70 pb-2 text-3xl text-brass">Monastery Beach: look, don't swim</h2>
+  <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+    Monastery Beach, also called San Jose Creek Beach, is the southern end of the state beach, beside
+    Highway 1. State Parks describes swimming,
+    wading or walking near the water here as extremely dangerous. The beach drops
+    steeply into the Carmel Submarine Canyon. Rip currents, cold water and sleeper waves
+    have killed people over the years. It's popular with scuba divers, but State Parks says
+    diving here is harder than elsewhere in the county. Many visitors park on the narrow
+    Highway 1 shoulder, and walking along it or crossing the highway on foot is itself a hazard.
+  </p>
+</LandmarkGuide>

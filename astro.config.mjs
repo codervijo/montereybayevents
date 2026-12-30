@@ -35,6 +35,8 @@ const GUIDE_LASTMOD = {
   '/monterey-farmers-market/': '2026-10-03',
   '/santa-cruz-farmers-market/': '2026-10-03',
   '/laguna-seca-map/': '2026-10-05',
+  '/point-lobos/': '2026-12-30',
+  '/carmel-beach/': '2026-12-30',
   '/monterey-car-week-map/': '2026-10-05',
   '/monterey-events-calendar/': '2026-12-23',
   '/monterey-bay-card-show/': '2026-10-11',
@@ -83,7 +85,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       // The iframe-only map (v2.T) is noindex; keep it out of the sitemap.
-      filter: (page) => !page.includes('/holiday-lights/embed/'),
+      // v9.B: /17-mile-drive/ is noindex until its facts are checked in a
+      // browser (pebblebeach.com refuses automated reads); keep it out too.
+      filter: (page) => !page.includes('/holiday-lights/embed/') && !page.endsWith('/17-mile-drive/'),
       // Per-URL <lastmod>, and ONLY for pages whose content we know changed —
       // `updated` on a regional event row, set by hand when that row is
       // substantively rewritten. Every other URL ships with no lastmod at all.
