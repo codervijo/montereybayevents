@@ -9,6 +9,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { DATE_TBA, type RegionalEvent } from "../../../data/events-2026";
 import {
   EVENTS_2027_HREF,
+  MONTH_GUIDE_2027,
   MONTHS_2027,
   eventsInMonth2027,
   monthHref2027,
@@ -38,6 +39,10 @@ const next = live[i + 1];
 const monterey = events.filter((e) => e.county === "Monterey");
 const santaCruz = events.filter((e) => e.county === "Santa Cruz");
 const href = (e: Listing2027) => e.href;
+// v8.F: picks and free/family tags, only for months that have a guide entry.
+const guide = MONTH_GUIDE_2027[monthKey];
+const bySlug = new Map(events.map((e) => [e.slug, e]));
+const FREE_LABEL = { yes: "Free", part: "Partly free" } as const;
 
 const title = `Central Coast Events in ${label} — Monterey and Santa Cruz`;
 const description = `${label} in Monterey and Santa Cruz counties: ${events.length} recurring events, ${dated.length} with published 2027 dates, each with venue and official link.`;
@@ -110,7 +115,25 @@ const breadcrumb = {
       {dated.length > 0 && ` ${dated.length} ${dated.length === 1 ? "has" : "have"} a published 2027 date; the event page links its source.`}
       {tba.length > 0 &&
         ` ${tba.length} ${tba.length === 1 ? "is" : "are"} listed in the month the organiser usually holds ${tba.length === 1 ? "it" : "them"}, marked "${DATE_TBA}" until the 2027 date is out — we don't guess dates.`}
-    </p>
+    </p>{guide && (
+      <section class="mt-12" id="top-picks">
+        <h2 class="border-b border-border/70 pb-2 text-2xl text-brass">Top picks for {label}</h2>
+        <ul class="mt-4 space-y-3">
+          {guide.picks.map((p) => {
+            const e = bySlug.get(p.slug)!;
+            return (
+              <li class="text-base leading-relaxed text-muted-foreground">
+                <a href={href(e)} class="font-semibold text-foreground hover:text-brass">{e.name}</a>
+                {" "}<span class="text-brass">({e.dateText || DATE_TBA})</span>: {p.why}
+              </li>
+            );
+          })}
+        </ul>
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+          In the full list below, "Free" means free entry, "Partly free" means some areas or ages get in free, and "Family" means the organiser bills it for kids or gives them their own price. Each tag comes from the organiser's own page.
+        </p>
+      </section>
+    )}
 
     {
       [
@@ -143,7 +166,7 @@ const breadcrumb = {
                     <span aria-hidden="true">·</span>
                     <span>{e.county} County</span>
                     <span aria-hidden="true">·</span>
-                    <span>{e.category}</span>
+                    <span>{e.category}</span>{guide?.tags[e.slug]?.free && guide.tags[e.slug].free !== "no" && (<><span aria-hidden="true">·</span><span class="text-brass">{FREE_LABEL[guide.tags[e.slug].free as "yes" | "part"]}</span></>)}{guide?.tags[e.slug]?.family && (<><span aria-hidden="true">·</span><span class="text-brass">Family</span></>)}
                   </div>
                   {e.description && (
                     <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{e.description}</p>

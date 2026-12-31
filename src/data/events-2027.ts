@@ -68,12 +68,17 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     months: [
       "january"
     ],
-    dateText: "From January 8, 2027",
+    dateText: "January 8-10, 2027",
     start: "2027-01-08",
+    end: "2027-01-10",
     times: [
       {
         "day": "Friday 8 January 2027",
-        "hours": "Opens 2pm"
+        "hours": "2pm–5pm"
+      },
+      {
+        "day": "Saturday 9 and Sunday 10 January 2027",
+        "hours": "9am–5pm"
       }
     ],
     timesConfidence: "official",
@@ -88,8 +93,8 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     description: "A mushroom fair at London Nelson Community Center with a recreated fungi forest, identification help, talks, crafts and mushroom food.",
     seoTitle: "Santa Cruz Fungus Fair 2027: Dates, Tickets & Parking",
     headline: "Santa Cruz Fungus Fair 2027 at London Nelson Community Center",
-    metaDescription: "Santa Cruz Fungus Fair 2027 starts Friday January 8 at London Nelson Community Center. Ticket prices, free areas, talks, parking and the end-date question.",
-    intro: "The 2027 Santa Cruz Fungus Fair starts on Friday 8 January 2027 at London Nelson Community Center in downtown Santa Cruz. The organiser's fair page and box office list it as Friday 8 to Sunday 10 January, but another organiser page gives the dates as 8–11 January, so the last day isn't settled. It is a ticketed fair run by the Fungus Federation of Santa Cruz and the Santa Cruz Museum of Natural History: advance general admission starts at $10, children under 12 get in free, and the hallway exhibits and vendor areas are free to browse.",
+    metaDescription: "Santa Cruz Fungus Fair 2027 is January 8–10 at London Nelson Community Center: hours, ticket prices, free areas, talks and parking.",
+    intro: "The 2027 Santa Cruz Fungus Fair runs from Friday 8 to Sunday 10 January 2027 at London Nelson Community Center in downtown Santa Cruz: 2pm to 5pm on Friday, then 9am to 5pm on Saturday and Sunday. It is a ticketed fair run by the Fungus Federation of Santa Cruz and the Santa Cruz Museum of Natural History: advance general admission starts at $10, children under 12 get in free, and the hallway exhibits and vendor areas are free to browse.",
     sections: [
       {
         "heading": "Tickets: what's free and what needs a ticket",
@@ -116,7 +121,7 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     faq: [
       {
         "q": "When is the Santa Cruz Fungus Fair 2027?",
-        "a": "It starts Friday 8 January 2027. The organiser's fair page and box office list 8–10 January, but another organiser page says 8–11 January, so the last day isn't settled."
+        "a": "Friday 8 to Sunday 10 January 2027: 2pm to 5pm on Friday and 9am to 5pm on Saturday and Sunday."
       },
       {
         "q": "How much are Santa Cruz Fungus Fair tickets?",
@@ -146,7 +151,7 @@ export const regionalEvents2027: RegionalEvent2027[] = [
       "url": "https://www.ffsc.us/"
     },
     recurrence: "The organisers call it the annual Santa Cruz Fungus Fair, held each January; the 2027 theme is \"Entangled Beauty: The Art & Science of Fungi\".",
-    updated: "2026-12-18",
+    updated: "2026-12-31",
     year: 2027,
   },
   {
@@ -3357,6 +3362,346 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     updated: "2026-12-18",
     year: 2027,
   },
+  {
+    // v8.F 2026-12-31. Research: data/research/v8f-jan-feb/results.json (not committed).
+    //   https://raceroster.com/events/2027/164965/carmel-by-the-sea-5k
+    slug: "carmel-by-the-sea-5k",
+    name: "Carmel-by-the-Sea 5K",
+    county: "Monterey",
+    cityText: "Carmel-by-the-Sea",
+    city: "Carmel",
+    venue: "San Carlos Street & 9th Avenue (start)",
+    months: [
+      "january"
+    ],
+    dateText: "January 9, 2027",
+    start: "2027-01-09",
+    times: [
+      {
+        "day": "Saturday 9 January 2027",
+        "hours": "Race starts 8:30am"
+      }
+    ],
+    timesConfidence: "official",
+    startTime: "08:30",
+    category: "Running / 5K",
+    officialWebsite: "https://raceroster.com/events/2027/164965/carmel-by-the-sea-5k",
+    referenceUrls: [
+      "https://raceroster.com/events/2027/164965/carmel-by-the-sea-5k"
+    ],
+    description: "A January 5K through Carmel-by-the-Sea, from San Carlos Street past Carmel Mission and along Scenic Drive to the foot of Ocean Avenue.",
+    seoTitle: "Carmel-by-the-Sea 5K 2027: January 9 Start, Course & Fees",
+    headline: "Carmel-by-the-Sea 5K on Saturday 9 January 2027",
+    metaDescription: "Carmel-by-the-Sea 5K 2027 is Saturday January 9 at 8:30am. Entry fees, kids under 5 free, dogs allowed, the course past Carmel Mission and Scenic Drive.",
+    intro: "The Carmel-by-the-Sea 5K starts at 8:30am on Saturday 9 January 2027 at San Carlos Street and 9th Avenue in Carmel-by-the-Sea. The organiser's course runs past Carmel Mission and along Scenic Drive and finishes at the bottom of Ocean Avenue, with a festival at the finish line. It is hosted by Girls on the Run Central Coast. Entry is $60.83 for adults and $39.44 for under-18s, fees included, and children under 5 run free with a paid adult. Registration on Race Roster stays open until race day.",
+    sections: [
+      {
+        "heading": "Entry fees, kids and dogs",
+        "body": [
+          "The organiser's registration page lists three categories: General at $60.83, Youth Under 18 at $39.44, and Kids Under 5, who register free with a paid adult. Those prices include fees. The early-bird rate of $50.14 ended on 16 December.",
+          "Dogs are welcome: one dog per participant can be added at checkout. Registration is open on Race Roster until 9 January."
+        ]
+      },
+      {
+        "heading": "The course and the finish",
+        "body": [
+          "The start is at San Carlos Street and 9th Avenue in the village. The organiser describes the route as passing Carmel Mission and running along Scenic Drive, then finishing at the bottom of Ocean Avenue, where the post-race finish line festival is held."
+        ]
+      },
+      {
+        "heading": "Who runs it",
+        "body": [
+          "The race is hosted by Girls on the Run Central Coast,. The registration page links results from the 2026 race, so this is a repeat event."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "q": "When is the Carmel-by-the-Sea 5K 2027?",
+        "a": "Saturday 9 January 2027, starting at 8:30am at San Carlos Street and 9th Avenue."
+      },
+      {
+        "q": "How much does the Carmel 5K cost?",
+        "a": "$60.83 for adults and $39.44 for under-18s, fees included. Children under 5 register free with a paid adult."
+      },
+      {
+        "q": "Can I run the Carmel 5K with my dog?",
+        "a": "Yes. One dog per participant can be added when you register."
+      },
+      {
+        "q": "Where does the Carmel 5K finish?",
+        "a": "At the bottom of Ocean Avenue, after a course past Carmel Mission and along Scenic Drive."
+      }
+    ],
+    guideLink: { href: "/carmel-beach/", label: "Carmel Beach guide", blurb: "The beach at the foot of Ocean Avenue: parking, off-leash dogs and the fire rules." },
+    admission: {
+      "kind": "ticketed",
+      "from": 39.44,
+      "currency": "USD"
+    },
+    organizer: {
+      "type": "Organization",
+      "name": "Girls on the Run Central Coast"
+    },
+    recurrence: "The organiser's registration page links results from the 2026 race.",
+    updated: "2026-12-31",
+    year: 2027,
+  },
+  {
+    // v8.F 2026-12-31. Research: data/research/v8f-jan-feb/results.json (not committed).
+    //   https://ultrasignup.com/register.aspx?eid=3675
+    //   https://insidetrail.com/events/fort-ord-trail-run/
+    //   https://insidetrail.com/calendar/monterey-ultra-50m/
+    slug: "fort-ord-trail-run",
+    name: "Fort Ord Trail Run & Monterey Ultra",
+    county: "Monterey",
+    cityText: "Laguna Seca Recreation Area, near Monterey",
+    city: "Salinas",
+    venue: "Laguna Seca Recreation Area",
+    streetAddress: "1025 Monterey Salinas Hwy",
+    months: [
+      "february"
+    ],
+    dateText: "February 6-7, 2027",
+    start: "2027-02-06",
+    end: "2027-02-07",
+    times: [
+      {
+        "day": "Saturday 6 February 2027",
+        "hours": "50-mile 6:30am, 50K 7:30am"
+      },
+      {
+        "day": "Sunday 7 February 2027",
+        "hours": "25K 8am, 10K 8:30am"
+      }
+    ],
+    timesConfidence: "official",
+    startTime: "06:30",
+    category: "Running / Trail race",
+    officialWebsite: "https://insidetrail.com/events/fort-ord-trail-run/",
+    referenceUrls: [
+      "https://insidetrail.com/events/fort-ord-trail-run/",
+      "https://ultrasignup.com/register.aspx?eid=3675"
+    ],
+    description: "A two-day trail race on the Fort Ord National Monument trails, starting and finishing at Laguna Seca Recreation Area: 50 miles, 50K, 25K and 10K.",
+    seoTitle: "Fort Ord Trail Run 2027: Feb 6–7 Distances, Fees & Start Times",
+    headline: "Fort Ord Trail Run and Monterey Ultra, 6–7 February 2027",
+    metaDescription: "Fort Ord Trail Run 2027 is February 6–7 at Laguna Seca Recreation Area: 50-mile, 50K, 25K and 10K start times, entry fees, deadlines and the 600-runner cap.",
+    intro: "The Fort Ord Trail Run and Monterey Ultra is a two-day trail race on Saturday 6 and Sunday 7 February 2027, starting and finishing at Laguna Seca Recreation Area and running on the trails of Fort Ord National Monument. Saturday has the 50-mile Monterey Ultra (6:30am) and the 50K (7:30am); Sunday has the 25K (8am) and the 10K (8:30am). Entry is $85 for the 10K, $115 for the 25K and $155 for the 50K before fees, rising after 26 January. It is run by Inside Trail Racing and has results going back to 2013.",
+    sections: [
+      {
+        "heading": "Distances and start times",
+        "body": [
+          "Saturday 6 February: the Monterey Ultra 50-mile at 6:30am and the 50K at 7:30am. Sunday 7 February: the 25K at 8am and the 10K at 8:30am. Each day is capped at 600 runners.",
+          "All races start and finish at Laguna Seca Recreation Area, the county park beside the raceway on Highway 68 (Monterey Salinas Highway)."
+        ]
+      },
+      {
+        "heading": "Entry fees and deadlines",
+        "body": [
+          "On UltraSignup the 10K is $85 ($92.81 with fees), the 25K $115 ($125.97) and the 50K $155 ($168.57); prices go up after 26 January. Register by 21 January to be sure of your shirt size. Registration closes at 11:59pm Pacific on Friday 5 February.",
+          "The youngest age group in the results is 13 and under; the organiser publishes no minimum age on the registration page."
+        ]
+      },
+      {
+        "heading": "Who runs it",
+        "body": [
+          "Inside Trail Racing organises it. UltraSignup lists results for every year from 2013 to 2026. This is a race for entrants rather than a spectator event."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "q": "When is the Fort Ord Trail Run 2027?",
+        "a": "Saturday 6 and Sunday 7 February 2027: the 50-mile and 50K on Saturday, the 25K and 10K on Sunday."
+      },
+      {
+        "q": "How much is the Fort Ord Trail Run?",
+        "a": "$85 for the 10K, $115 for the 25K and $155 for the 50K, plus fees, until 26 January, when prices rise."
+      },
+      {
+        "q": "Where does the Fort Ord Trail Run start?",
+        "a": "At Laguna Seca Recreation Area, 1025 Monterey Salinas Highway, next to WeatherTech Raceway Laguna Seca."
+      },
+      {
+        "q": "When does registration close?",
+        "a": "11:59pm Pacific on Friday 5 February 2027, or earlier if a day reaches its 600-runner cap."
+      }
+    ],
+    guideLink: { href: "/laguna-seca-map/", label: "Laguna Seca map", blurb: "The raceway next door: gates, parking areas and campgrounds." },
+    moreLinks: [{ href: "/laguna-seca/camping/", label: "Laguna Seca camping" }],
+    admission: {
+      "kind": "ticketed",
+      "from": 85,
+      "currency": "USD"
+    },
+    organizer: {
+      "type": "Organization",
+      "name": "Inside Trail Racing",
+      "url": "https://insidetrail.com/"
+    },
+    recurrence: "UltraSignup lists results for every year from 2013 to 2026.",
+    updated: "2026-12-31",
+    year: 2027,
+  },
+  {
+    // v8.F 2026-12-31. Research: data/research/v8f-jan-feb/results.json (not committed).
+    //   https://santacruzmuseum.org/event/migration-festival-2027/
+    //   https://www.parks.ca.gov/naturalbridges
+    //   https://thatsmypark.org/event/migration-festival-2/
+    slug: "migration-festival-natural-bridges",
+    name: "Migration Festival at Natural Bridges",
+    county: "Santa Cruz",
+    cityText: "Natural Bridges State Beach, Santa Cruz",
+    city: "Santa Cruz",
+    venue: "Natural Bridges State Beach",
+    streetAddress: "2531 W Cliff Dr",
+    postalCode: "95060",
+    months: [
+      "february"
+    ],
+    dateText: "February 13, 2027",
+    start: "2027-02-13",
+    times: [
+      {
+        "day": "Saturday 13 February 2027",
+        "hours": "11am–4pm"
+      }
+    ],
+    timesConfidence: "official",
+    startTime: "11:00",
+    endTime: "16:00",
+    category: "Nature / Family festival",
+    officialWebsite: "https://www.parks.ca.gov/naturalbridges",
+    referenceUrls: [
+      "https://www.parks.ca.gov/naturalbridges",
+      "https://santacruzmuseum.org/event/migration-festival-2027/"
+    ],
+    description: "A free, family day at Natural Bridges State Beach with booths, live music, crafts and games.",
+    seoTitle: "Migration Festival 2027 at Natural Bridges: Feb 13, Free Entry",
+    headline: "Migration Festival at Natural Bridges State Beach, 13 February 2027",
+    metaDescription: "Migration Festival 2027 is Saturday February 13, 11am–4pm, at Natural Bridges State Beach, Santa Cruz. Free entry, $10 parking, family booths and crafts.",
+    intro: "The Migration Festival is a free, family day at Natural Bridges State Beach in Santa Cruz, on Saturday 13 February 2027 from 11am to 4pm. Expect booths, live music, sweets, crafts and games. Entry is free and parking at the park is $10, which goes to the park. California State Parks lists the festival on 13 February on its Natural Bridges page, and the Santa Cruz Museum of Natural History, which has a booth, gives the time and the free entry.",
+    sections: [
+      {
+        "heading": "Free entry, $10 parking",
+        "body": [
+          "The Santa Cruz Museum of Natural History says the event is free and that parking is $10, which supports the park. No registration is mentioned.",
+          "Natural Bridges State Beach is at 2531 West Cliff Drive, at the western end of West Cliff in Santa Cruz."
+        ]
+      },
+      {
+        "heading": "What's on",
+        "body": [
+          "The museum describes it as an annual, family-friendly event with booths, live music, sweets, crafts and games. A fuller programme for 2027 has not been published."
+        ]
+      },
+      {
+        "heading": "Check the park is open",
+        "body": [
+          "In late December 2026 the State Parks page said Natural Bridges was closed for storm conditions, with reopening expected on 31 December. Check the park page before you go."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "q": "When is the Migration Festival 2027?",
+        "a": "Saturday 13 February 2027, 11am to 4pm, at Natural Bridges State Beach in Santa Cruz."
+      },
+      {
+        "q": "Is the Migration Festival free?",
+        "a": "Yes. Entry is free; parking at the park is $10."
+      },
+      {
+        "q": "Is the Migration Festival good for kids?",
+        "a": "Yes. It's billed as a family-friendly day with crafts, games, sweets, booths and live music."
+      },
+      {
+        "q": "Where is Natural Bridges State Beach?",
+        "a": "2531 West Cliff Drive, Santa Cruz, at the western end of West Cliff."
+      }
+    ],
+    admission: "free",
+    organizer: {
+      "type": "Organization",
+      "name": "California State Parks, Natural Bridges State Beach",
+      "url": "https://www.parks.ca.gov/naturalbridges"
+    },
+    recurrence: "Friends of Santa Cruz State Parks billed the 2023 edition as the 36th annual Migration Festival.",
+    updated: "2026-12-31",
+    year: 2027,
+  },
+  {
+    // v8.F 2026-12-31. Research: data/research/v8f-jan-feb/results.json (not committed).
+    //   https://winesofthesantacruzmountains.com/event/passport/
+    slug: "santa-cruz-mountains-wine-passport",
+    name: "Santa Cruz Mountains Wine Passport Day",
+    county: "Santa Cruz",
+    cityText: "Santa Cruz Mountains wineries",
+    venue: "Participating Santa Cruz Mountains wineries",
+    months: [
+      "february"
+    ],
+    dateText: "February 20, 2027",
+    start: "2027-02-20",
+    category: "Wine tasting",
+    officialWebsite: "https://winesofthesantacruzmountains.com/event/passport/",
+    referenceUrls: [
+      "https://winesofthesantacruzmountains.com/event/passport/"
+    ],
+    description: "A Celebration Day when 30-plus Santa Cruz Mountains wineries pour a complimentary flight for passport holders, some opening only that day.",
+    seoTitle: "Santa Cruz Mountains Wine Passport 2027: Feb 20, Price & Dates",
+    headline: "Santa Cruz Mountains Wine Passport Day, 20 February 2027",
+    metaDescription: "Santa Cruz Mountains Wine Passport Day is February 20, 2027; later days June 19 and October 16. The $95 booklet, how it works and wineries open only that day.",
+    intro: "The Santa Cruz Mountains Wine Passport has three Celebration Days in 2027: Saturday 20 February, 19 June and 16 October. On those days 30-plus wineries across the Santa Cruz Mountains pour a complimentary flight for anyone with a passport, and some wineries open to visitors only on Celebration Days. A passport booklet is $95 plus tax, or $160 plus tax for two, and is valid for a year from purchase. The organiser recommends ordering booklets at least two weeks ahead.",
+    sections: [
+      {
+        "heading": "How the passport works",
+        "body": [
+          "You buy a booklet (or the mobile passport) and take it to participating wineries, where each stop gives you a complimentary flight. The booklet is valid for one year from purchase, so one passport can cover more than one Celebration Day.",
+          "A single booklet is $95 plus tax and a two-pack is $160 plus tax. The mobile passport is an in-app purchase; its price isn't shown on the page. The organiser says it has run the passport programme for more than 30 years."
+        ]
+      },
+      {
+        "heading": "The 2027 Celebration Days",
+        "body": [
+          "Saturday 20 February, Saturday 19 June and Saturday 16 October 2027. The organiser's listing shows 12pm for the February day; each winery's own hours are not published on the passport page.",
+          "The wineries are spread across the Santa Cruz Mountains appellation, which covers parts of three counties, so plan a route rather than trying to visit them all."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "q": "When is the next Santa Cruz Mountains Passport day?",
+        "a": "Saturday 20 February 2027. The other 2027 Celebration Days are 19 June and 16 October."
+      },
+      {
+        "q": "How much is the Santa Cruz Mountains Wine Passport?",
+        "a": "$95 plus tax for one booklet, or $160 plus tax for a two-pack."
+      },
+      {
+        "q": "How long is a passport valid?",
+        "a": "One year from the date you buy it."
+      },
+      {
+        "q": "Do I need to order ahead?",
+        "a": "The organiser recommends ordering booklets at least two weeks before a Celebration Day."
+      }
+    ],
+    admission: {
+      "kind": "ticketed",
+      "from": 95,
+      "currency": "USD"
+    },
+    organizer: {
+      "type": "Organization",
+      "name": "Wines of the Santa Cruz Mountains",
+      "url": "https://winesofthesantacruzmountains.com/"
+    },
+    recurrence: "The organiser says the passport programme has run for more than 30 years, with Celebration Days several times a year.",
+    updated: "2026-12-31",
+    year: 2027,
+  },
 ];
 
 /** Every 2027 row has its own /event/ page (no Car Week cross-links yet). */
@@ -3431,3 +3776,36 @@ export function eventsInMonth2027(key: MonthKey2027): Listing2027[] {
 export function is2027(e: { year?: number }): e is RegionalEvent2027 {
   return e.year === 2027;
 }
+
+// ── v8.F: month guides (top picks + free/family tags) ─────────────────────
+// Only months listed here get the picks block and tags; every other month's
+// page renders exactly as before. Each tag is from the organiser's own page:
+// free "yes" = everything free, "part" = some areas or ages free.
+export type MonthGuide2027 = {
+  picks: { slug: string; why: string }[];
+  tags: Record<string, { free?: "yes" | "part" | "no"; family?: boolean }>;
+};
+export const MONTH_GUIDE_2027: Partial<Record<MonthKey2027, MonthGuide2027>> = {
+  // v8.F 2026-12-31. Tags from data/research/v8f-jan-feb/results.json (not committed).
+  january: {
+    picks: [
+      { slug: "santa-cruz-fungus-fair", why: "hundreds of local fungi laid out as a woodland, mushroom ID and talks; under-12s free and the vendor areas free to browse." },
+      { slug: "carmel-by-the-sea-5k", why: "a Saturday-morning 5K through the village to the foot of Ocean Avenue; dogs welcome, under-5s run free." },
+    ],
+    tags: {
+      "santa-cruz-fungus-fair": { free: "part", family: true },
+      "carmel-by-the-sea-5k": { family: true },
+    },
+  },
+  february: {
+    picks: [
+      { slug: "att-pebble-beach-pro-am", why: "PGA Tour golf at Pebble Beach and Spyglass Hill; tournament rounds Thursday to Sunday, children 15 and under free with a ticketed adult." },
+      { slug: "migration-festival-natural-bridges", why: "a free family day at Natural Bridges with crafts, games and live music; parking $10." },
+      { slug: "santa-cruz-clam-chowder-cook-off", why: "amateur and pro chowder teams at the Boardwalk; taste and vote with a kit." },
+    ],
+    tags: {
+      "att-pebble-beach-pro-am": { free: "part", family: true },
+      "migration-festival-natural-bridges": { free: "yes", family: true },
+    },
+  },
+};

@@ -13,9 +13,10 @@ import { allEventDetails } from './src/data/eventIndex';
 // that changed them. Everything absent from here ships with no lastmod.
 const GUIDE_LASTMOD = {
   // v8.D: 2027 hubs (Aug–Dec added, all reworded) and the 'See <month> 2027' link on the 2026 month pages.
-  '/events/2027/': '2026-12-23',
-  '/events/2027/january/': '2026-12-23',
-  '/events/2027/february/': '2026-12-23',
+  // v8.F 2026-12-31: four new Jan/Feb listings; picks and free/family tags on January and February.
+  '/events/2027/': '2026-12-31',
+  '/events/2027/january/': '2026-12-31',
+  '/events/2027/february/': '2026-12-31',
   '/events/2027/march/': '2026-12-23',
   '/events/2027/april/': '2026-12-23',
   '/events/2027/may/': '2026-12-23',
@@ -39,7 +40,7 @@ const GUIDE_LASTMOD = {
   '/carmel-beach/': '2026-12-30',
   '/17-mile-drive/': '2026-12-30',
   '/monterey-car-week-map/': '2026-10-05',
-  '/monterey-events-calendar/': '2026-12-23',
+  '/monterey-events-calendar/': '2026-12-31',
   '/monterey-bay-card-show/': '2026-10-11',
   '/events/pacific-grove/': '2026-12-07',
   '/thanksgiving/': '2026-11-24',

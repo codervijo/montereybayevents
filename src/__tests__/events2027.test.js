@@ -203,3 +203,15 @@ describe('v8.D — 2026 rows carried into 2027', () => {
     }
   });
 });
+
+// v8.F: month guides point only at listings in that month.
+import { MONTH_GUIDE_2027 } from '../data/events-2027.ts';
+describe('v8.F month guides', () => {
+  it('every pick and tag names a listing in its own month', () => {
+    for (const [m, g] of Object.entries(MONTH_GUIDE_2027)) {
+      const slugs = new Set(eventsInMonth2027(m).map((e) => e.slug));
+      for (const p of g.picks) expect(slugs.has(p.slug), `${m}: ${p.slug}`).toBe(true);
+      for (const s of Object.keys(g.tags)) expect(slugs.has(s), `${m}: ${s}`).toBe(true);
+    }
+  });
+});
