@@ -43,26 +43,6 @@
       "note": "A 1920s speakeasy-themed party: the ticket covers an open bar, a buffet dinner, a live band and a champagne toast at midnight."
     },
     {
-      "id": "dirty-dozen-golden-state",
-      "name": "The Dirty Dozen Brass Band",
-      "region": "monterey",
-      "town": "Monterey",
-      "venue": "Golden State Theatre",
-      "address": "417 Alvarado St, Monterey, CA 93940",
-      "date": "2026-12-31",
-      "start": "19:00",
-      "end": null,
-      "hours_text": "The theatre's page gives no end time or price; both are on the ticket page.",
-      "price": null,
-      "free": false,
-      "ages": null,
-      "tags": ["concert"],
-      "ticket_url": "https://www.etix.com/ticket/p/94820809",
-      "source_url": "https://goldenstatetheatre.com/shows/the-dirty-dozen-brass-band/",
-      "last_verified": "2026-11-25",
-      "note": "New Orleans brass on New Year's Eve at the Golden State Theatre downtown."
-    },
-    {
       "id": "pacrep-beat-goes-on",
       "name": "The Beat Goes On New Year's Eve Bash",
       "region": "monterey",
