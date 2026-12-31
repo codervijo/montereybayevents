@@ -1,8 +1,10 @@
 ---
 // /new-years-eve/ — hub for New Year's Eve 2026 (v2.U, 2026-11-25).
 // Links down to the two town pages; listings from data/nye-2026.json.
+// Rechecked 2026-12-31 (glance table, direct answers, getting home).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NyeListings from "../../components/NyeListings.astro";
+import NyeGlance from "../../components/NyeGlance.astro";
 import { forRegion, nye, nyeHref, eventJsonLd, NYD_DATE, NYE_PAGES } from "../../data/nye";
 
 const site = "https://montereybayevents.com";
@@ -19,7 +21,7 @@ const image = `${site}/og/nye.png`;
 
 const faq = [
   { q: "Are there New Year's Eve fireworks in Monterey or Santa Cruz?", a: "No. We found no permitted New Year's Eve fireworks show in Monterey or Santa Cruz County for 2026. First Night Monterey ends with an indoor countdown from 11:15pm, Monterey police say fireworks are illegal in the city, and the City of Santa Cruz and unincorporated Santa Cruz County ban all fireworks." },
-  { q: "What's the biggest New Year's Eve event around Monterey Bay?", a: "First Night Monterey: an alcohol-free arts festival across downtown Monterey from 3pm to midnight on 31 December, with 50+ performances on one button ($30–35 adults, $15–20 ages 6–15, under-6s free). In Santa Cruz, the Catalyst's party (16+, 7:30pm to 1am) is the largest." },
+  { q: "What's the biggest New Year's Eve event around Monterey Bay?", a: "First Night Monterey: an alcohol-free arts festival across downtown Monterey from 3pm to midnight on 31 December, with 50+ performances on one button ($35 adults and $20 ages 6–15 at the event, under-6s free). In Santa Cruz, the Catalyst's party (16+, 7:30pm to 1am) is the largest." },
 ];
 
 const jsonLd = [
@@ -97,9 +99,32 @@ const big = "block border-l-2 border-brass bg-surface/60 px-6 py-6 transition-co
       has fireworks.
     </p>
     <p class={para}>
-      We list an event only once its organiser has confirmed it for 2026, and we
-      re-check every listing on 15 and 28 December, as hotels and venues post late.
+      We list an event only once its organiser has confirmed it for 2026. Every
+      listing was rechecked against the organiser's own page on 31 December 2026.
     </p>
+
+    <NyeGlance entries={nye} heading="Thursday 31 December 2026 at a glance" hrefOf={(e) => nyeHref(e)} checked="2026-12-31" />
+
+    <section class="mt-10 max-w-3xl" id="straight-answers">
+      <dl class="space-y-4">
+        <div>
+          <dt class="text-base font-semibold text-foreground">Fireworks?</dt>
+          <dd class="mt-1 text-base leading-relaxed text-muted-foreground">None, on either side of the bay. First Night's countdown is indoors, Monterey police say fireworks are illegal in the city, and Santa Cruz city and county ban all fireworks, beaches included.</dd>
+        </div>
+        <div>
+          <dt class="text-base font-semibold text-foreground">What's free?</dt>
+          <dd class="mt-1 text-base leading-relaxed text-muted-foreground">No free countdown. Free: the Boardwalk's Winter Wonderland entry (12pm to 7pm, rides extra), Christmas on the Wharf, Farley's lights in Santa Cruz (donations asked), First Night for under-6s, and every MST bus on New Year's Day.</dd>
+        </div>
+        <div>
+          <dt class="text-base font-semibold text-foreground">Good for kids?</dt>
+          <dd class="mt-1 text-base leading-relaxed text-muted-foreground"><a href={nyeHref(nye.find((e) => e.id === "first-night-monterey")!)} class={link}>First Night Monterey</a> (alcohol-free, from 3pm) and the Monterey rink (12pm to 8pm); in Santa Cruz, the Boardwalk in the afternoon. Most parties listed are 21+.</dd>
+        </div>
+        <div>
+          <dt class="text-base font-semibold text-foreground">Getting home?</dt>
+          <dd class="mt-1 text-base leading-relaxed text-muted-foreground">Monterey: First Night's free shuttle back to Del Monte Center leaves until <strong>12:28am</strong>, and MST has no late service. Santa Cruz: METRO posts no late service, and <strong>none at all on New Year's Day</strong>. After that it's a taxi or rideshare. No road closures are published beyond First Night's car-free festival area.</dd>
+        </div>
+      </dl>
+    </section>
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2">
       <a href={NYE_PAGES.monterey} class={big}>
@@ -118,15 +143,15 @@ const big = "block border-l-2 border-brass bg-surface/60 px-6 py-6 transition-co
       <h2 class={h2}>Free &amp; family</h2>
       <p class={para}>
         No free New Year's Eve countdown is confirmed for 2026 on either side of
-        the bay, and the libraries' and museums' Noon Year's events have not been
-        announced yet. What is confirmed:
+        the bay, and no library or museum Noon Year's event publishes a time and
+        price. What is confirmed:
       </p>
       <NyeListings entries={family} id="family" />
       <p class={para}>
-        Also free and open into New Year's: Christmas on the Wharf in Monterey
-        (decorated daily to 3 January), Farley's Christmas Wonderland in Santa Cruz
-        (5:30–8:30pm to 1 January; the family asks for donations), and free entry
-        to the Boardwalk's Winter Wonderland on the days it opens. All of them are
+        Also free and open into New Year's: Christmas on the Wharf in Monterey,
+        Farley's Christmas Wonderland in Santa Cruz (visitor listings give
+        5:30–8:30pm to 1 January; the family asks for donations), and free entry
+        to the Boardwalk's Winter Wonderland, 12pm to 7pm on both days. All of them are
         on the <a href="/holiday-lights/" class={link}>holiday lights map</a>. Ice
         Skating by the Bay in Monterey is open 12pm to 8pm on both days.
       </p>
@@ -136,11 +161,12 @@ const big = "block border-l-2 border-brass bg-surface/60 px-6 py-6 transition-co
       <h2 class={h2}>New Year's Day</h2>
       <NyeListings entries={newYearsDay} id="nyd" />
       <p class={para}>
-        The Monterey rink opens 12pm to 8pm, and Farley's lights have their last
-        night. California State Parks has announced First Day Hikes for 1 January
-        2027, but no hike in either county was listed when we checked on 25
-        November. No New Year's Day polar plunge is confirmed either; Santa Cruz's
-        is in March.
+        The Monterey rink opens 12pm to 8pm and MST buses are free all day. Santa
+        Cruz has no local METRO service. State Parks' First Day Hikes include
+        Wilder Ranch (11am, though its backcountry trails were closed after rain)
+        and the Forest of Nisene Marks, which is closed after the storms and
+        expects to reopen on 1 January pending damage checks. No polar plunge is
+        confirmed; Santa Cruz's is in March.
       </p>
     </section>
 

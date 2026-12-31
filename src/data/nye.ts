@@ -36,6 +36,10 @@ export type NyeEntry = {
   note: string;
   /** Slug of an existing /event/<slug>/ page, when the site already has one. */
   event_page?: string;
+  /** Recheck result (31 Dec): omitted = on as listed. */
+  status?: "sold_out" | "cancelled";
+  /** What the organiser or its ticket page says about tickets, in our words; null = not stated. */
+  availability?: string | null;
 };
 
 export const nye = (raw.entries as NyeEntry[]).slice().sort(
@@ -99,7 +103,7 @@ export function eventJsonLd(e: NyeEntry, site: string) {
     url,
     startDate: startIso(e),
     ...(endIso(e) ? { endDate: endIso(e) } : {}),
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: e.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     ...(e.free ? { isAccessibleForFree: true } : {}),
     ...(e.ages === "21+" ? { typicalAgeRange: "21-" } : {}),
@@ -115,7 +119,15 @@ export function eventJsonLd(e: NyeEntry, site: string) {
         addressCountry: "US",
       },
     },
-    ...(e.ticket_url ? { offers: { "@type": "Offer", url: e.ticket_url, ...(e.free ? { price: 0, priceCurrency: "USD" } : {}) } } : {}),
+    ...(e.ticket_url ? { offers: { "@type": "Offer", url: e.ticket_url, ...(e.free ? { price: 0, priceCurrency: "USD" } : {}), ...(e.status === "sold_out" ? { availability: "https://schema.org/SoldOut" } : {}) } } : {}),
     sameAs: e.source_url,
   };
+}
+
+/** "Sold out" / "Cancelled" / the organiser's availability wording / "Not stated". */
+export function ticketsText(e: NyeEntry): string {
+  if (e.status === "cancelled") return "Cancelled";
+  if (e.status === "sold_out") return "Sold out";
+  if (e.free) return "Free, no ticket";
+  return e.availability ?? "Not stated";
 }

@@ -6,6 +6,7 @@
 // prose, quick picks and FAQ come in as props from the page file.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NyeListings from "./NyeListings.astro";
+import NyeGlance from "./NyeGlance.astro";
 import { forRegion, eventJsonLd, NYE_DATE, NYD_DATE, NYE_PAGES, type NyeRegion } from "../data/nye";
 
 type Source = { href: string; label: string };
@@ -23,6 +24,10 @@ interface Props {
   gettingHome: Para[];
   newYearsDay: Para[];
   faq: { q: string; a: string; sources?: Source[] }[];
+  /** Short direct answers shown under the glance table: fireworks, free, kids, getting home. */
+  answers: { q: string; a: string; sources?: Source[] }[];
+  /** ISO date of the latest recheck, shown with the glance table. */
+  checked: string;
   skipped: string;
   related: { href: string; label: string }[];
 }
@@ -105,6 +110,23 @@ const card = "border-l-2 border-border/80 bg-surface/60 px-5 py-4 transition-col
     <p class="eyebrow mt-6">{p.eyebrow}</p>
     <h1 class="mt-2 text-5xl leading-[0.88] sm:text-7xl" set:html={p.h1} />
     {p.intro.map((t, i) => <p class={i === 0 ? "mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground" : para} set:html={t} />)}
+
+    <NyeGlance entries={[...eve, ...day]} heading="Thursday 31 December 2026 at a glance" checked={p.checked} />
+
+    <section class="mt-10 max-w-3xl" id="straight-answers" aria-labelledby="straight-answers-h">
+      <h2 id="straight-answers-h" class="sr-only">Fireworks, free, kids and getting home</h2>
+      <dl class="space-y-4">
+        {p.answers.map((x) => (
+          <div>
+            <dt class="text-base font-semibold text-foreground">{x.q}</dt>
+            <dd class="mt-1 text-base leading-relaxed text-muted-foreground">
+              <Fragment set:html={x.a} />
+              {x.sources && <span class="mt-1 block text-sm">Sources: {x.sources.map((s, i) => <Fragment>{i > 0 && " · "}<a href={s.href} class={link} rel="noopener">{s.label}</a></Fragment>)}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
     <section class="mt-10 border border-brass/60 bg-surface/60 px-6 py-5" aria-labelledby="picks">
       <h2 id="picks" class="text-2xl text-brass">Quick picks</h2>

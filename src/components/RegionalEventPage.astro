@@ -389,7 +389,12 @@ const others = (y2027 ? eventsInMonth2027(event.months[0]!) : eventsInMonth(prim
           </p>
         </a>
       )
-    }
+    }{event.moreLinks && event.moreLinks.length > 0 && (
+        <p class="mt-4 max-w-3xl text-base text-muted-foreground">
+          Also:{" "}
+          {event.moreLinks.map((l, i) => <Fragment>{i > 0 && " · "}<a href={l.href} class="text-brass hover:underline">{l.label}</a></Fragment>)}
+        </p>
+      )}
 
     {/* Every holiday listing links the lights map (operator 2026-11-24); rows
         whose guide card already points there don't repeat it. */}

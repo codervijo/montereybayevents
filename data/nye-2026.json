@@ -11,16 +11,17 @@
       "date": "2026-12-31",
       "start": "15:00",
       "end": "00:00",
-      "hours_text": "The grand finale, with the countdown to midnight, is indoors from 11:15pm.",
-      "price": "Button $30–35 adults (16+), $15–20 ages 6–15; 5 and under free. Early-bird prices to 14 Dec",
+      "hours_text": "Rain changes posted 28 Dec: the Twilight Procession and the Flashpoint FireShow are cancelled, and several outdoor sites are closed or moved indoors. The countdown finale is indoors from 11:15pm; button holders collect free finale tickets from 8pm at the Plaza kiosk.",
+      "price": "$35 adults (16+), $20 ages 6–15, 5 and under free; buttons on sale at the event",
       "free": false,
       "ages": "all ages",
       "tags": ["family"],
       "ticket_url": "https://www.firstnightmonterey.org/Buttons/",
       "source_url": "https://www.firstnightmonterey.org/",
-      "last_verified": "2026-11-25",
+      "last_verified": "2026-12-31",
       "note": "An alcohol-free arts festival: one button gets you into 50+ performances in halls, churches and theatres downtown, most of them indoors.",
-      "event_page": "first-night-monterey"
+      "event_page": "first-night-monterey",
+      "availability": "On sale at the event"
     },
     {
       "id": "portola-countdown-club",
@@ -32,15 +33,16 @@
       "date": "2026-12-31",
       "start": "19:00",
       "end": "00:30",
-      "hours_text": "Room packages with two party tickets are sold separately by the hotel.",
-      "price": "$220 pre-sale to 30 Nov (and military), then $250",
+      "hours_text": "The hotel's room package with party tickets closed on 29 December; party tickets are still sold on Eventbrite.",
+      "price": "$250, tax and gratuity included; $220 for active military with ID",
       "free": false,
       "ages": "21+",
       "tags": ["21+", "party", "dinner"],
       "ticket_url": "https://www.eventbrite.com/e/the-countdown-club-a-new-years-eve-party-at-the-portola-hotel-spa-tickets-1992932576986",
       "source_url": "https://www.portolahotel.com/offers/nye-package",
-      "last_verified": "2026-11-25",
-      "note": "A 1920s speakeasy-themed party: the ticket covers an open bar, a buffet dinner, a live band and a champagne toast at midnight."
+      "last_verified": "2026-12-31",
+      "note": "A 1920s speakeasy-themed party: the ticket covers an open bar, a buffet dinner, a live band and a champagne toast at midnight.",
+      "availability": "On sale, no sold-out notice"
     },
     {
       "id": "pacrep-beat-goes-on",
@@ -52,15 +54,16 @@
       "date": "2026-12-31",
       "start": null,
       "end": null,
-      "hours_text": "PacRep has not printed a start time; it runs until the ball drops.",
+      "hours_text": "PacRep's page prints no start time; it says the night runs through midnight with three live sets, a dessert buffet, a costume contest and champagne at midnight.",
       "price": "$128",
       "free": false,
       "ages": null,
       "tags": ["concert", "party"],
       "ticket_url": "https://purchase.pacrep.org/EventAvailability?EventId=1602",
       "source_url": "https://www.pacrep.org/new-years-eve-bash",
-      "last_verified": "2026-11-25",
-      "note": "Pacific Repertory Theatre's Sonny & Cher tribute concert, played as a party."
+      "last_verified": "2026-12-31",
+      "note": "Pacific Repertory Theatre's Sonny & Cher tribute concert, played as a party.",
+      "availability": null
     },
     {
       "id": "le-rouge-sand-city",
@@ -73,14 +76,15 @@
       "start": "21:00",
       "end": "01:00",
       "hours_text": "The cheaper ticket gets in from 10pm. Parking on site is free.",
-      "price": "$250 (from 10pm) or $325 (from 9pm); VIP tables $850–1,600",
+      "price": "$250 (from 10pm) or $325 (from 9pm); tables $850 for 2, $1,600 for 4; plus a 3.5% processing fee",
       "free": false,
       "ages": "21+",
       "tags": ["21+", "party"],
       "ticket_url": "https://lerougenye.com",
       "source_url": "https://lerougenye.com",
-      "last_verified": "2026-11-25",
-      "note": "A red-and-black themed night with a DJ, aerial performers, food stations and tastings; the organiser says it is not a seated dinner. Sand City sits between Seaside and Monterey."
+      "last_verified": "2026-12-31",
+      "note": "A red-and-black themed night with a DJ, aerial performers, food stations and tastings; the organiser says it is not a seated dinner. Sand City sits between Seaside and Monterey.",
+      "availability": "On sale, no sold-out notice"
     },
     {
       "id": "catalyst-nye",
@@ -93,14 +97,15 @@
       "start": "19:30",
       "end": "01:00",
       "hours_text": "Tables for six or eight are discounted.",
-      "price": "$85.71 to $609.36 on the ticket site",
+      "price": "$85 per person on the venue's page; its ticket range reads $94.95 to $603.03, and tables of 6 or 8 get 20% off",
       "free": false,
       "ages": "16+",
       "tags": ["party", "concert"],
       "ticket_url": "https://www.etix.com/ticket/p/52916194/new-years-eve-party-santa-cruz-the-catalyst?partner_id=100",
       "source_url": "https://catalystclub.com/event/new-years-eve-party/the-catalyst/santa-cruz-california/",
-      "last_verified": "2026-11-25",
-      "note": "Downtown's big club night: a Bruno Mars tribute show, the Isaah Picket Band and a DJ, with a champagne toast at midnight."
+      "last_verified": "2026-12-31",
+      "note": "Downtown's big club night: a Bruno Mars tribute show, the Isaah Picket Band and a DJ, with a champagne toast at midnight.",
+      "availability": "Not stated"
     },
     {
       "id": "moes-alley-wooster",
@@ -112,15 +117,17 @@
       "date": "2026-12-31",
       "start": "21:00",
       "end": null,
-      "hours_text": "Doors 8pm.",
+      "hours_text": "Doors 8pm, show 9pm. The venue and TicketWeb both say it is sold out.",
       "price": "$30 advance, $35 on the day",
       "free": false,
       "ages": "21+",
       "tags": ["21+", "party", "concert"],
       "ticket_url": "https://www.ticketweb.com/event/moes-alleys-nye-bash-with-moes-alley-tickets/14314674?REFID=clientsitewp",
       "source_url": "https://moesalley.com/tm-event/moes-alleys-nye-bash-with-wooster/",
-      "last_verified": "2026-11-25",
-      "note": "Wooster headlines the music club's own New Year's Eve show."
+      "last_verified": "2026-12-31",
+      "note": "Wooster headlines the music club's own New Year's Eve show.",
+      "status": "sold_out",
+      "availability": "Sold out"
     },
     {
       "id": "chaminade-sambada",
@@ -132,15 +139,16 @@
       "date": "2026-12-31",
       "start": "21:00",
       "end": "01:00",
-      "hours_text": "Doors 8:30pm. The resort has not printed the price after 4 December.",
-      "price": "$108.40 early bird to 4 Dec, tax and gratuity included; room package from $585",
+      "hours_text": "Doors 8:30pm, music 9pm to 1am. An overnight package with a party ticket and a room is still offered; its price is not on the resort's page.",
+      "price": "$120 per person, with a champagne toast and hors d'oeuvres",
       "free": false,
       "ages": "21+",
       "tags": ["21+", "party", "concert"],
       "ticket_url": "https://chaminade.rezdy.com/788551/new-year-s-eve-party-at-chaminade",
       "source_url": "https://www.chaminade.com/santa-cruz-restaurants/new-years-at-chaminade/",
-      "last_verified": "2026-11-25",
-      "note": "Afro-Brazilian dance band SambaDá plays the resort's party, with a champagne toast."
+      "last_verified": "2026-12-31",
+      "note": "Afro-Brazilian dance band SambaDá plays the resort's party, with a champagne toast.",
+      "availability": "Not stated"
     },
     {
       "id": "china-cats-vets-hall",
@@ -150,17 +158,18 @@
       "venue": "Santa Cruz Veterans Memorial Hall",
       "address": "846 Front St, Santa Cruz, CA 95060",
       "date": "2026-12-31",
-      "start": "21:00",
+      "start": "20:30",
       "end": null,
-      "hours_text": "Doors 8pm.",
+      "hours_text": "Doors 7:30pm, show 8:30pm. No end time or age limit is published.",
       "price": "$45 advance, $50 at the door",
       "free": false,
       "ages": null,
       "tags": ["party", "concert"],
       "ticket_url": "https://mountainmusicproductions.com/event/6790662/786058952/china-cats-new-years-eve-at-vets-hall-26-to-27",
       "source_url": "https://mountainmusicproductions.com/event/6790662/786058952/china-cats-new-years-eve-at-vets-hall-26-to-27",
-      "last_verified": "2026-11-25",
-      "note": "A Grateful Dead tribute band's annual New Year's ball, with a liquid light show."
+      "last_verified": "2026-12-31",
+      "note": "A Grateful Dead tribute band's annual New Year's ball, with a liquid light show.",
+      "availability": "Online tickets show out of stock; $50 at the door is still listed"
     },
     {
       "id": "seascape-golf-club-nye",
@@ -179,8 +188,9 @@
       "tags": ["21+", "party"],
       "ticket_url": "https://foreupsoftware.com/index.php/booking/22653/#/store/passes/18091564",
       "source_url": "https://seascapegc.com/3755-2/",
-      "last_verified": "2026-11-25",
-      "note": "Live music, light bites and a champagne toast at midnight in the clubhouse."
+      "last_verified": "2026-12-31",
+      "note": "Live music, light bites and a champagne toast at midnight in the clubhouse.",
+      "availability": "Not stated"
     },
     {
       "id": "shadowbrook-nye",
@@ -192,15 +202,16 @@
       "date": "2026-12-31",
       "start": null,
       "end": null,
-      "hours_text": "Reservations open Tuesday 1 December at 10am, online or on 831-475-1511. No menu or price posted yet.",
+      "hours_text": "Bookings opened 1 December. Shadowbrook publishes no New Year's Eve menu, price or special hours, and says holiday hours vary, so confirm when you book.",
       "price": null,
       "free": false,
       "ages": null,
       "tags": ["dinner"],
       "ticket_url": "https://www.opentable.com/restaurant/profile/2875",
       "source_url": "https://www.shadowbrook-capitola.com/holidays",
-      "last_verified": "2026-11-25",
-      "note": "Capitola's creekside restaurant takes New Year's Eve dinner bookings from 1 December."
+      "last_verified": "2026-12-31",
+      "note": "Capitola's creekside restaurant takes New Year's Eve dinner bookings from 1 December.",
+      "availability": "Book on OpenTable or 831-475-1511"
     },
     {
       "id": "shadowbrook-nyd",
@@ -212,15 +223,16 @@
       "date": "2027-01-01",
       "start": null,
       "end": null,
-      "hours_text": "Reservations open Wednesday 2 December at 10am. No hours or menu posted yet.",
+      "hours_text": "Bookings opened 2 December. No New Year's Day menu or price is published; the restaurant says holiday hours vary.",
       "price": null,
       "free": false,
       "ages": null,
       "tags": ["dinner"],
       "ticket_url": "https://www.opentable.com/restaurant/profile/2875",
       "source_url": "https://www.shadowbrook-capitola.com/holidays",
-      "last_verified": "2026-11-25",
-      "note": "Open on New Year's Day, with bookings opening the day after New Year's Eve's."
+      "last_verified": "2026-12-31",
+      "note": "Open on New Year's Day, with bookings opening the day after New Year's Eve's.",
+      "availability": "Book on OpenTable or 831-475-1511"
     }
   ]
 }

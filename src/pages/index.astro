@@ -423,18 +423,17 @@ const admissionLabel = (e: RegionalEvent) =>
             </a>
           )}
           {showNyeBanner && (
-            <a
-              href={NYE_2026.href}
-              class="block border-l-2 border-brass bg-surface/60 px-6 py-5 transition-colors hover:bg-surface"
-            >
+            <div class="block border-l-2 border-brass bg-surface/60 px-6 py-5">
               <p class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Thursday 31 December
               </p>
-              <p class="mt-1 text-2xl leading-tight text-brass">New Year's Eve 2026 →</p>
+              <a href={NYE_2026.href} class="mt-1 block text-2xl leading-tight text-brass hover:underline">New Year's Eve 2026 →</a>
               <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
-                First Night Monterey, hotel parties, Santa Cruz shows and dinners, and New Year's Day.
+                <a href="/new-years-eve/monterey/" class="text-brass hover:underline">Monterey</a> ·{" "}
+                <a href="/new-years-eve/santa-cruz/" class="text-brass hover:underline">Santa Cruz</a> ·{" "}
+                <a href="/event/first-night-monterey/" class="text-brass hover:underline">First Night Monterey</a>
               </p>
-            </a>
+            </div>
           )}
         </div>
       )

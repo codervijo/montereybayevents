@@ -208,6 +208,8 @@ export type RegionalEvent = {
    * markdown link in them ships literal brackets to the reader.
    */
   guideLink?: { href: string; label: string; blurb: string };
+  /** Extra guide links shown under the guide card (v2.U: First Night ↔ the NYE pages). */
+  moreLinks?: { href: string; label: string }[];
 
   /** Rendered visibly AND emitted as FAQPage JSON-LD. Never one without the other. */
   faq?: { q: string; a: string }[];
@@ -2332,27 +2334,31 @@ export const regionalEvents: RegionalEvent[] = [
       label: "New Year's Eve 2026 in Monterey",
       blurb: "First Night and everything else on the Peninsula that night: hotel parties, concerts, getting home, and what's open on New Year's Day.",
     },
-    metaDescription: "First Night Monterey, 31 December 2026, 3pm–midnight downtown. Buttons $30 adult, $15 youth (early bird to 14 Dec), under-6s free; free shuttle.",
-    intro: "First Night Monterey is the town's New Year's Eve arts festival: nine hours of music, dance, fire shows and family activities across indoor and outdoor venues in historic downtown Monterey, from 3pm to midnight on Thursday 31 December 2026. Entry is by a button rather than a ticket. Early-bird buttons are $30 for adults and $15 for ages 6 to 15 until 14 December, and children 5 and under are free. The organiser badges this edition First Night Monterey 2027, with the theme \"Color the Night!\", and says most venues and the midnight countdown are indoors.",
+    moreLinks: [
+      { href: "/new-years-eve/", label: "New Year's Eve 2026 around Monterey Bay" },
+      { href: "/new-years-eve/santa-cruz/", label: "New Year's Eve in Santa Cruz" },
+    ],
+    metaDescription: "First Night Monterey, 31 December 2026, 3pm–midnight downtown. Buttons $35 adult, $20 youth at the event, under-6s free. Rain changes and the last bus.",
+    intro: "First Night Monterey is the town's New Year's Eve arts festival: nine hours of music, dance and family activities across indoor and outdoor venues in historic downtown Monterey, from 3pm to midnight on Thursday 31 December 2026. Entry is by a button rather than a ticket: on the night it is $35 for adults and $20 for ages 6 to 15, bought at the event, and children 5 and under are free. After the rain, the organiser cancelled the Twilight Procession and the Flashpoint FireShow and moved several outdoor sites indoors. The organiser badges this edition First Night Monterey 2027, with the theme \"Color the Night!\", and says most venues and the midnight countdown are indoors.",
     sections: [
       {
         heading: "Buttons: prices and where to get them",
         body: [
-          "Adult buttons (16 and over) are $30 early bird, $32 in advance to 30 December and $35 on the night. Youth buttons (6 to 15) are $15, $18 and $20 on the same pattern. Children 5 and under are free. Buttons are non-refundable.",
-          "Online sales close on 28 December, and online orders are not posted: collect them at will-call in the Monterey Conference Center lobby on 30 December from 10am to 3pm or on 31 December from 9am to 7pm. From December buttons are also sold at Monterey County Safeway stores, Andronico's and the Grove Market in Pacific Grove.",
+          "On 31 December buttons are $35 for adults (16 and over) and $20 for ages 6 to 15, sold at the event; children 5 and under are free. The early-bird and advance prices have ended, and online sales closed on 30 December. Buttons are non-refundable.",
+          "Online orders are not posted: collect them at will-call in the Monterey Conference Center lobby, open 9am to 8pm on 31 December. Button holders can pick up free tickets for the indoor countdown finale from 8pm at the Plaza kiosk.",
         ],
       },
       {
         heading: "The shape of the night",
         body: [
-          "The festival opens at 3pm. Kids' Night Out runs from the opening until the Twilight Procession at 5:30pm, so families with young children can do the first part and the procession and still be home early. After that the evening is performances across the downtown venues, plus hands-on art stations and food and drink booths.",
+          "The festival opens at 3pm, and the early evening is aimed at families with young children. The organiser's rain update of 28 December cancelled the Twilight Procession and the Flashpoint FireShow, closed the Alvarado Street kiosk and Galleria (sites 6 and 7) and the Bonifacio Stage (site 10), and moved karaoke, sites 9A and 9B and the Franklin Street Stage indoors. It also warns that some outdoor shows that were free may now need a button.",
           "The countdown finale starts at 11:15pm and is held indoors. The organiser says about 85% of the sites are indoors and the festival goes ahead rain or shine.",
         ],
       },
       {
         heading: "Parking and the free shuttle",
         body: [
-          "The festival area is closed to cars and there is no valet. The organiser's advice is to park at Del Monte Center, near the lower level by Macy's, and take the free shuttle from the MST stop there, which runs every 15 minutes from 3:15pm to the downtown transit centre at Alvarado and Pearl. The last bus back to Del Monte Center leaves at 12:30am.",
+          "The festival area is closed to cars and there is no valet. The organiser's advice is to park at Del Monte Center, near the lower level by Macy's, and take the free shuttle from the MST stop there, which runs every 15 minutes from 3:15pm to the downtown stop on Tyler Street. The last bus back to Del Monte Center leaves at 12:28am.",
           "Anyone wearing a button rides any operating MST line free from 3pm, on a Saturday timetable. There are no other late-night routes this year, so plan the trip home before you go. Bike racks are along Alvarado Street and near the Del Monte Center shuttle stop, but bikes must be walked within the festival and are not allowed in venues.",
         ],
       },
@@ -2360,19 +2366,19 @@ export const regionalEvents: RegionalEvent[] = [
     faq: [
       {
         q: "What time does First Night Monterey start and finish?",
-        a: "3pm to midnight on Thursday 31 December 2026, with the Twilight Procession at 5:30pm and the countdown finale from 11:15pm.",
+        a: "3pm to midnight on Thursday 31 December 2026, with the countdown finale indoors from 11:15pm. The Twilight Procession is cancelled this year because of the rain.",
       },
       {
         q: "How much is a button?",
-        a: "$30 for adults and $15 for ages 6 to 15 until the early-bird deadline on 14 December, rising to $35 and $20 on the night. Children 5 and under are free.",
+        a: "On the night, $35 for adults and $20 for ages 6 to 15, bought at the event. Children 5 and under are free.",
       },
       {
         q: "Where should I park?",
-        a: "At Del Monte Center, then take the free shuttle downtown, which runs every 15 minutes from 3:15pm. The last return bus leaves at 12:30am.",
+        a: "At Del Monte Center, then take the free shuttle downtown, which runs every 15 minutes from 3:15pm. The last return bus leaves at 12:28am.",
       },
       {
         q: "What happens if it rains?",
-        a: "It goes ahead. About 85% of the venues are indoors, including the midnight countdown.",
+        a: "It goes ahead. About 85% of the venues are indoors, including the midnight countdown. For 2026 the organiser's 28 December rain update cancelled the Twilight Procession and the FireShow and moved several outdoor sites indoors.",
       },
     ],
     organizer: {
@@ -2394,7 +2400,7 @@ export const regionalEvents: RegionalEvent[] = [
       currency: "USD",
     },
     recurrence: "Held every New Year's Eve in downtown Monterey; the organiser says it has run for more than 30 years.",
-    updated: "2026-11-26",
+    updated: "2026-12-31",
     hideSources: true,
   },
 

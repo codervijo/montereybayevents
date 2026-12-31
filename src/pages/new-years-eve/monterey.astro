@@ -1,13 +1,18 @@
 ---
 // /new-years-eve/monterey/ (v2.U, 2026-11-25). Monterey Peninsula and Salinas.
 // Listings: data/nye-2026.json. Prose facts below are each from the source
-// linked beside them, checked 2026-11-25.
+// linked beside them, first checked 2026-11-25 and rechecked 2026-12-31
+// (research notes: data/research/nye-recheck/monterey.json, not committed).
 import NyeTownPage from "../../components/NyeTownPage.astro";
 
 const FNM = "https://www.firstnightmonterey.org/";
 const FNM_FACTS = "https://www.firstnightmonterey.org/FNM/FastFacts.php";
 const FNM_PARK = "https://www.firstnightmonterey.org/FNM/ParkRide.php";
 const RINK = "/event/ice-skating-by-the-bay/";
+const MST_HOLIDAY = "https://mst.org/news_items/mst-to-provide-limited-bus-service-for-the-holiday-season-4/";
+const MST_FREE = "https://mst.org/news_items/mst-gives-back-to-the-community-with-free-rides-on-christmas-day-and-new-years-day/";
+const MBA = "https://www.montereybayaquarium.org/visit/schedule?date=2026-12-31";
+const WHARF = "https://www.montereywharf.com/event/christmas-on-the-wharf-2026/866.html";
 
 const props = {
   region: "monterey" as const,
@@ -18,40 +23,48 @@ const props = {
   h1: `New Year's Eve in <span class="text-brass">Monterey</span>`,
   eyebrow: "Thursday 31 December 2026 · Monterey, Carmel, Pacific Grove, Seaside, Carmel Valley, Salinas",
   intro: [
-    `First Night Monterey is the night most people mean: an alcohol-free arts festival across downtown Monterey from 3pm to midnight, one button for 50-plus performances, with an indoor countdown finale from 11:15pm. For a grown-up party, the Portola Hotel's Countdown Club (21+, 7pm to 12:30am) includes dinner and an open bar. Don't expect fireworks: we found no permitted show anywhere on the Peninsula, and First Night's countdown is indoors.`,
-    `Everything listed here is confirmed for 2026 on the organiser's own page, linked on each card with the date we checked. Hotels and restaurants post New Year's plans late; we re-check every listing on 15 and 28 December and add what has been announced.`,
+    `First Night Monterey is the night most people mean: an alcohol-free arts festival across downtown Monterey from 3pm to midnight, $35 for adults at the event, with an indoor countdown finale from 11:15pm. After the rain the organiser cancelled the Twilight Procession and the FireShow and moved several outdoor stages indoors. For a grown-up party, the Portola Hotel's Countdown Club (21+, 7pm to 12:30am) includes dinner and an open bar. Don't expect fireworks.`,
+    `Every listing was rechecked against the organiser's own page on 31 December 2026, and expired early-bird prices are gone. Nothing here was sold out or cancelled when we checked.`,
   ],
   picks: [
-    { label: "Best free", name: "Christmas on the Wharf", href: "/holiday-lights/#christmas-on-the-wharf", why: "Old Fisherman's Wharf stays decorated every day to 3 January; free to walk. No free countdown is confirmed for 2026." },
-    { label: "Best for families", name: "First Night Monterey", href: "#first-night-monterey", why: "Alcohol-free, 3pm to midnight; under-6s free, ages 6–15 from $15." },
-    { label: "Best party", name: "The Countdown Club, Portola Hotel", href: "#portola-countdown-club", why: "21+, 7pm–12:30am: open bar, buffet, live band, midnight toast. $220–250." },
+    { label: "Best free", name: "Christmas on the Wharf", href: "/holiday-lights/#christmas-on-the-wharf", why: "Old Fisherman's Wharf's decorations are free to walk. No free countdown is confirmed for 2026." },
+    { label: "Best for families", name: "First Night Monterey", href: "#first-night-monterey", why: "Alcohol-free, 3pm to midnight; under-6s free, ages 6–15 $20 at the event." },
+    { label: "Best party", name: "The Countdown Club, Portola Hotel", href: "#portola-countdown-club", why: "21+, 7pm–12:30am: open bar, buffet, live band, midnight toast. $250 ($220 active military)." },
     { label: "Best dinner", name: "The Countdown Club, Portola Hotel", href: "#portola-countdown-club", why: "The only confirmed ticket that includes a dinner. No Peninsula restaurant had posted a 2026 New Year's menu by 25 November." },
   ],
   allNight: [
     { name: "Ice Skating by the Bay", href: RINK, when: "Custom House Plaza. On New Year's Eve and New Year's Day the rink keeps its holiday hours, 12pm to 8pm. $20 adults, $18 for 12 and under, plus $5 skate rental." },
-    { name: "Christmas on the Wharf", href: "/holiday-lights/#christmas-on-the-wharf", when: "Old Fisherman's Wharf, 201 Washington St. Decorated daily to Sunday 3 January; free. The wharf does not publish hours for the lights." },
+    { name: "Christmas on the Wharf", href: "/holiday-lights/#christmas-on-the-wharf", when: "Old Fisherman's Wharf, 201 Washington St; free. Rechecked 31 December: the wharf's own page still publishes no hours for the lights and no date they come down." },
   ],
   newYearsDay: [
-    { text: `The rink opens 12pm to 8pm and the wharf is still decorated. California State Parks has announced its First Day Hikes for 1 January 2027 statewide, but no Monterey County hike was listed when we checked; when one is, it goes here.`, sources: [{ href: "https://www.parks.ca.gov/FirstDayHikes", label: "California State Parks: First Day Hikes" }] },
-    { text: `The Monterey Bay Aquarium describes itself as open every day except Christmas Day; it had not posted New Year's Day hours by 25 November, so check its schedule before you go.`, sources: [{ href: "https://www.montereybayaquarium.org/visit/schedule", label: "Monterey Bay Aquarium schedule" }] },
+    { text: `MST buses are free on every line on New Year's Day, on a holiday schedule with only some lines running. The rink opens 12pm to 8pm. We found no Monterey County park in State Parks' First Day Hikes list for 1 January 2027 when we rechecked on 31 December; its interactive map is the full list.`, sources: [{ href: MST_FREE, label: "MST: free rides on New Year's Day" }, { href: "https://www.parks.ca.gov/FirstDayHikes", label: "California State Parks: First Day Hikes" }] },
+    { text: `The Monterey Bay Aquarium is open, but its schedule for 31 December lists only program times (10:30am to 4:45pm), not opening and closing hours, and it says hours vary, with last entry an hour before closing. It warns that this is a busy week, so allow time to get in.`, sources: [{ href: MBA, label: "Monterey Bay Aquarium schedule" }] },
   ],
   gettingHome: [
-    { text: `First Night's park-and-ride page says MST buses are free to anyone wearing a First Night button. A free shuttle runs from Del Monte Center (Macy's lower lot) every 15 minutes from 3:15pm to the downtown transit centre at Alvarado and Pearl, and the last bus back leaves at 12:30am. Monterey-Salinas Transit had not posted its New Year's Eve or New Year's Day schedule by 25 November.`, sources: [{ href: FNM_PARK, label: "First Night: buses and parking" }, { href: "https://mst.org/news/", label: "MST news" }] },
-    { text: `The two 21+ parties both make it easy not to drive: the Portola sells room packages with two party tickets, and Le Rouge is at a hotel with free parking on site.`, sources: [{ href: "https://www.portolahotel.com/offers/nye-package", label: "Portola NYE package" }, { href: "https://lerougenye.com", label: "Le Rouge" }] },
+    { text: `First Night's festival area is closed to all cars, and the organiser publishes no list of closed streets. Its free shuttle runs from the MST kiosk at Macy's lower lot, Del Monte Center, every 15 minutes from 3:15pm, and <strong>the last bus back leaves at 12:28am</strong>; there are no later buses. A First Night button rides any operating MST line free from 3pm.`, sources: [{ href: FNM_PARK, label: "First Night: buses and parking" }] },
+    { text: `MST runs a Saturday schedule on 31 December on a reduced set of lines (including the JAZZ A and B, 1, 2, 5, 7, 8, 20 and 41), with no late-night service announced. On 1 January it runs a holiday schedule on fewer lines, free systemwide. Neither the City of Monterey nor its police had posted New Year's road closures or a safe-ride programme when we checked; after the last bus, the choice is a taxi or a rideshare.`, sources: [{ href: MST_HOLIDAY, label: "MST holiday service" }, { href: MST_FREE, label: "MST: free rides on New Year's Day" }] },
+    { text: `Of the 21+ parties, Le Rouge has free parking on site; the Portola's room-and-party package closed on 29 December.`, sources: [{ href: "https://www.portolahotel.com/offers/nye-package", label: "Portola NYE package" }, { href: "https://lerougenye.com", label: "Le Rouge" }] },
   ],
   faq: [
     { q: "What is there to do in Monterey on New Year's Eve?", a: "First Night Monterey runs from 3pm to midnight across downtown, with 50+ performances on one button and an indoor countdown from 11:15pm. The Portola Hotel's Countdown Club is a 21+ speakeasy party from 7pm to 12:30am. PacRep's Sonny & Cher tribute bash is at the Golden Bough in Carmel, and Le Rouge is a 21+ party from 9pm in Sand City. The ice rink is open 12pm to 8pm.", sources: [{ href: FNM_FACTS, label: "First Night fast facts" }] },
-    { q: "Are there fireworks in Monterey on New Year's Eve?", a: "No. We found no permitted New Year's Eve fireworks show anywhere on the Monterey Peninsula for 2026, and First Night's pages mention none: its finale is an indoor countdown from 11:15pm. Monterey police have said fireworks of every kind are illegal in the city.", sources: [{ href: FNM_FACTS, label: "First Night fast facts" }, { href: "https://kioncentralcoast.com/?p=58604", label: "KION: Monterey police on fireworks" }] },
-    { q: "Are there free New Year's Eve events in Monterey?", a: "No free countdown is confirmed for 2026. First Night is free for children 5 and under (adults $30–35, ages 6–15 $15–20), and Christmas on the Wharf's decorations are free to walk every day to 3 January." },
-    { q: "What's kid-friendly on New Year's Eve in Monterey?", a: "First Night Monterey: it is alcohol-free, runs from 3pm, and children 5 and under get in free. The rink in Custom House Plaza is open 12pm to 8pm. The MY Museum's Noon Year's Eve has not been announced for 2026; we will add it if it is." },
-    { q: "What's open on New Year's Day in Monterey?", a: "The rink (12pm to 8pm) and the wharf's decorations. The aquarium says it is open every day except Christmas but had not posted New Year's Day hours by 25 November. No First Day Hike in Monterey County was listed yet." },
+    { q: "Are there fireworks in Monterey on New Year's Eve?", a: "No. We found no permitted New Year's Eve fireworks show anywhere on the Monterey Peninsula for 2026, and First Night has none: its finale is an indoor countdown from 11:15pm, and its FireShow (a fire performance, not fireworks) is cancelled this year. Monterey police have said fireworks of every kind are illegal in the city.", sources: [{ href: FNM_FACTS, label: "First Night fast facts" }, { href: "https://kioncentralcoast.com/?p=58604", label: "KION: Monterey police on fireworks" }] },
+    { q: "Are there free New Year's Eve events in Monterey?", a: "No free countdown is confirmed for 2026. First Night is free for children 5 and under (adults $35, ages 6–15 $20 at the event), Christmas on the Wharf's decorations are free to walk, and MST buses are free all day on New Year's Day." },
+    { q: "What's kid-friendly on New Year's Eve in Monterey?", a: "First Night Monterey: it is alcohol-free, runs from 3pm, and children 5 and under get in free. The rink in Custom House Plaza is open 12pm to 8pm. The MY Museum's Noon Year's Eve was not announced for 2026." },
+    { q: "What's open on New Year's Day in Monterey?", a: "The rink (12pm to 8pm), the wharf's decorations and the aquarium, which is open but publishes no opening and closing hours for the day. MST buses are free all day on a holiday schedule. We found no First Day Hike in Monterey County." },
+  ],
+  checked: "2026-12-31",
+  answers: [
+    { q: "Fireworks?", a: "No. There is no permitted fireworks show on the Peninsula, First Night's countdown is indoors, and Monterey police say fireworks of every kind are illegal in the city." },
+    { q: "What's free?", a: "No free countdown. First Night is free for children 5 and under, Christmas on the Wharf is free to walk, and on New Year's Day every MST bus is free." },
+    { q: "Good for kids?", a: "<a href=\"#first-night-monterey\" class=\"text-brass hover:underline\">First Night Monterey</a>: alcohol-free, from 3pm, $20 for ages 6–15 and free under 6. The rink in Custom House Plaza is open 12pm to 8pm. Everything else listed is 21+ or has no published age limit." },
+    { q: "Getting home?", a: "First Night's free shuttle to Del Monte Center leaves every 15 minutes, <strong>last bus 12:28am</strong>. MST runs a Saturday schedule on fewer lines with no late service, so after that it's a taxi or rideshare. No city road closures are published beyond First Night's car-free festival area." , sources: [{ href: FNM_PARK, label: "First Night park and ride" }, { href: MST_HOLIDAY, label: "MST holiday service" }] },
   ],
   skipped:
     "Not listed because nothing on the organiser's own site confirms 2026 yet: Monterey Plaza Hotel, InterContinental The Clement, Hyatt Regency, Carmel Valley Ranch, Bernardus Lodge, Quail Lodge, Pacific's Edge, Aubergine, the Shearwater Tavern's Decades Party, MY Museum's Noon Year's Eve and the Salinas library's.",
   related: [
     { href: "/new-years-eve/", label: "New Year's Eve 2026 around Monterey Bay" },
     { href: "/new-years-eve/santa-cruz/", label: "New Year's Eve in Santa Cruz: shows, parties and dinners" },
-    { href: "/event/first-night-monterey/", label: "First Night Monterey: buttons and venues" },
+    { href: "/event/first-night-monterey/", label: "First Night Monterey: buttons, rain changes, last bus" },
     { href: "/holiday-lights/", label: "Holiday lights map: displays open to 3 January" },
     { href: "/events/december/", label: "Everything on the Central Coast in December" },
     { href: "/events/pacific-grove/", label: "Events in Pacific Grove" },
