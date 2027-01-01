@@ -12,6 +12,8 @@ import { allEventDetails } from './src/data/eventIndex';
 // row: only pages whose content we know changed, dated by hand in the commit
 // that changed them. Everything absent from here ships with no lastmod.
 const GUIDE_LASTMOD = {
+  // v8.J 2027-01-01: 2027 day-by-day table and Concours ticket prices.
+  '/monterey-car-week/': '2027-01-01',
   // v8.G 2027-01-01: Pro-Am parking link added.
   '/traffic/': '2027-01-01',
   // v8.D: 2027 hubs (Aug–Dec added, all reworded) and the 'See <month> 2027' link on the 2026 month pages.
