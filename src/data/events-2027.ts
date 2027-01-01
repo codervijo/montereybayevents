@@ -922,6 +922,13 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     dateText: "April 15-18, 2027",
     start: "2027-04-15",
     end: "2027-04-18",
+    times: [
+      { "day": "Thursday 15 – Saturday 17 April 2027", "hours": "Festival and expo 9am–5pm" },
+      { "day": "Sunday 18 April 2027", "hours": "Festival and expo 9am–2pm" }
+    ],
+    timesConfidence: "official",
+    startTime: "09:00",
+    endTime: "14:00",
     category: "Cycling / Sports",
     officialWebsite: "https://www.seaotterclassic.com/",
     referenceUrls: [
@@ -933,7 +940,7 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     seoTitle: "Sea Otter Classic 2027: Dates, Passes, Parking & Shuttles",
     headline: "Life Time Sea Otter Classic at Laguna Seca, April 2027",
     metaDescription: "Sea Otter Classic 2027 runs April 15–18 at Laguna Seca. 2027 festival pass prices, free entry for kids 12 and under, parking, shuttles and dog rules.",
-    intro: "The Life Time Sea Otter Classic runs from Thursday 15 to Sunday 18 April 2027, based at WeatherTech Raceway Laguna Seca near Monterey. It is a cycling festival with 14 races, long Gran Fondo rides, a trail run and a bike expo of more than 1,000 brands. Spectators need a festival pass: 2027 adult day passes start at $20 for Sunday bought online, and children 12 and under get in free. The full 2027 schedule has not been published yet.",
+    intro: "The Life Time Sea Otter Classic runs from Thursday 15 to Sunday 18 April 2027, based at WeatherTech Raceway Laguna Seca near Monterey. It is a cycling festival with 14 races, long Gran Fondo rides, a trail run and a bike expo of more than 1,000 brands. Spectators need a festival pass: 2027 adult day passes start at $20 for Sunday bought online, and children 12 and under get in free. The 2027 schedule is out, camping starts at $120 a night with a three-night minimum, and the family zone, kids' races and egg hunt are free.",
     sections: [
       {
         "heading": "Races, rides and the bike expo",
@@ -945,15 +952,37 @@ export const regionalEvents2027: RegionalEvent2027[] = [
       {
         "heading": "2027 festival passes and hours",
         "body": [
-          "Adult passes for 2027 cost $35 for a single Thursday, Friday or Saturday and $20 for Sunday if bought online before 15 April; on site from 16 April they rise to $45 and $25. A four-day adult pass is $125 and is sold online in advance only. Teens aged 13–17 pay $25 for a Thursday–Saturday day, $10 for Sunday, or $80 for four days online. Children 12 and under are free.",
-          "The organiser's festival page gives hours of 9am to 5pm Thursday to Saturday and 9am to 2pm on Sunday. Racers and riders receive a four-day festival pass with their entry, collected on site."
+          "Adult passes for 2027 cost $35 for a single Thursday, Friday or Saturday and $20 for Sunday if bought online before 15 April; on site they are $45 and $25. A four-day adult pass is $125, online in advance only. Teens aged 13–17 pay $25 for a Thursday–Saturday day or $10 for Sunday online ($30 and $15 on site), or $80 for four days online. Children 12 and under are free. The Sea Otter Club hospitality pass is $290 a day or $800 for four days.",
+          "Passes are not mailed: collect them at Will Call or any festival entrance. Will Call 1 on South Boundary Road opens 6am (to 2:30pm Thursday to Saturday, 2pm Sunday); Will Call 2 on A Road opens 8am (to 5pm, 2pm Sunday). On-site sales start at 8am at the expo entrance gates.",
+          "The festival and expo are open 9am to 5pm Thursday to Saturday and 9am to 2pm on Sunday, and the day-by-day 2027 schedule is now on the organiser's site. Racers and riders get a four-day festival pass with their entry. Race and ride prices go up on 2 March 2027, and there is no same-day registration."
         ]
       },
       {
         "heading": "Parking, shuttles and dogs at Laguna Seca",
         "body": [
-          "General parking is free and is all on Wolf Hill; overnight camping is not allowed there. Reserved parking costs $80 per day, must be bought in advance and is not sold on site. Ride-share drop-off and pick-up is also at Wolf Hill. A free shuttle links Wolf Hill, the Lakebed festival entrance and the Tire Bridge entrance from 8am to 6pm, Thursday to Sunday, about every half hour.",
-          "Cycling in? A free bike valet sits in the Paddock Parking area next to the expo entrance. Dogs are not allowed in the festival, expo or Sea Otter Village areas, though service animals are. Leashed dogs may stay at the owner's campsite."
+          "General parking is free and is all on Wolf Hill; overnight camping is not allowed there. The organiser warns of special traffic patterns, says event signs override your GPS, and suggests allowing 45 minutes or more from the highway. Reserved parking costs $80 per day, must be bought in advance and is not sold on site. Ride-share drop-off and pick-up is also at Wolf Hill. A free shuttle links Wolf Hill (lot Red 9), the Lakebed festival entrance and the Tire Bridge entrance from 8am to 6pm, Thursday to Sunday, about every half hour. ADA parking with a placard is at Wolf Hill, the Paddock lot and Turn 2 by the Lakebed entrance.",
+          "Cycling in? A free bike valet sits in the Paddock Parking area next to the expo entrance, 6:30am to 6pm Thursday to Saturday; the organiser's pages give two different Sunday closing times (3pm and 5pm). The organiser says MST runs only limited weekday service to Laguna Seca. Dogs are not allowed in the festival, expo or Sea Otter Village areas, though service animals are. Leashed dogs may stay at the owner's campsite."
+        ]
+      },
+      {
+        "heading": "Camping at Laguna Seca during Sea Otter",
+        "body": [
+          "The organiser books its own campgrounds for the festival, with a three-night minimum and up to two sites per booking. The booking page lists areas E to L, N (new for 2027), O and R; area P is sold on site only, weather permitting. The price sheet also lists areas A to D, which the booking page does not show.",
+          "Early-bird prices per night: $120 for G (RVs and trailers), H and I (mostly tents and small trailers) and the family quiet areas L and O; $130 for E, F, J and K; $160 for R (RVs and trailers only); $165 for A and D; and $175–190 for B and C, the only areas with electric hookups. N has no published price.",
+          "Camping opens at noon on Wednesday 14 April; check-out is 1pm on Sunday 18 April. Up to 8 people and 2 vehicles per site. Quiet hours are 10pm to 7am (9pm in family area L), generators included. Campground water is not drinkable, so bring your own; a free dump station is at the top of A Road. Up to two leashed dogs per site, campgrounds only. Cancel by 14 March for a $100 fee; after that, no refunds."
+        ]
+      },
+      {
+        "heading": "Kids at Sea Otter: all free",
+        "body": [
+          "Children 12 and under get in free, and everything for them is free without registration (a parent signs a waiver and the child wears a wristband and a helmet). The Family Zone, in the Ride Zone, has an enclosed skills course and a learn-to-ride area, open festival hours.",
+          "Kids' races run daily at 1pm in the Family Zone by age group. Track races for ages 6 to 10 start at 11:30am Friday to Sunday, a quarter mile from Turn 4. A balance-bike rally for ages 2 to 5 is at 12:30pm on Sunday, and the egg hunt for ages 8 and under is at 10am every day. Strollers are allowed on the 6k trail run."
+        ]
+      },
+      {
+        "heading": "Food, drones and e-bikes",
+        "body": [
+          "There are four food courts, including a beer garden (21 and over). Recreational drones are banned at Laguna Seca Recreation Area during the event. E-bikes must meet California's 750-watt limit; Class 3 e-bikes and electric motorcycles are banned, and e-bikes must be walked with the motor off in the expo. The organiser does not publish rules on outside food, re-entry or rain."
         ]
       }
     ],
@@ -971,14 +1000,24 @@ export const regionalEvents2027: RegionalEvent2027[] = [
         "a": "General parking on Wolf Hill is free, with a free shuttle to the festival entrances. Reserved parking is $80 per day and must be bought in advance."
       },
       {
+        "q": "How much is camping at the Sea Otter Classic?",
+        "a": "Early-bird prices run from $120 to $190 a night depending on the area, with a three-night minimum. Only areas B and C have electric hookups. Book through the organiser's camping site; cancel by 14 March for a $100 fee."
+      },
+      {
+        "q": "Is the Sea Otter Classic good for kids?",
+        "a": "Yes. Kids 12 and under get in free, and the Family Zone, daily kids' races, track races for ages 6–10, the Sunday balance-bike rally and the daily egg hunt are all free with no registration."
+      },
+      {
         "q": "Can I bring my dog to the Sea Otter Classic?",
         "a": "No. Dogs are not allowed in the festival, expo or village areas; service animals are allowed. Leashed dogs may stay at your campsite."
       },
       {
         "q": "What are the Sea Otter Classic hours?",
-        "a": "The organiser's festival page lists 9am to 5pm Thursday to Saturday and 9am to 2pm on Sunday. The detailed 2027 race schedule is still marked as coming soon."
+        "a": "9am to 5pm Thursday to Saturday and 9am to 2pm on Sunday. The day-by-day 2027 schedule is on the organiser's site."
       }
     ],
+    guideLink: { href: "/laguna-seca/camping/", label: "Laguna Seca camping guide", blurb: "The raceway's campgrounds: areas, access and what Laguna Seca does not publish." },
+    moreLinks: [{ href: "/laguna-seca-map/", label: "Laguna Seca map: turns, gates, parking and campgrounds" }],
     admission: {
       "kind": "ticketed",
       "from": 20,
@@ -990,7 +1029,7 @@ export const regionalEvents2027: RegionalEvent2027[] = [
       "url": "https://www.seaotterclassic.com/"
     },
     recurrence: "Held each April at Laguna Seca; the 2026 edition ran 16–19 April 2026.",
-    updated: "2026-12-18",
+    updated: "2027-01-01",
     year: 2027,
   },
   {

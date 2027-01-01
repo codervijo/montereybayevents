@@ -215,3 +215,17 @@ describe('v8.F month guides', () => {
     }
   });
 });
+
+// pacificOffset used to be hard-coded to 2026's DST dates.
+import { pacificOffset } from '../data/events-2026.ts';
+describe('pacificOffset', () => {
+  it('follows the US DST rule in any year', () => {
+    expect(pacificOffset('2026-08-12')).toBe('-07:00');
+    expect(pacificOffset('2026-11-02')).toBe('-08:00');
+    expect(pacificOffset('2027-03-13')).toBe('-08:00');
+    expect(pacificOffset('2027-03-14')).toBe('-07:00');
+    expect(pacificOffset('2027-04-15')).toBe('-07:00');
+    expect(pacificOffset('2027-11-07')).toBe('-07:00');
+    expect(pacificOffset('2027-11-08')).toBe('-08:00');
+  });
+});

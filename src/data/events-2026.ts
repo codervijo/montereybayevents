@@ -5055,7 +5055,17 @@ export const regionalEvents: RegionalEvent[] = [
  * carries no offset, and nothing in this dataset has a published start time yet.
  */
 export function pacificOffset(iso: string): "-07:00" | "-08:00" {
-  return iso <= "2026-11-01" ? "-07:00" : "-08:00";
+  // US rule: PDT from the second Sunday of March to the first Sunday of
+  // November (date-level; events are never scheduled in the 1–2am gap).
+  // Was hard-coded to 2026, which gave 2027 spring/summer times -08:00.
+  const y = +iso.slice(0, 4);
+  const sunday = (month: number, nth: number) => {
+    const first = new Date(Date.UTC(y, month, 1)).getUTCDay();
+    const d = 1 + ((7 - first) % 7) + 7 * (nth - 1);
+    return `${y}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  };
+  const d = iso.slice(0, 10);
+  return d >= sunday(2, 2) && d <= sunday(10, 1) ? "-07:00" : "-08:00";
 }
 
 /** Where this event's page lives — its own, an existing Car Week page, or a hub. */
