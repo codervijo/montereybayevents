@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "date-update",
+  "id": "55173bc6da",
+  "slug": "concorso-italiano-2027-date",
+  "status": "NEEDS_REVIEW",
+  "target": {
+    "file": "src/data/events.ts",
+    "title": "Concorso Italiano"
+  },
+  "name": "Concorso Italiano",
+  "proposedStart": "2027-08-14",
+  "proposedEnd": null,
+  "quote": "Concorso Italiano — International Car Week 0 A Celebration of Automotive Excellence Saturday, August 14, 2027 Concorso Italiano stands as the premier showcase of Italian automotive design, performance, and culture. Set against th",
+  "flags": [],
+  "weekdayMismatch": [],
+  "categories": [],
+  "matchedTerms": [],
+  "familyTerms": [],
+  "description": null,
+  "sourceDescription": null,
+  "venue": null,
+  "city": null,
+  "start": {
+    "date": "2027-08-14",
+    "time": null
+  },
+  "end": null,
+  "whenNotes": [],
+  "admission": null,
+  "organizer": null,
+  "officialUrl": "https://www.internationalcarweek.com/concorso-italiano",
+  "sourceUrls": [
+    {
+      "sourceId": "date-watch",
+      "url": "https://www.internationalcarweek.com/concorso-italiano"
+    }
+  ],
+  "image": null,
+  "recurrence": {
+    "kind": "recurring",
+    "occurrences": null,
+    "basis": "watched: Car Week 2026 schedule with no 2027 date on the site"
+  },
+  "cancelledAtSource": false,
+  "provenance": {
+    "start": "page text (quote states day, month and year)"
+  },
+  "confidence": {
+    "score": null,
+    "basis": "date-update: the reviewer checks the quote against the organiser page"
+  },
+  "discoveredAt": "2027-01-01T07:08:29.709Z",
+  "lastSeenAt": "2027-01-01T07:11:46.782Z",
+  "lastVerifiedAt": null,
+  "duplicateOf": null,
+  "evidence": [
+    {
+      "kind": "organizer",
+      "url": "https://www.internationalcarweek.com/concorso-italiano",
+      "addedAt": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch"
+    }
+  ],
+  "reviewNotes": "",
+  "statusHistory": [
+    {
+      "status": "NEEDS_REVIEW",
+      "at": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch",
+      "note": "2027 date stated on the organiser page"
+    }
+  ]
+}

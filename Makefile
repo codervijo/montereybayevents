@@ -33,7 +33,10 @@ popups-discover:   ## Fetch pop-up sources into the review queue (data/popups/ca
 popups-queue:      ## List the pop-up review queue
 	pnpm popups:queue
 
-.PHONY: og og-check maps maps-check popups-probe popups-discover popups-queue
+date-watch:        ## Check organiser pages for newly posted 2027 dates into the review queue. Edits no site data (ARGS=--dry-run)
+	pnpm date-watch $(ARGS)
+
+.PHONY: og og-check maps maps-check popups-probe popups-discover popups-queue date-watch
 
 # Forward every target to the parent Makefile with proj set to this project.
 # `make buildsh` (parent) drops you into the dev container; `make run` etc.

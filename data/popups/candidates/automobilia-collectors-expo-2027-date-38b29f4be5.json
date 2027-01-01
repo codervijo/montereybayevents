@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "date-update",
+  "id": "38b29f4be5",
+  "slug": "automobilia-collectors-expo-2027-date",
+  "status": "NEEDS_REVIEW",
+  "target": {
+    "file": "src/data/events.ts",
+    "title": "Automobilia Collectors Expo"
+  },
+  "name": "Automobilia Collectors Expo",
+  "proposedStart": "2027-08-09",
+  "proposedEnd": "2027-08-11",
+  "quote": "Automobilia Collectors Expo | August 9-11, 2027 | Monterey Car Week The Kickoff to Monterey Car Week The Finest Automobilia. All in One Place. A curated automotive exp",
+  "flags": [],
+  "weekdayMismatch": [],
+  "categories": [],
+  "matchedTerms": [],
+  "familyTerms": [],
+  "description": null,
+  "sourceDescription": null,
+  "venue": null,
+  "city": null,
+  "start": {
+    "date": "2027-08-09",
+    "time": null
+  },
+  "end": {
+    "date": "2027-08-11",
+    "time": null
+  },
+  "whenNotes": [],
+  "admission": null,
+  "organizer": null,
+  "officialUrl": "https://automobiliacollectorsexpo.com/",
+  "sourceUrls": [
+    {
+      "sourceId": "date-watch",
+      "url": "https://automobiliacollectorsexpo.com/"
+    }
+  ],
+  "image": null,
+  "recurrence": {
+    "kind": "recurring",
+    "occurrences": null,
+    "basis": "watched: Car Week 2026 schedule with no 2027 date on the site"
+  },
+  "cancelledAtSource": false,
+  "provenance": {
+    "start": "page text (quote states day, month and year)",
+    "end": "page text (quote states day, month and year)"
+  },
+  "confidence": {
+    "score": null,
+    "basis": "date-update: the reviewer checks the quote against the organiser page"
+  },
+  "discoveredAt": "2027-01-01T07:08:29.709Z",
+  "lastSeenAt": "2027-01-01T07:11:46.782Z",
+  "lastVerifiedAt": null,
+  "duplicateOf": null,
+  "evidence": [
+    {
+      "kind": "organizer",
+      "url": "https://automobiliacollectorsexpo.com/",
+      "addedAt": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch"
+    }
+  ],
+  "reviewNotes": "",
+  "statusHistory": [
+    {
+      "status": "NEEDS_REVIEW",
+      "at": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch",
+      "note": "2027 date stated on the organiser page"
+    }
+  ]
+}

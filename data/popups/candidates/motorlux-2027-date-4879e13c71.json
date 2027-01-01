@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "date-update",
+  "id": "4879e13c71",
+  "slug": "motorlux-2027-date",
+  "status": "NEEDS_REVIEW",
+  "target": {
+    "file": "src/data/events.ts",
+    "title": "Motorlux"
+  },
+  "name": "Motorlux",
+  "proposedStart": "2027-08-11",
+  "proposedEnd": null,
+  "quote": "Home - MOTORLUX Unbelievable starts here Kick off Monterey Car Week in Style Join us next year: 11 August 2027 LIGHT UP THE NIGHT ON THE TARMAC Kick off Monterey Car Week at Motorlux, an immersive automotive escape where curated d",
+  "flags": [],
+  "weekdayMismatch": [],
+  "categories": [],
+  "matchedTerms": [],
+  "familyTerms": [],
+  "description": null,
+  "sourceDescription": null,
+  "venue": null,
+  "city": null,
+  "start": {
+    "date": "2027-08-11",
+    "time": null
+  },
+  "end": null,
+  "whenNotes": [],
+  "admission": null,
+  "organizer": null,
+  "officialUrl": "https://motorlux.com/",
+  "sourceUrls": [
+    {
+      "sourceId": "date-watch",
+      "url": "https://motorlux.com/"
+    }
+  ],
+  "image": null,
+  "recurrence": {
+    "kind": "recurring",
+    "occurrences": null,
+    "basis": "watched: Car Week 2026 schedule with no 2027 date on the site"
+  },
+  "cancelledAtSource": false,
+  "provenance": {
+    "start": "page text (quote states day, month and year)"
+  },
+  "confidence": {
+    "score": null,
+    "basis": "date-update: the reviewer checks the quote against the organiser page"
+  },
+  "discoveredAt": "2027-01-01T07:08:29.709Z",
+  "lastSeenAt": "2027-01-01T07:11:46.782Z",
+  "lastVerifiedAt": null,
+  "duplicateOf": null,
+  "evidence": [
+    {
+      "kind": "organizer",
+      "url": "https://motorlux.com/",
+      "addedAt": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch"
+    }
+  ],
+  "reviewNotes": "",
+  "statusHistory": [
+    {
+      "status": "NEEDS_REVIEW",
+      "at": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch",
+      "note": "2027 date stated on the organiser page"
+    }
+  ]
+}

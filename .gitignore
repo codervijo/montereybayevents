@@ -36,3 +36,4 @@ build/
 
 # lamill consumer-data exchange (transient, refreshed per crawl)
 .lamill/
+data/date-watch/cron.log

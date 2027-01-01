@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "date-update",
+  "id": "b0c47eaf8c",
+  "slug": "rolex-monterey-motorsports-reunion-2027-date",
+  "status": "NEEDS_REVIEW",
+  "target": {
+    "file": "src/data/events.ts",
+    "title": "Rolex Monterey Motorsports Reunion"
+  },
+  "name": "Rolex Monterey Motorsports Reunion",
+  "proposedStart": "2027-08-11",
+  "proposedEnd": "2027-08-14",
+  "quote": "eca Skip to content Login Facebook X (Twitter) Instagram YouTube Search Search Clear Rolex Monterey Motorsports Reunion August 11–14, 2027 Buy Tickets → Hospitality & VIP → Event Camping Turn 9/10/11 ↗ Chaparral, CanAm, Grand Prix ↗ Run Groups → Vehicle Appl",
+  "flags": [],
+  "weekdayMismatch": [],
+  "categories": [],
+  "matchedTerms": [],
+  "familyTerms": [],
+  "description": null,
+  "sourceDescription": null,
+  "venue": null,
+  "city": null,
+  "start": {
+    "date": "2027-08-11",
+    "time": null
+  },
+  "end": {
+    "date": "2027-08-14",
+    "time": null
+  },
+  "whenNotes": [],
+  "admission": null,
+  "organizer": null,
+  "officialUrl": "https://weathertechraceway.com/pages/rolex-monterey-motorsports-reunion",
+  "sourceUrls": [
+    {
+      "sourceId": "date-watch",
+      "url": "https://weathertechraceway.com/pages/rolex-monterey-motorsports-reunion"
+    }
+  ],
+  "image": null,
+  "recurrence": {
+    "kind": "recurring",
+    "occurrences": null,
+    "basis": "watched: Car Week 2026 schedule with no 2027 date on the site"
+  },
+  "cancelledAtSource": false,
+  "provenance": {
+    "start": "page text (quote states day, month and year)",
+    "end": "page text (quote states day, month and year)"
+  },
+  "confidence": {
+    "score": null,
+    "basis": "date-update: the reviewer checks the quote against the organiser page"
+  },
+  "discoveredAt": "2027-01-01T07:08:29.709Z",
+  "lastSeenAt": "2027-01-01T07:11:46.782Z",
+  "lastVerifiedAt": null,
+  "duplicateOf": null,
+  "evidence": [
+    {
+      "kind": "organizer",
+      "url": "https://weathertechraceway.com/pages/rolex-monterey-motorsports-reunion",
+      "addedAt": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch"
+    }
+  ],
+  "reviewNotes": "",
+  "statusHistory": [
+    {
+      "status": "NEEDS_REVIEW",
+      "at": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch",
+      "note": "2027 date stated on the organiser page"
+    }
+  ]
+}

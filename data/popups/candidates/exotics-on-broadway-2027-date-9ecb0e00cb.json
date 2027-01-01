@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "date-update",
+  "id": "9ecb0e00cb",
+  "slug": "exotics-on-broadway-2027-date",
+  "status": "NEEDS_REVIEW",
+  "target": {
+    "file": "src/data/events.ts",
+    "title": "Exotics on Broadway"
+  },
+  "name": "Exotics on Broadway",
+  "proposedStart": "2027-08-14",
+  "proposedEnd": null,
+  "quote": "Event During Monterey Car Week. 0 + Automobiles 0 + Attendees 0 + brands 0 + Years exotics on broadway The main event. August 14th, 2027 11AM - 4PM iconic marques. From Koenigsegg, Czinger, Pagani and more—see the most prestigious automotive brands gathere",
+  "flags": [],
+  "weekdayMismatch": [],
+  "categories": [],
+  "matchedTerms": [],
+  "familyTerms": [],
+  "description": null,
+  "sourceDescription": null,
+  "venue": null,
+  "city": null,
+  "start": {
+    "date": "2027-08-14",
+    "time": null
+  },
+  "end": null,
+  "whenNotes": [],
+  "admission": null,
+  "organizer": null,
+  "officialUrl": "https://exoticsonbroadway.com/",
+  "sourceUrls": [
+    {
+      "sourceId": "date-watch",
+      "url": "https://exoticsonbroadway.com/"
+    }
+  ],
+  "image": null,
+  "recurrence": {
+    "kind": "recurring",
+    "occurrences": null,
+    "basis": "watched: Car Week 2026 schedule with no 2027 date on the site"
+  },
+  "cancelledAtSource": false,
+  "provenance": {
+    "start": "page text (quote states day, month and year)"
+  },
+  "confidence": {
+    "score": null,
+    "basis": "date-update: the reviewer checks the quote against the organiser page"
+  },
+  "discoveredAt": "2027-01-01T07:08:29.709Z",
+  "lastSeenAt": "2027-01-01T07:11:46.782Z",
+  "lastVerifiedAt": null,
+  "duplicateOf": null,
+  "evidence": [
+    {
+      "kind": "organizer",
+      "url": "https://exoticsonbroadway.com/",
+      "addedAt": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch"
+    }
+  ],
+  "reviewNotes": "",
+  "statusHistory": [
+    {
+      "status": "NEEDS_REVIEW",
+      "at": "2027-01-01T07:08:29.709Z",
+      "by": "date-watch",
+      "note": "2027 date stated on the organiser page"
+    }
+  ]
+}

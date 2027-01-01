@@ -1,0 +1,1466 @@
+{
+  "startedAt": "2027-01-01T07:11:46.782Z",
+  "today": "2026-12-31",
+  "dryRun": false,
+  "groups": {
+    "a": 14,
+    "b": 15,
+    "c": 50
+  },
+  "targets": [
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "monterey-car-week",
+      "name": "Monterey Car Week (umbrella event)",
+      "url": null,
+      "outcome": "no_url",
+      "http": null,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "the-great-sandcastle-contest",
+      "name": "The Great Sandcastle Contest (63rd Annual)",
+      "url": "https://ci.carmel.ca.us/events",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "rams Forest, Parks & Beach Streets & Sidewalks Events Overview October 22, 2021 2027 Events Thank you for supporting the City of Carmel’s events this year. Keep che"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "poodle-day",
+      "name": "Poodle Day",
+      "url": "https://poodleday.com/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "christmas-in-the-adobes",
+      "name": "Christmas in the Adobes",
+      "url": "https://www.mshpa.org/christmasintheadobes",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "first-night-monterey",
+      "name": "First Night Monterey",
+      "url": "https://www.firstnightmonterey.org/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "ain may be in the forecast, but the celebration continues! First Night Monterey 2027 is happening, with plenty of exciting ways to enjoy the evening while staying w",
+        "From folk and jazz to blues, rock, funk, and world music, First Night Monterey 2027 brings together an exciting lineup of talented performers ready to entertain th",
+        "our Admission Button See Who's Performing THE GRAND FINALE: Dance Your Way Into 2027! Celebrate the countdown with The Lost & Found Band! Get ready for an unforgett"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "cabrillo-festival-free-family-orchestral-concert",
+      "name": "Cabrillo Festival Free Family Orchestral Concert",
+      "url": "https://cabrillomusic.org/2026-season/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "aloha-outrigger-races",
+      "name": "Aloha Outrigger Races (34th Annual)",
+      "url": "https://www.santacruzca.gov/City-News-Press-Releases/New-page-16",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "open-studios-satellite-preview-exhibit",
+      "name": "Open Studios Satellite Preview Exhibit (Santa Cruz Art League)",
+      "url": "https://scal.org/open-studios-satellite-2026",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "downtown-santa-cruz-halloween-mask-making-festival",
+      "name": "Downtown Santa Cruz Halloween Mask Making Festival",
+      "url": "https://www.santacruzca.gov/Government/City-Departments/Parks-Recreation/Community-Spaces/London-Nelson-Community-Center/Events/2026-Mask-Making-Festival",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "vampire-ball-at-chaminade-resort-spa",
+      "name": "Vampire Ball at Chaminade Resort & Spa",
+      "url": "https://www.chaminade.com/things-to-do-santa-cruz/vampire-ball",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "watsonville-dia-de-muertos-festival",
+      "name": "Watsonville Dia de Muertos Festival",
+      "url": "https://www.watsonville.gov/Calendar.aspx?EID=5440",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "downtown-boulder-creek-market-ugly-sweater-contest",
+      "name": "Downtown Boulder Creek Market & Ugly Sweater Contest",
+      "url": "https://www.bcba.net/events-1/first-friday-boulder-creek-ugly-sweater-2026-12-04-17-00",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "santa-cruz-harbor-lighted-boat-parade",
+      "name": "Santa Cruz Harbor Lighted Boat Parade",
+      "url": "https://www.santacruzharbor.org/lighted-boat-parade",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "a",
+      "file": "src/data/events-2026.ts",
+      "slug": "downtown-santa-cruz-holiday-parade",
+      "name": "Downtown Santa Cruz Holiday Parade",
+      "url": "https://downtownsantacruz.com/do/holiday-parade-2",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "big-sur-foragers-festival",
+      "name": "Big Sur Foragers Festival",
+      "url": "https://www.bigsurforagersfestival.org/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "roaring-camp-eggstraordinary-easter-egg-hunt",
+      "name": "Roaring Camp Eggstraordinary Easter Egg Hunt",
+      "url": "https://roaringcamp.com/event",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "Light-up hula hoopers and a live DJ will keep spirits bright and help bring in 2027 right. Beach Train 1 hr Activities Light-Up Hula Hoopers Live DJ Private Cars A",
+        "e Music Hallcrest Vineyards Craft Table Buy Tickets Sequoias At Night Returning 2027 Experience the magic once again as this beloved art and light installation retu",
+        "unce Houses Mini Tractors Buy Tickets Santa Cruz Starlight Evening Dinner Party 2027 Dates TBD Ride, dine, and dance! Board the Beach Train at the Santa Cruz Beach"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "salinas-asian-cultural-fair",
+      "name": "Salinas Asian Cultural Fair",
+      "url": "https://salinasace.org/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "good-old-days-street-festival",
+      "name": "Good Old Days Street Festival",
+      "url": "https://business.pacificgrove.org/events/Details/67th-annual-good-old-days-street-festival-1452305",
+      "outcome": "blocked",
+      "http": 403,
+      "error": "blocked (HTTP 403)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "the-quail-motofest",
+      "name": "The Quail MotoFest (formerly Quail Motorcycle Gathering)",
+      "url": "https://www.peninsula.com/en/signature-events/events/motorcycle",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "was originally scheduled for May of 2026 at the Quail Golf Club, will return in 2027 with more experiences, motorcycles and action. “This decision allows us the opp",
+        "ts for Peninsula Signature Events. “We look forward to welcoming guests back in 2027 for a refreshed and elevated experience that builds on the tradition our commun",
+        "welcome motorcycle enthusiasts from all classes back at The Quail Golf Club in 2027 for a reimagined event. The Peninsula Signature Events team will share updates"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "capitola-rod-custom-classic-car-show",
+      "name": "Capitola Rod & Custom Classic Car Show",
+      "url": "https://www.capitolafoundation.com/group-events",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "aptos-4th-of-july-parade",
+      "name": "Aptos 4th of July Parade (\"World's Shortest Parade\")",
+      "url": "https://www.aptoschamber.com/events-2",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "city-of-monterey-4th-of-july-parade-celebration",
+      "name": "City of Monterey 4th of July Parade & Celebration",
+      "url": "https://monterey.gov/community/community_engagement/fourth_of_july.php",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "hop-n-barley-beer-festival",
+      "name": "Hop N' Barley Beer Festival",
+      "url": "https://hopnbarley.org/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "moss-landing-antique-street-fair",
+      "name": "Moss Landing Antique Street Fair",
+      "url": "https://mosslandingchamber.com/2026-annual-street-fair/",
+      "outcome": "blocked",
+      "http": 403,
+      "error": "blocked (HTTP 403)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "pacific-grove-4th-of-july-celebration",
+      "name": "Pacific Grove 4th of July Celebration",
+      "url": "https://www.cityofpacificgrove.org/living/recreation/special-events",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "eation Manager (831)-648-3130. City Council Policy 900-1 Special Events FY 2026-2027 Special Events Calendar FY 2026-2027 Special Events Application For events to b",
+        "ouncil Policy 900-1 Special Events FY 2026-2027 Special Events Calendar FY 2026-2027 Special Events Application For events to be held from July 1, 2026-June 30, 202",
+        "027 Special Events Application For events to be held from July 1, 2026-June 30, 2027. To submit your event request, please complete and return the application to th"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "salinas-obon-festival",
+      "name": "Salinas Obon Festival",
+      "url": "https://www.btsalinas.org/events",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "spirit-of-watsonville-4th-of-july-parade",
+      "name": "Spirit of Watsonville 4th of July Parade",
+      "url": "https://watsonville.gov/364/Spirit-of-Watsonville-4th-of-July-Parade",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "watsonville-obon-festival",
+      "name": "Watsonville Obon Festival",
+      "url": "https://www.wbtemple.org/event-details-registration/2026-obon-festival",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "b",
+      "file": "src/data/events-2027.ts",
+      "slug": "wharf-to-wharf-race",
+      "name": "Wharf to Wharf Race",
+      "url": "https://wharftowharf.com/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Monterey Car Week Kick-Off",
+      "name": "Monterey Car Week Kick-Off",
+      "url": "https://www.seemonterey.com/event/monterey-car-week-kickoff/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [
+        {
+          "start": "2027-01-08",
+          "end": "2027-02-25",
+          "phrase": "January 8 - February 25, 2027",
+          "quote": "Museum of Natural History LEARN MORE 1/8/2027 Four New Exhibits to Open at the Pacific Grove Art Center on display from January 8 - February 25, 2027 Pacific Grove Art Center LEARN MORE 1/9/2027 Carmel-by-the-Sea 5K presented by Girls on the Run Central Coast Carmel Mi",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-04-25",
+          "end": null,
+          "phrase": "4/25/2027",
+          "quote": "as well as family activities for all ages. New in 2026, the weekend will... Explore More Big Sur International Marathon 4/25/2027 Widely considered one of the world's most scenic races, the Big Sur International Marathon takes runners on an unforget",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-05-22",
+          "end": null,
+          "phrase": "5/22/2027",
+          "quote": "artists paint outdoors throughout the community, browse gallery-quality... Explore More Castroville Artichoke Festival 5/22/2027 Celebrate Castroville's signature crop at the annual Castroville Artichoke Festival, now returning to Castroville after",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-01-01",
+          "end": null,
+          "phrase": "1/1/2027",
+          "quote": "Week Displays (Internal) Voluntourism Sort By Newest Alphabetical Random Clear All Filters Search 1 - 12 of 89 Results 1/1/2027 Pick It Up - Pay It Forward Tarpy's Roadhouse LEARN MORE 1/1/2027 Coastal Roots Hospitality Announces 2026 Pick It Up -",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-01-02",
+          "end": null,
+          "phrase": "1/2/2027",
+          "quote": "ch Big Sur River Inn Restaurant LEARN MORE 1/1/2027 First Light New Year's Day Sunrise Run Lovers Point Park LEARN MORE 1/2/2027 The Beat Goes On featuring PacRep's Sonny and Cher Founders Theatre, Golden Bough Playhouse LEARN MORE 1/2/2027 Wharf W",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-02-28",
+          "end": null,
+          "phrase": "February 28, 2027",
+          "quote": "on us Just One More NIGHT Stay two nights at a participating Monterey County hotel and the third night is free. Book by February 28, 2027 for stays November 1, 2026 through March 31, 2027. That's one more sunset, one more trail, one more long dinner on the",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-03-31",
+          "end": null,
+          "phrase": "March 31, 2027",
+          "quote": "ipating Monterey County hotel and the third night is free. Book by February 28, 2027 for stays November 1, 2026 through March 31, 2027. That's one more sunset, one more trail, one more long dinner on the coast. Claim Your Free Night &times; Visitor Profi",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        }
+      ],
+      "mentions": [
+        "ounty? Subscribe to our newsletter . Annual Events AT&T Pebble Beach Pro-Am 2/1/2027 - 2/7/2027 Held every winter on the stunning Monterey Peninsula, the AT&T Pebbl",
+        "cribe to our newsletter . Annual Events AT&T Pebble Beach Pro-Am 2/1/2027 - 2/7/2027 Held every winter on the stunning Monterey Peninsula, the AT&T Pebble Beach Pro",
+        "cess and a lively atmosphere.... Explore More Jazz Bash By The Bay Monterey 3/5/2027 - 3/7/2027 The Jazz Bash By the Bay Monterey takes place in eight venues and ac"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Racing to Del Monte & Pebble Beach",
+      "name": "Racing to Del Monte & Pebble Beach",
+      "url": "https://www.montereyhistory.org/event/racing-to-del-monte-pebble-beach/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Monterey Pre-Reunion and Corkscrew Hillclimb",
+      "name": "Monterey Pre-Reunion and Corkscrew Hillclimb",
+      "url": "https://weathertechraceway.com/pages/monterey-pre-reunion-and-corkscrew-hillclimb",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-07",
+          "end": "2027-08-08",
+          "quote": "ceway Laguna Seca Skip to content Login Facebook X (Twitter) Instagram YouTube Search Search Clear Monterey Pre-Reunion August 7-8, 2027 August 7 – 8, 2027 Buy Tickets → Event Camping → Vehicle Application ↗ Full Season Schedule → Facility Map → Event Over",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "ddb78da928",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "ddb78da928"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Quail Rally",
+      "name": "The Quail Rally",
+      "url": "https://www.peninsula.com/en/signature-events/events/rally",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-09",
+          "end": "2027-08-11",
+          "quote": "The Quail Rally | The Peninsula Signature Events THE QUAIL RALLY 9-11 August 2027 Discover an unforgettable journey through some of the most breathtaking roads and exclusive experiences the Monterey Pe",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "c9a4e2229f",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "c9a4e2229f"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Central Coast Poker Rally",
+      "name": "Central Coast Poker Rally",
+      "url": "https://centralcoastpokerrally.com/about-us/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Automobilia Collectors Expo",
+      "name": "Automobilia Collectors Expo",
+      "url": "https://automobiliacollectorsexpo.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-09",
+          "end": "2027-08-11",
+          "quote": "Automobilia Collectors Expo | August 9-11, 2027 | Monterey Car Week The Kickoff to Monterey Car Week The Finest Automobilia. All in One Place. A curated automotive exp",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "38b29f4be5",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "38b29f4be5"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Monterey British Car Event",
+      "name": "Monterey British Car Event",
+      "url": "https://www.jags.org/event-details/monterey-british-2026",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Porsche Monterey Classic",
+      "name": "Porsche Monterey Classic",
+      "url": "https://www.porschemonterey.com/dealership/porsche-monterey-classic-event.htm",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Piazza Motor Nights",
+      "name": "Piazza Motor Nights",
+      "url": "https://piazzamotornights.com/access",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-09",
+          "end": null,
+          "quote": "JSON-LD Event \"Piazza Motor Nights 2027\" startDate 2027-08-09T17:30:00-07:00",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "63c0dc6c31",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "63c0dc6c31"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Laguna Seca Auction — Bonhams Preview",
+      "name": "The Laguna Seca Auction — Bonhams Preview",
+      "url": "https://cars.bonhams.com/auction/31959/the-laguna-seca-auction/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Zenvo House",
+      "name": "Zenvo House",
+      "url": "https://zenvoautomotive.com/monterey-2026/#monterey-book",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Concours for a Cause",
+      "name": "Concours for a Cause",
+      "url": "https://concoursforacause.com/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Night Rider",
+      "name": "Night Rider",
+      "url": "https://www.visitasilomar.com/things-to-do/car-week",
+      "outcome": "error",
+      "http": 404,
+      "error": "not-found (HTTP 404)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Rolex Monterey Motorsports Reunion",
+      "name": "Rolex Monterey Motorsports Reunion",
+      "url": "https://weathertechraceway.com/pages/rolex-monterey-motorsports-reunion",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-11",
+          "end": "2027-08-14",
+          "quote": "eca Skip to content Login Facebook X (Twitter) Instagram YouTube Search Search Clear Rolex Monterey Motorsports Reunion August 11–14, 2027 Buy Tickets → Hospitality & VIP → Event Camping Turn 9/10/11 ↗ Chaparral, CanAm, Grand Prix ↗ Run Groups → Vehicle Appl",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "b0c47eaf8c",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "b0c47eaf8c"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Quail Auction — Broad Arrow Preview",
+      "name": "The Quail Auction — Broad Arrow Preview",
+      "url": "https://www.broadarrowauctions.com/events/event/The%20Quail%20Auction%202026",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach Auctions by Gooding Christie's",
+      "name": "Pebble Beach Auctions by Gooding Christie's",
+      "url": "https://www.goodingco.com/auction/pebble-beach-auctions-2026/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-03-04",
+          "end": "2027-03-05",
+          "quote": ", Download PDF Form Upcoming Auctions 2027 Rétromobile Paris Auction February 4, 2027 Learn More Amelia Island Auctions March 4 - 5, 2027 Learn More Sign up for updates Sign Up EXPLORE MEDIA ABOUT US CAREERS CHRISTIE'S SPONSORS CHUBB INSURANCE INTERCITY LIN",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "fd093a857f",
+          "note": null
+        }
+      ],
+      "unnamedDates": [
+        {
+          "start": "2027-02-04",
+          "end": null,
+          "phrase": "February 4, 2027",
+          "quote": "Inviting Consignments Submit Your Vehicle Online Or, Download PDF Form Upcoming Auctions 2027 Rétromobile Paris Auction February 4, 2027 Learn More Amelia Island Auctions March 4 - 5, 2027 Learn More Sign up for updates Sign Up EXPLORE MEDIA ABOUT US CAREE",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        }
+      ],
+      "mentions": [],
+      "candidates": [
+        "fd093a857f"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Astons on the Avenue",
+      "name": "Astons on the Avenue",
+      "url": "https://www.astonsontheavenue.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-11",
+          "end": null,
+          "quote": "2th, 2026 Skip to content img]:static max-md:[&>img]:h-auto max-md:[&>img]:w-full\" aria-labelledby=\"home-hero-heading\"> Wednesday, August 11, 2027 · 11am to 4pm Ocean Avenue, reserved for Aston Martin. Each Car Week, a spectacular display of Aston Martins transforms",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "2db97463fa",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "2db97463fa"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Little Car Show",
+      "name": "The Little Car Show",
+      "url": "https://www.thelittlecarshow.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-11",
+          "end": null,
+          "quote": "The Little Car Show Skip to content The 17th Annual Little Car Show Wed. Aug. 11, 2027 tiny cars. big smiles. The Little Car Show is part of world-renowned Monterey Car Week, which draws tens of thousands o",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "0e1af0a342",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "0e1af0a342"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Porsche Pit Stop at Taste Morgan",
+      "name": "Porsche Pit Stop at Taste Morgan",
+      "url": "https://mby.pca.org/events/2026-porsche-pit-stop-at-taste-morgan/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [
+        {
+          "start": "2027-07-11",
+          "end": "2027-07-17",
+          "phrase": "July 11-17, 2027",
+          "quote": "This event is fully booked. Open side menu Sidebar 2026: A Year in Photos View photo gallery HERE . Porsche Parade 2027 July 11-17, 2027 Boise, Idaho PCA Treffen at Sea 2027 August 29 - September 10, 2027 Southampton, England Name Badges Name badges are av",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        },
+        {
+          "start": "2027-08-29",
+          "end": "2027-09-10",
+          "phrase": "August 29 - September 10, 2027",
+          "quote": "6: A Year in Photos View photo gallery HERE . Porsche Parade 2027 July 11-17, 2027 Boise, Idaho PCA Treffen at Sea 2027 August 29 - September 10, 2027 Southampton, England Name Badges Name badges are available for purchase through our web store . Do you want to join PCA",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        }
+      ],
+      "mentions": [
+        "de menu Sidebar 2026: A Year in Photos View photo gallery HERE . Porsche Parade 2027 July 11-17, 2027 Boise, Idaho PCA Treffen at Sea 2027 August 29 - September 10,",
+        "026: A Year in Photos View photo gallery HERE . Porsche Parade 2027 July 11-17, 2027 Boise, Idaho PCA Treffen at Sea 2027 August 29 - September 10, 2027 Southampton",
+        "ery HERE . Porsche Parade 2027 July 11-17, 2027 Boise, Idaho PCA Treffen at Sea 2027 August 29 - September 10, 2027 Southampton, England Name Badges Name badges are"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach Motoring Classic",
+      "name": "Pebble Beach Motoring Classic",
+      "url": "https://pebblebeachconcours.net/events/pebble-beach-motoring-classic/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "Autoweek An Unmatched Tradition of Automotive Excellence since 1950 August 15, 2027 — Just 227 Days left!"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Luau at Asilomar",
+      "name": "Luau at Asilomar",
+      "url": "https://www.visitasilomar.com/things-to-do/car-week",
+      "outcome": "error",
+      "http": 404,
+      "error": "not-found (HTTP 404)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Motorlux",
+      "name": "Motorlux",
+      "url": "https://motorlux.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-11",
+          "end": null,
+          "quote": "Home - MOTORLUX Unbelievable starts here Kick off Monterey Car Week in Style Join us next year: 11 August 2027 LIGHT UP THE NIGHT ON THE TARMAC Kick off Monterey Car Week at Motorlux, an immersive automotive escape where curated d",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "4879e13c71",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "4879e13c71"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Cadillac House",
+      "name": "Cadillac House",
+      "url": null,
+      "outcome": "no_url",
+      "http": null,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach Tour d'Elegance",
+      "name": "Pebble Beach Tour d'Elegance",
+      "url": "https://www.pebblebeachconcours.net/events/pebble-beach-tour-delegance/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-12",
+          "end": null,
+          "quote": "try Request Home Page ^ Pebble Beach Tour d’Elegance Join us for the Pebble Beach Tour d’Elegance presented by Rolex on Thursday, August 12, 2027 EVENT CALENDAR An exhibition of elegance in motion, the annual Pebble Beach Tour d’Elegance presented by Rolex features",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "a6b3c378bd",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "a6b3c378bd"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Ferrari Owners Club 4th Annual Concours Carmel",
+      "name": "Ferrari Owners Club 4th Annual Concours Carmel",
+      "url": "https://www.focnorcal.org/events/4th-annual-concours-carmel-2026-august-13-2026",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Quail Auction — Broad Arrow",
+      "name": "The Quail Auction — Broad Arrow",
+      "url": "https://www.broadarrowauctions.com/events/event/The%20Quail%20Auction%202026",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Mecum Auction",
+      "name": "Mecum Auction",
+      "url": "https://www.mecum.com/auctions/monterey-2026/",
+      "outcome": "blocked",
+      "http": 403,
+      "error": "blocked (HTTP 403)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Laguna Seca Auction — Bonhams Preview & Auction",
+      "name": "The Laguna Seca Auction — Bonhams Preview & Auction",
+      "url": "https://cars.bonhams.com/auction/31959/the-laguna-seca-auction/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach RetroAuto",
+      "name": "Pebble Beach RetroAuto",
+      "url": "https://pebblebeachconcours.net/events/pebble-beach-retroauto/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "al Estate An Unmatched Tradition of Automotive Excellence since 1950 August 15, 2027 — Just 227 Days left!"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Legends of the Autobahn",
+      "name": "Legends of the Autobahn",
+      "url": "https://legendsoftheautobahn.org/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [
+        "ue creative element to the event with a live car painting on site. Planning for 2027 is already underway, and we’ll have more details in the months ahead. Check bac",
+        "we’ll have more details in the months ahead. Check back throughout the start of 2027 for updates on registration and event announcements, so you don’t miss your cha"
+      ],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Concours Village",
+      "name": "Concours Village",
+      "url": "https://www.pebblebeachconcours.net/event/concours-village/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-12",
+          "end": "2027-08-15",
+          "quote": "JSON-LD Event \"Concours Village - Pebble Beach Concours d'Elegance\" startDate 2027-08-12 endDate 2027-08-15",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "26a5d8ea41",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "26a5d8ea41"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach Classic Car Forum",
+      "name": "Pebble Beach Classic Car Forum",
+      "url": "https://www.pebblebeachconcours.net/event/pebble-beach-classic-car-forum/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-12",
+          "end": "2027-08-14",
+          "quote": "JSON-LD Event \"Pebble Beach Classic Car Forum - Pebble Beach Concours d'Elegance\" startDate 2027-08-12 endDate 2027-08-14",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "63365db7e1",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "63365db7e1"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Woodies in the Woods",
+      "name": "Woodies in the Woods",
+      "url": "https://www.visitasilomar.com/things-to-do/car-week",
+      "outcome": "error",
+      "http": 404,
+      "error": "not-found (HTTP 404)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "RM Sotheby's Monterey Auction",
+      "name": "RM Sotheby's Monterey Auction",
+      "url": "https://rmsothebys.com/auctions/mo26/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "House of Aston Martin",
+      "name": "House of Aston Martin",
+      "url": null,
+      "outcome": "no_url",
+      "http": null,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Bugatti",
+      "name": "Bugatti",
+      "url": null,
+      "outcome": "no_url",
+      "http": null,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Werks Reunion Monterey",
+      "name": "Werks Reunion Monterey",
+      "url": "https://www.werksreunion.com/monterey.cfm",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-13",
+          "end": null,
+          "quote": "Werks Reunion TITLE SPONSOR Werks Reunion Monterey Monterey Pines Golf Course 1250 Garden Road Monterey, CA 93940 August 13, 2027 Schedule 7:00 AM Event Check-in Opens 7:00 - 9:00 AM Registered Judged Cars placed on Judging Field All Day Porsche Cor",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "fdf42a2e91",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "fdf42a2e91"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Quail, A Motorsports Gathering",
+      "name": "The Quail, A Motorsports Gathering",
+      "url": "https://www.peninsula.com/en/signature-events/events/motorsports",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pacific Grove Rotary Concours Auto Rally",
+      "name": "Pacific Grove Rotary Concours Auto Rally",
+      "url": "https://pgrotary.org/annual-pacific-grove-concours-auto-rally/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "The Paddock",
+      "name": "The Paddock",
+      "url": "https://www.internationalcarweek.com/the-paddock",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-13",
+          "end": null,
+          "quote": "The Paddock — International Car Week 0 A Celebration of Automotive Diversity Friday, August 13, 2027 Now in its second year, The Paddock Monterey brings together an array of vehicles—from the intriguingly quirky to the l",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "15b124ebc6",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "15b124ebc6"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Concours d'Lemons",
+      "name": "Concours d'Lemons",
+      "url": "https://24hoursoflemons.com/concours-d-lemons/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "MBCA 70th Anniversary — Benzes at the Barnyard",
+      "name": "MBCA 70th Anniversary — Benzes at the Barnyard",
+      "url": "https://mbca.clubexpress.com/content.aspx?page_id=4002&club_id=860831&item_id=3017796",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Concorso Italiano",
+      "name": "Concorso Italiano",
+      "url": "https://www.internationalcarweek.com/concorso-italiano",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-14",
+          "end": null,
+          "quote": "Concorso Italiano — International Car Week 0 A Celebration of Automotive Excellence Saturday, August 14, 2027 Concorso Italiano stands as the premier showcase of Italian automotive design, performance, and culture. Set against th",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "55173bc6da",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "55173bc6da"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Serata Campioni",
+      "name": "Serata Campioni",
+      "url": "https://serataitaliana.com/monterey-car-week-events/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Exotics on Broadway",
+      "name": "Exotics on Broadway",
+      "url": "https://www.exoticsonbroadway.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-14",
+          "end": null,
+          "quote": "Event During Monterey Car Week. 0 + Automobiles 0 + Attendees 0 + brands 0 + Years exotics on broadway The main event. August 14th, 2027 11AM - 4PM iconic marques. From Koenigsegg, Czinger, Pagani and more—see the most prestigious automotive brands gathere",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "9ecb0e00cb",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "9ecb0e00cb"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Annual Ferrari Event at the Barnyard",
+      "name": "Annual Ferrari Event at the Barnyard",
+      "url": "https://www.bigsurfoodandwine.org/popup-events/28th-annual-ferrari-event-at-the-barnyard",
+      "outcome": "error",
+      "http": 404,
+      "error": "not-found (HTTP 404)",
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Monterey Motorsports Festival",
+      "name": "Monterey Motorsports Festival",
+      "url": "https://montereymotorsportsfestival.com/",
+      "outcome": "found",
+      "http": 200,
+      "error": null,
+      "dates": [
+        {
+          "start": "2027-08-14",
+          "end": null,
+          "quote": "Monterey Motorsports Festival - Explore. Celebrate. Experience. Skip to content SATURDAY, AUGUST 14, 2027 Monterey Motorsports Festival 2027 Monterey Fairgrounds 5pm-11pm Tickets Register Your Car VENDOR Application Media App",
+          "namesTarget": true,
+          "weekdayMismatch": [],
+          "candidate": "d8c72ba217",
+          "note": null
+        }
+      ],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": [
+        "d8c72ba217"
+      ]
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Serata Italiana",
+      "name": "Serata Italiana",
+      "url": "https://serataitaliana.com/serata-italiana/",
+      "outcome": "no_2027_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Breakfast Club Rally x MCW",
+      "name": "Breakfast Club Rally x MCW",
+      "url": null,
+      "outcome": "no_url",
+      "http": null,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [],
+      "mentions": [],
+      "candidates": []
+    },
+    {
+      "group": "c",
+      "file": "src/data/events.ts",
+      "title": "Pebble Beach Concours d'Elegance",
+      "name": "Pebble Beach Concours d'Elegance",
+      "url": "https://www.pebblebeachconcours.net/",
+      "outcome": "mentions_2027_no_date",
+      "http": 200,
+      "error": null,
+      "dates": [],
+      "unnamedDates": [
+        {
+          "start": "2027-08-15",
+          "end": null,
+          "phrase": "SUNDAY, AUGUST 15, 2027",
+          "quote": "^ Plan Your Visit ^ Tickets ^ Cars ^ Participants ^ Sponsors ^ Entry Request Home Page ^ Home Page Pause Video JOIN US SUNDAY, AUGUST 15, 2027 An Unmatched Tradition of AUTOMOTIVE EXCELLENCE Since 1950 Receive Updates and Newsletters. Email * subscribe Join us f",
+          "weekdayMismatch": [],
+          "namesTarget": false
+        }
+      ],
+      "mentions": [
+        "rs ^ Entry Request Home Page ^ Home Page Pause Video JOIN US SUNDAY, AUGUST 15, 2027 An Unmatched Tradition of AUTOMOTIVE EXCELLENCE Since 1950 Receive Updates and",
+        "us for the World’s Premier Celebration of the Automobile Join us on August 15, 2027 for the 76th Pebble Beach Concours d’Elegance at The Lodge at Pebble Beach. Wat",
+        "joy the camaraderie of auto enthusiasts from around the globe. Purchase Tickets 2027 Featured Marques & Classes Continuing to expand the range of cars on the show f"
+      ],
+      "candidates": []
+    }
+  ],
+  "totals": {
+    "found": 17,
+    "no_2027_date": 39,
+    "mentions_2027_no_date": 11,
+    "blocked": 3,
+    "error": 4,
+    "no_url": 5
+  },
+  "candidates": {
+    "created": 0,
+    "refreshed": 17,
+    "drift": 0,
+    "alreadyOnSite": 0
+  },
+  "finishedAt": "2027-01-01T07:13:45.536Z"
+}

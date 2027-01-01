@@ -20,7 +20,8 @@
     "nye:reverify": "node scripts/nye-reverify.mjs",
     "popups:probe": "node scripts/popups/probe.mjs",
     "popups:discover": "node --experimental-strip-types scripts/popups/discover.mjs",
-    "popups:queue": "node scripts/popups/review.mjs list"
+    "popups:queue": "node scripts/popups/review.mjs list",
+    "date-watch": "jiti scripts/date-watch/watch.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",
