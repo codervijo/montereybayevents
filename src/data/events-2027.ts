@@ -243,23 +243,23 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     times: [
       {
         "day": "Monday 1 – Wednesday 3 February",
-        "hours": "7:10am–4pm practice rounds (tournament courses closed to the public)"
+        "hours": "Practice rounds 7:10am–4pm, closed to spectators"
       },
       {
         "day": "Thursday 4 February",
-        "hours": "8:45am–4pm, 1st round"
+        "hours": "Round 1 from about 8:45am to 4pm; gates 7am"
       },
       {
         "day": "Friday 5 February",
-        "hours": "8:45am–4pm, 2nd round"
+        "hours": "Round 2 from about 8:45am to 4pm; gates 7am"
       },
       {
         "day": "Saturday 6 February",
-        "hours": "8:27am–4pm, 3rd round"
+        "hours": "Round 3 from 8:27am to 4pm; gates 7am"
       },
       {
         "day": "Sunday 7 February",
-        "hours": "7:57am (est.)–3:30pm, final round"
+        "hours": "Final round from about 7:57am to 3:30pm; gates 7am"
       }
     ],
     timesConfidence: "official",
@@ -276,14 +276,15 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     seoTitle: "Pebble Beach Pro-Am 2027: Dates, Tickets, Parking & Shuttles",
     headline: "AT&T Pebble Beach Pro-Am, February 1–7, 2027",
     metaDescription: "AT&T Pebble Beach Pro-Am runs February 1–7, 2027. Round-by-round schedule, free CSUMB parking and shuttles, kids' tickets and bag rules.",
-    intro: "The 2027 AT&T Pebble Beach Pro-Am runs Monday 1 February to Sunday 7 February 2027, with practice rounds Monday to Wednesday and tournament rounds Thursday to Sunday. Play is split between Pebble Beach Golf Links and Spyglass Hill on Thursday and Friday, then moves to Pebble Beach alone for the weekend. It is a ticketed PGA Tour Signature Event with 80 professionals and 80 amateurs; tickets are on sale now at demand-based prices, and children 15 and under get in free with a ticketed adult.",
+    intro: "The 2027 AT&T Pebble Beach Pro-Am runs Monday 1 February to Sunday 7 February 2027, with practice rounds Monday to Wednesday and tournament rounds Thursday to Sunday. The practice days are closed to the public, so spectators can go Thursday 4 to Sunday 7 February only; gates open at 7am. Play is split between Pebble Beach Golf Links and Spyglass Hill on Thursday and Friday, then moves to Pebble Beach alone for the weekend. It is a ticketed PGA Tour Signature Event with 80 professionals and 80 amateurs; tickets are on sale now at demand-based prices, and children 15 and under get in free with a ticketed adult. There is no spectator parking inside Pebble Beach: park free at CSU Monterey Bay in Marina and take the shuttle.",
     sections: [
       {
         "heading": "Round-by-round schedule for 2027",
         "body": [
-          "Monday 1 to Wednesday 3 February are practice days, running 7:10am to 4pm; the organiser notes the tournament courses are closed to the public on those days.",
-          "The first and second rounds on Thursday 4 and Friday 5 February start at 8:45am and are played over both Pebble Beach Golf Links and Spyglass Hill. The third round on Saturday 6 February tees off at 8:27am, and the final round on Sunday 7 February is estimated to start at 7:57am and finish around 3:30pm — both at Pebble Beach Golf Links.",
-          "The purse is $20 million. If the event is tied after 72 holes, a sudden-death playoff starts on the 18th hole. Collin Morikawa is the defending champion from 2026."
+          "Monday 1 to Wednesday 3 February are practice days, 7:10am to 4pm, and the organiser says they are closed to the public: there are no spectator tickets for those days.",
+          "The first and second rounds on Thursday 4 and Friday 5 February are played over both Pebble Beach Golf Links and Spyglass Hill, with first tee times at 8:45am on the tournament fact sheet and 8:50am on its spectators page; play runs to about 4pm. The third round on Saturday 6 February tees off at 8:27am, and the final round on Sunday 7 February is estimated to start at 7:57am and finish around 3:30pm — both at Pebble Beach Golf Links.",
+          "The purse is $20 million. If the event is tied after 72 holes, a sudden-death playoff starts on the 18th hole. Collin Morikawa is the defending champion from 2026. Pairings are released after 6pm on the Tuesday of tournament week.",
+          "On TV (Pacific time): Golf Channel 12pm–4pm Thursday and Friday; Saturday Golf Channel 10am–12pm then CBS 12pm–4pm; Sunday Golf Channel 10am–12pm then CBS 12pm–3:30pm."
         ]
       },
       {
@@ -295,18 +296,32 @@ export const regionalEvents2027: RegionalEvent2027[] = [
         ]
       },
       {
-        "heading": "Parking at CSUMB and spectator shuttles",
+        "heading": "Gates and opening times",
         "body": [
-          "Free spectator parking is at CSU Monterey Bay in Marina (Highway 1 Exit 406), with free shuttles to the Pebble Beach Main Gate. Tournament shuttles run Thursday to Sunday, 6:30am to 6:30pm.",
-          "Pacific Grove runs free city shuttles every half hour from the Pacific Grove Museum of Natural History at 165 Forest Avenue. Carmel offers paid parking with express shuttles, arranged through the Carmel Chamber of Commerce.",
-          "ADA parking is at Bird Rock on 17-Mile Drive, with free shuttles to the courses and dedicated viewing areas. Rideshare drop-off and pick-up is only on Forest Lake Road near the main shuttle stop, and drivers may not wait there. On Thursday and Friday a free shuttle links Pebble Beach Golf Links and Spyglass Hill."
+          "All spectator gates open at 7am. The Pebble Beach Main Entrance on Forest Lake Road and the Carmel Entrance on 17-Mile Drive close at 4pm Thursday to Saturday and 3pm on Sunday. The Spyglass Hill gate on Stevenson Drive is open Thursday and Friday only, 7am to 3pm. The organiser says times may change.",
+          "Grandstands at Pebble Beach (holes 7, 8 and 13 to 18) are open seating. Fans 18 and under can ask for autographs in designated zones. The spectator guide goes up on the Monday of tournament week."
         ]
       },
       {
-        "heading": "Bag, camera and pet rules",
+        "heading": "Parking at CSUMB and spectator shuttles",
         "body": [
-          "Opaque bags bigger than 6 x 6 x 6 inches — including backpacks, camera bags and chair bags — are not allowed in. Clear bags larger than 12 x 6 x 12 inches are also refused.",
-          "Cameras are not allowed, but phone photos are fine with the phone on silent and the flash off; live streaming is prohibited. Pets are banned from the courses except service dogs."
+          "There is no general-admission parking inside Pebble Beach and none at Spyglass Hill. Free spectator parking is at CSU Monterey Bay in Marina (Highway 1 Exit 406), near 2nd and 5th Street, with free shuttles to the Pebble Beach Main Gate from 6:30am Thursday to Sunday. The organiser's transportation page says the last shuttle runs at 6:30pm and its FAQ says 5:30pm, so plan on the earlier time. Strollers are allowed on the shuttles.",
+          "For 2027 the organiser says the City of Pacific Grove is running free shuttles every half hour from the Pacific Grove Museum of Natural History at 165 Forest Avenue (its FAQ still says there is a fee; hours are not published). Carmel offers parking and express shuttles for a fee; the price and times are not on the tournament's pages.",
+          "ADA parking is at Bird Rock on 17-Mile Drive, with free shuttles to the courses and dedicated viewing areas. Rideshare drop-off and pick-up is only on Forest Lake Road near the main shuttle stop, and drivers may not wait there. On Thursday and Friday a free course-to-course shuttle links Pebble Beach Golf Links and Spyglass Hill, 6am to 5pm."
+        ]
+      },
+      {
+        "heading": "Bag, camera, food and pet rules",
+        "body": [
+          "Opaque bags bigger than 6 x 6 x 6 inches, including backpacks, camera bags and chair bags, are not allowed in, and everything is searched. The organiser's pages differ on clear bags, so check its FAQ before bringing one.",
+          "Cameras are not allowed, but phone photos are fine with the phone on silent and the flash off; live streaming is prohibited. Outside food and drink are not allowed; food and drink are sold on the course, and there is an ATM in the Pebble Beach Golf Links pro shop by the 1st tee. Pets are banned except service dogs."
+        ]
+      },
+      {
+        "heading": "Fan events and getting around Pebble Beach",
+        "body": [
+          "Après at The Hay, the Pebble Beach short course, is open to all fans on Friday and Saturday from 2pm to 5pm and on Sunday from 1pm to 4pm. There is also a fan zone with golf simulators at The Triangle.",
+          "17-Mile Drive normally opens sunrise to sunset at $12.50 a car, and Pebble Beach Company says its hours can change during the Pro-Am. No 2027 closures or restrictions have been published. Separately, Pebble Beach says its Pacific Grove Gate is currently closed to cars, bikes and pedestrians. Neither Caltrans nor MST had posted tournament-week advisories when we checked on 1 January."
         ]
       }
     ],
@@ -316,12 +331,20 @@ export const regionalEvents2027: RegionalEvent2027[] = [
         "a": "February 1–7, 2027. Practice rounds run Monday to Wednesday and tournament rounds Thursday 4 to Sunday 7 February."
       },
       {
+        "q": "Can you watch the Pebble Beach Pro-Am practice rounds?",
+        "a": "No. The Monday to Wednesday practice rounds are closed to the public. Spectator days are Thursday to Sunday."
+      },
+      {
+        "q": "What time do the Pro-Am gates open?",
+        "a": "7am every spectator day. Gates close at 4pm Thursday to Saturday and 3pm on Sunday; the Spyglass Hill gate is open Thursday and Friday only."
+      },
+      {
         "q": "How much are Pebble Beach Pro-Am tickets?",
         "a": "The organiser uses demand-based pricing through Ticketmaster and does not publish a fixed price. Children 15 and under get in free with a ticketed adult."
       },
       {
         "q": "Where do you park for the Pebble Beach Pro-Am?",
-        "a": "Free spectator parking is at CSU Monterey Bay in Marina (Exit 406), with free shuttles to the Pebble Beach Main Gate from 6:30am to 6:30pm, Thursday to Sunday. Pacific Grove also runs free shuttles, and Carmel has paid parking with shuttles."
+        "a": "Not inside Pebble Beach. Park free at CSU Monterey Bay in Marina (Exit 406) and take the free shuttle from 6:30am, Thursday to Sunday. Pacific Grove runs free shuttles from 165 Forest Avenue, and Carmel has paid parking with shuttles."
       },
       {
         "q": "Which courses host the 2027 Pro-Am?",
@@ -329,20 +352,21 @@ export const regionalEvents2027: RegionalEvent2027[] = [
       },
       {
         "q": "Can I bring a bag or camera to the Pebble Beach Pro-Am?",
-        "a": "Opaque bags larger than 6 x 6 x 6 inches and clear bags larger than 12 x 6 x 12 inches are not allowed. Cameras are banned; phone photos are allowed on silent with no flash."
+        "a": "Opaque bags larger than 6 x 6 x 6 inches are not allowed, and all items are searched. Cameras are banned; phone photos are allowed on silent with no flash."
       },
       {
         "q": "Can you bring dogs to the Pebble Beach Pro-Am?",
         "a": "No. Pets are not allowed on any course; only service dogs are permitted."
       }
     ],
+    guideLink: { href: "/17-mile-drive/", label: "17-Mile Drive guide", blurb: "The road through Pebble Beach: gates, the $12.50 fee and refund, stops and the map." },
     organizer: {
       "type": "Organization",
       "name": "Monterey Peninsula Foundation",
       "url": "https://www.attpbgolf.com/"
     },
     recurrence: "The organiser describes 2027 as the tournament's fourth year as a PGA Tour Signature Event.",
-    updated: "2026-12-18",
+    updated: "2027-01-01",
     year: 2027,
   },
   {

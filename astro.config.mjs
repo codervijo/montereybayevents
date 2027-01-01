@@ -12,6 +12,8 @@ import { allEventDetails } from './src/data/eventIndex';
 // row: only pages whose content we know changed, dated by hand in the commit
 // that changed them. Everything absent from here ships with no lastmod.
 const GUIDE_LASTMOD = {
+  // v8.G 2027-01-01: Pro-Am parking link added.
+  '/traffic/': '2027-01-01',
   // v8.D: 2027 hubs (Aug–Dec added, all reworded) and the 'See <month> 2027' link on the 2026 month pages.
   // v8.F 2026-12-31: four new Jan/Feb listings; picks and free/family tags on January and February.
   '/events/2027/': '2026-12-31',
