@@ -3765,6 +3765,112 @@ export const regionalEvents2027: RegionalEvent2027[] = [
     updated: "2026-12-31",
     year: 2027,
   },
+  {
+    // v8.I 2027-01-01. Research: data/research/v8i/us-open.json (not committed). Official sites block fetches;
+    // facts from domain-limited search of the cited official URLs.
+    //   https://www.usopen.com/2027/tickets.html
+    //   https://www.usga.org/content/usga/home-page/championships/2027/fast-facts-2027-us-open-pebble-beach-california.html
+    //   https://www.usopen.com/volunteers/2027-volunteers.html
+    //   https://www.mst.org/news_items/us-open-traffic-and-transit-information/ (2019)
+    slug: "us-open-pebble-beach",
+    name: "2027 U.S. Open at Pebble Beach",
+    county: "Monterey",
+    cityText: "Pebble Beach Golf Links, Pebble Beach",
+    city: "Pebble Beach",
+    venue: "Pebble Beach Golf Links",
+    months: [
+      "june"
+    ],
+    dateText: "June 14-20, 2027",
+    start: "2027-06-14",
+    end: "2027-06-20",
+    category: "Sports / Golf",
+    officialWebsite: "https://www.usopen.com/",
+    referenceUrls: [
+      "https://www.usopen.com/2027/tickets.html",
+      "https://www.usopen.com/volunteers/2027-volunteers.html",
+      "https://www.pebblebeach.com/plan-my-trip/frequently-asked-questions/"
+    ],
+    description: "The 127th U.S. Open, the seventh at Pebble Beach Golf Links: championship rounds Thursday 17 to Sunday 20 June 2027, practice days from Monday 14 June.",
+    seoTitle: "2027 U.S. Open at Pebble Beach: Dates, Tickets, Local Impact",
+    headline: "The 2027 U.S. Open at Pebble Beach, 14–20 June",
+    metaDescription: "2027 U.S. Open at Pebble Beach: practice days June 14–16, rounds June 17–20. Ticket types on sale, what's sold out, and what isn't published yet on parking and roads.",
+    intro: "The 2027 U.S. Open, the 127th, is at Pebble Beach Golf Links in the week of Monday 14 to Sunday 20 June 2027, with the four championship rounds from Thursday 17 to Sunday 20 June. It is the seventh U.S. Open at Pebble Beach. Spectators can go on all seven days: the USGA's weekly package includes a Gallery ticket for each day, Monday to Sunday, so the Monday to Wednesday practice days are open to ticket holders. Daily tickets are on sale through usopen.com; the USGA publishes ticket types but no prices. Spectator parking, shuttles and any 17-Mile Drive or road restrictions for 2027 have not been published yet.",
+    sections: [
+      {
+        "heading": "Practice days and championship rounds",
+        "body": [
+          "Monday 14 to Wednesday 16 June are practice days; ticket holders can attend. The championship itself is four rounds of stroke play from Thursday 17 to Sunday 20 June: 156 players, with the top 60 and ties making the cut after 36 holes. The USGA lists the course at 7,124 yards, par 71, subject to change.",
+          "Daily hours and the practice-day schedule have not been published. Player entries open on 24 February 2027 and close on 7 April, with local qualifying in late April and early May."
+        ]
+      },
+      {
+        "heading": "Tickets: what's on sale and what's sold out",
+        "body": [
+          "The USGA sells tickets on usopen.com, and it says daily tickets are now available. The ticket types are Gallery (grounds access, daily or weekly), Trophy Club, Reserved Grandstand (two-day packages with food and soft drinks included), Lodge Premier, Champions Pavilion and the 1895 Club, the last two as five-day packages from Wednesday to Sunday.",
+          "Reserved Grandstand weekend packages (Saturday and Sunday) are sold out; the Thursday–Friday packages were still listed when we checked on 1 January. The USGA does not publish ticket prices on its tickets page, and we have not found a 2027 junior or military policy yet. In 2026 the USGA let juniors 12 and under in free with a ticketed adult; whether that carries over to 2027 is not stated.",
+          "If you are buying from anyone other than usopen.com, check first: we found no USGA page naming an official resale partner."
+        ]
+      },
+      {
+        "heading": "Parking, shuttles and roads: not published yet",
+        "body": [
+          "For 2027 the only parking the USGA and Pebble Beach have published comes with premium tickets: Lodge Premier and the 1895 Club include parking inside the Del Monte Forest with a shuttle to the course. General spectator lots, shuttles, rideshare and ADA arrangements have not been announced.",
+          "No 2027 plan for 17-Mile Drive, the Pebble Beach gates, Highway 1 or Highway 68, MST buses or the airport has been published. Pebble Beach's standing rule is that its gates open sunrise to sunset and that hours can change during special events.",
+          "What happened last time, as a guide only: for the 2019 U.S. Open, 17-Mile Drive was closed to tourist traffic from 9 to 16 June, vehicles entering were limited in size, residents were asked to avoid peak arrival and departure times, and MST published special transit information. That was 2019's plan, not 2027's."
+        ]
+      },
+      {
+        "heading": "Bags, phones and volunteers",
+        "body": [
+          "The 2027 fan guide is not out. The USGA's 2025 and 2026 rules banned backpacks and bags larger than 6 x 6 x 6 inches, allowed clear bags up to 12 x 12 x 6 inches, and allowed phones under 7 inches on silent with no flash and no live-streaming of play. Check the 2027 guide when it is published.",
+          "All volunteer positions for 2027 are filled; the USGA is keeping a first-come, first-served waitlist. The volunteer package costs $245 plus tax and covers at least four shifts of about five to six hours."
+        ]
+      },
+      {
+        "heading": "Pebble Beach and the U.S. Open",
+        "body": [
+          "Pebble Beach has hosted the U.S. Open in 1972 (Jack Nicklaus), 1982 (Tom Watson), 1992 (Tom Kite), 2000 (Tiger Woods, by a record 15 strokes), 2010 (Graeme McDowell) and 2019 (Gary Woodland), and the U.S. Women's Open in 2023. It is scheduled to host the U.S. Open again in 2032, 2037 and 2044."
+        ]
+      }
+    ],
+    faq: [
+      {
+        "q": "When is the 2027 U.S. Open at Pebble Beach?",
+        "a": "Championship week is Monday 14 to Sunday 20 June 2027, with practice days Monday to Wednesday and the four championship rounds Thursday 17 to Sunday 20 June."
+      },
+      {
+        "q": "Can you watch the U.S. Open practice rounds?",
+        "a": "Yes. The USGA's weekly package includes a Gallery ticket for every day from Monday to Sunday, so ticket holders can attend the practice days."
+      },
+      {
+        "q": "How much are 2027 U.S. Open tickets?",
+        "a": "The USGA does not publish prices on its tickets page. Daily tickets are on sale on usopen.com; Reserved Grandstand weekend packages are sold out."
+      },
+      {
+        "q": "Where do you park for the U.S. Open at Pebble Beach?",
+        "a": "Not announced yet for general spectators. Only premium ticket packages (Lodge Premier and the 1895 Club) include parking, inside the Del Monte Forest with a shuttle."
+      },
+      {
+        "q": "Will 17-Mile Drive be closed during the U.S. Open?",
+        "a": "No 2027 plan has been published. In 2019, 17-Mile Drive was closed to tourist traffic for the championship week, so expect restrictions, but wait for Pebble Beach's notice."
+      },
+      {
+        "q": "How many times has Pebble Beach hosted the U.S. Open?",
+        "a": "Six before 2027: 1972, 1982, 1992, 2000, 2010 and 2019. The 2027 championship is the seventh."
+      }
+    ],
+    organizer: {
+      "type": "Organization",
+      "name": "USGA",
+      "url": "https://www.usga.org/"
+    },
+    recurrence: "The USGA has scheduled Pebble Beach for the U.S. Open in 2027, 2032, 2037 and 2044.",
+    guideLink: { href: "/17-mile-drive/", label: "17-Mile Drive guide", blurb: "The private road through Pebble Beach: gates, the fee and refund, stops and the map." },
+    moreLinks: [{ href: "/event/att-pebble-beach-pro-am/", label: "AT&T Pebble Beach Pro-Am, February 2027" }],
+    updated: "2027-01-01",
+    year: 2027,
+  },
 ];
 
 /** Every 2027 row has its own /event/ page (no Car Week cross-links yet). */

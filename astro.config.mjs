@@ -16,13 +16,13 @@ const GUIDE_LASTMOD = {
   '/traffic/': '2027-01-01',
   // v8.D: 2027 hubs (Aug–Dec added, all reworded) and the 'See <month> 2027' link on the 2026 month pages.
   // v8.F 2026-12-31: four new Jan/Feb listings; picks and free/family tags on January and February.
-  '/events/2027/': '2026-12-31',
+  '/events/2027/': '2027-01-01',
   '/events/2027/january/': '2026-12-31',
   '/events/2027/february/': '2026-12-31',
   '/events/2027/march/': '2026-12-23',
   '/events/2027/april/': '2026-12-23',
   '/events/2027/may/': '2026-12-23',
-  '/events/2027/june/': '2026-12-23',
+  '/events/2027/june/': '2027-01-01',
   '/events/2027/july/': '2026-12-23',
   '/events/2027/august/': '2026-12-23',
   '/events/2027/september/': '2026-12-23',
